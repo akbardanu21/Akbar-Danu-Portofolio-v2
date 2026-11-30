@@ -5,11 +5,8 @@ import {
 	faMedal,
 	faGraduationCap,
 	faAward,
-	faChevronDown,
-	faChevronUp,
 } from "@fortawesome/free-solid-svg-icons";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 import Me4 from "@/public/image/me4.webp";
 import Me5 from "@/public/image/me5.webp";
 import Me6 from "@/public/image/me6.webp";
@@ -35,8 +32,6 @@ function Wrapper({ children }) {
 }
 
 export default function Education() {
-	const [isExpanded, setIsExpanded] = useState(false);
-
 	const certificationsByYear = {
 		2026: [
 			{
@@ -57,9 +52,9 @@ export default function Education() {
 				subtitle: "Retail Department Video Competition",
 				organizer:
 					"Organizer: Himpunan Mahasiswa Manajemen Ritel, Universitas Bojonegoro",
-				details:
-					"Event: Manajemen Ritel Connect Vol. 1",
-				achievement: "Achievement: 2nd Place in Department Video Competition",
+				details: "Event: Manajemen Ritel Connect Vol. 1",
+				achievement:
+					"Achievement: 2nd Place in Department Video Competition",
 				date: "10 July 2025",
 				color: "from-yellow-400 to-orange-500",
 			},
@@ -79,7 +74,7 @@ export default function Education() {
 				title: "Active Participant",
 				subtitle: "Manajemen Ritel Connect Vol. 1",
 				organizer:
-					"Organizer: Himpunan Mahasiswa Manajemen Ritel, Universitas Bojonegoro",
+					"Himpunan Mahasiswa Manajemen Ritel, Universitas Bojonegoro",
 				details:
 					"Activity: Retail Management Study Program Orientation 2024/2025",
 				date: "4–6 January 2025",
@@ -91,9 +86,8 @@ export default function Education() {
 				title: "Faculty Orientation Participant",
 				subtitle: "Orientasi Studi Fakultas Ekonomi II",
 				organizer:
-					"Organizer: Badan Eksekutif Mahasiswa Fakultas Ekonomi, Universitas Bojonegoro",
-				details:
-					"Activity: Faculty of Economics Orientation II",
+					"Badan Eksekutif Mahasiswa Fakultas Ekonomi, Universitas Bojonegoro",
+				details: "Activity: Faculty of Economics Orientation II",
 				period: "Event period: 5–6 October 2024",
 				date: "Certificate issued: 28 June 2025",
 				color: "from-purple-500 to-indigo-600",
@@ -109,12 +103,6 @@ export default function Education() {
 				year,
 			}))
 		);
-
-	const visibleCertifications = isExpanded
-		? allCertifications
-		: allCertifications.slice(0, 3);
-
-	const hasMoreCertifications = allCertifications.length > 3;
 
 	return (
 		<Wrapper>
@@ -189,35 +177,35 @@ export default function Education() {
 							</div>
 
 							<div className="flex items-center gap-2">
-	<p className="text-gray-300 text-justify title text-lg">
-		Saat ini saya sedang menempuh pendidikan
-		Sarjana di bidang{" "}
-		<span className="text-purple-200 font-medium">
-			Manajemen Ritel di Universitas Bojonegoro
-		</span>
-		. Perjalanan akademik saya berfokus pada pemahaman
-		operasional bisnis, manajemen ritel, strategi
-		pemasaran, dan perilaku konsumen.
-		<br />
-		<br />
-		Selama masa perkuliahan, saya telah mempelajari
-		berbagai bidang seperti{" "}
-		<span className="text-purple-200 font-medium">
-			operasional ritel, manajemen persediaan,
-			rantai pasok, penjualan, dan pemasaran digital
-		</span>
-		. Berbagai bidang tersebut membantu saya memahami
-		bagaimana bisnis berjalan, beradaptasi dengan
-		kebutuhan pasar, serta menciptakan nilai bagi
-		pelanggan.
-		<br />
-		<br />
-		Saya berharap dapat menerapkan pengetahuan dan
-		keterampilan yang diperoleh selama pendidikan ke
-		dalam dunia bisnis secara langsung, sekaligus
-		terus mengembangkan kemampuan profesional saya.
-	</p>
-</div>
+								<p className="text-gray-300 text-justify title text-lg">
+									Saat ini saya sedang menempuh pendidikan
+									Sarjana di bidang{" "}
+									<span className="text-purple-200 font-medium">
+										Manajemen Ritel di Universitas Bojonegoro
+									</span>
+									. Perjalanan akademik saya berfokus pada pemahaman
+									operasional bisnis, manajemen ritel, strategi
+									pemasaran, dan perilaku konsumen.
+									<br />
+									<br />
+									Selama masa perkuliahan, saya telah mempelajari
+									berbagai bidang seperti{" "}
+									<span className="text-purple-200 font-medium">
+										operasional ritel, manajemen persediaan,
+										rantai pasok, penjualan, dan pemasaran digital
+									</span>
+									. Berbagai bidang tersebut membantu saya memahami
+									bagaimana bisnis berjalan, beradaptasi dengan
+									kebutuhan pasar, serta menciptakan nilai bagi
+									pelanggan.
+									<br />
+									<br />
+									Saya berharap dapat menerapkan pengetahuan dan
+									keterampilan yang diperoleh selama pendidikan ke
+									dalam dunia bisnis secara langsung, sekaligus
+									terus mengembangkan kemampuan profesional saya.
+								</p>
+							</div>
 
 							<div className="flex flex-wrap gap-2 mt-4 text-sm">
 								<div className="bg-purple-700/40 border border-purple-400/30 text-purple-100 px-3 py-1 rounded-2xl">
@@ -245,161 +233,94 @@ export default function Education() {
 							Certificates, training programs, and academic achievements.
 						</p>
 
-						{/* Certifications Container */}
-						<div className="relative">
-							<div className="space-y-4">
-								<AnimatePresence>
-									{visibleCertifications.map(
-										(certification, index) => (
-											<motion.div
-												key={`${certification.year}-${index}`}
-												className="group"
-												initial={{
-													opacity: 0,
-													y: 20,
-												}}
-												animate={{
-													opacity: 1,
-													y: 0,
-												}}
-												exit={{
-													opacity: 0,
-													y: -20,
-												}}
-												transition={{
-													duration: 0.5,
-													delay: index * 0.05,
-												}}
-											>
-												{/* Year Indicator */}
-												{index === 0 ||
-												visibleCertifications[index - 1]
-													?.year !==
-													certification.year ? (
-													<div className="flex items-center gap-3 mb-3 mt-2">
-														<div className="w-8 h-8 rounded-full bg-purple-800/70 border border-purple-400/30 flex items-center justify-center">
-															<span className="text-xs font-bold text-purple-100">
-																{
-																	certification.year
-																}
-															</span>
-														</div>
-
-														<div className="flex-1 h-px bg-gradient-to-r from-purple-400/50 to-transparent"></div>
-													</div>
-												) : null}
-
-												{/* Certification Card */}
-												<div className="bg-purple-950/60 backdrop-blur-md border border-purple-400/20 rounded-2xl p-4 shadow-lg hover:bg-purple-900/70 hover:border-purple-400/40 transition-all duration-300 hover:shadow-purple-900/40 grayscale hover:grayscale-0">
-													<div className="flex items-start gap-4">
-														<div
-															className={`aspect-square w-10 shrink-0 rounded-full bg-gradient-to-r ${certification.color} flex items-center justify-center text-white transition-all duration-300`}
-														>
-															<FontAwesomeIcon
-																icon={
-																	certification.icon
-																}
-																className="text-white h-5 w-5"
-															/>
-														</div>
-
-														<div className="min-w-0">
-															<h3 className="font-medium text-white">
-																{
-																	certification.title
-																}
-															</h3>
-
-															<p className="text-sm text-gray-300">
-																{
-																	certification.subtitle
-																}
-															</p>
-
-															<p className="text-xs text-gray-400 mt-2">
-																{
-																	certification.organizer
-																}
-															</p>
-
-															<p className="text-xs text-purple-200 mt-1">
-																{
-																	certification.details
-																}
-															</p>
-
-															{certification.achievement && (
-																<p className="text-xs text-purple-200 mt-1">
-																	{certification.achievement}
-																</p>
-															)}
-
-															{certification.period && (
-																<p className="text-xs text-purple-200 mt-1">
-																	{certification.period}
-																</p>
-															)}
-
-															{certification.assessment && (
-																<p className="text-xs text-purple-200 mt-1">
-																	{certification.assessment}
-																</p>
-															)}
-
-															<div className="text-xs text-purple-300 mt-2">
-																{certification.date}
-															</div>
-
-															{certification.location && (
-																<div className="text-xs text-gray-400 mt-1">
-																	{certification.location}
-																</div>
-															)}
-														</div>
-													</div>
-												</div>
-											</motion.div>
-										)
-									)}
-								</AnimatePresence>
-							</div>
-
-							{/* Bottom Overlay */}
-							{!isExpanded && hasMoreCertifications && (
-								<div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-purple-950 via-purple-950/70 to-transparent pointer-events-none"></div>
-							)}
-
-							{/* Expand / Collapse Button */}
-							{hasMoreCertifications && (
+						<div className="space-y-4">
+							{allCertifications.map((certification, index) => (
 								<motion.div
-									className="flex justify-center mt-6"
-									initial={{ opacity: 0 }}
-									animate={{ opacity: 1 }}
-									transition={{ delay: 0.5 }}
+									key={`${certification.year}-${index}`}
+									className="group"
+									initial={{ opacity: 0, y: 20 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									transition={{
+										duration: 0.5,
+										delay: index * 0.05,
+									}}
 								>
-									<button
-										onClick={() =>
-											setIsExpanded(!isExpanded)
-										}
-										className="flex items-center gap-2 px-6 py-3 bg-purple-700/40 backdrop-blur-md border border-purple-400/40 rounded-full hover:bg-purple-600/60 transition-all duration-300 text-sm font-medium text-white shadow-lg hover:shadow-purple-900/40"
-									>
-										<span>
-											{isExpanded
-												? "Show Less"
-												: `Show ${allCertifications.length - 3} More`}
-										</span>
+									{/* Year Indicator */}
+									{index === 0 ||
+									allCertifications[index - 1]?.year !==
+										certification.year ? (
+										<div className="flex items-center gap-3 mb-3 mt-2">
+											<div className="w-8 h-8 rounded-full bg-purple-800/70 border border-purple-400/30 flex items-center justify-center">
+												<span className="text-xs font-bold text-purple-100">
+													{certification.year}
+												</span>
+											</div>
 
-										<FontAwesomeIcon
-											icon={
-												isExpanded
-													? faChevronUp
-													: faChevronDown
-											}
-											className="h-3 w-3 transition-transform duration-300"
-										/>
-									</button>
+											<div className="flex-1 h-px bg-gradient-to-r from-purple-400/50 to-transparent"></div>
+										</div>
+									) : null}
+
+									{/* Certification Card */}
+									<div className="bg-purple-950/60 backdrop-blur-md border border-purple-400/20 rounded-2xl p-4 shadow-lg hover:bg-purple-900/70 hover:border-purple-400/40 transition-all duration-300 hover:shadow-purple-900/40 grayscale hover:grayscale-0">
+										<div className="flex items-start gap-4">
+											<div
+												className={`aspect-square w-10 shrink-0 rounded-full bg-gradient-to-r ${certification.color} flex items-center justify-center text-white transition-all duration-300`}
+											>
+												<FontAwesomeIcon
+													icon={certification.icon}
+													className="text-white h-5 w-5"
+												/>
+											</div>
+
+											<div className="min-w-0">
+												<h3 className="font-medium text-white">
+													{certification.title}
+												</h3>
+
+												<p className="text-sm text-gray-300">
+													{certification.subtitle}
+												</p>
+
+												<p className="text-xs text-gray-400 mt-2">
+													{certification.organizer}
+												</p>
+
+												<p className="text-xs text-purple-200 mt-1">
+													{certification.details}
+												</p>
+
+												{certification.achievement && (
+													<p className="text-xs text-purple-200 mt-1">
+														{certification.achievement}
+													</p>
+												)}
+
+												{certification.period && (
+													<p className="text-xs text-purple-200 mt-1">
+														{certification.period}
+													</p>
+												)}
+
+												{certification.assessment && (
+													<p className="text-xs text-purple-200 mt-1">
+														{certification.assessment}
+													</p>
+												)}
+
+												<div className="text-xs text-purple-300 mt-2">
+													{certification.date}
+												</div>
+
+												{certification.location && (
+													<div className="text-xs text-gray-400 mt-1">
+														{certification.location}
+													</div>
+												)}
+											</div>
+										</div>
+									</div>
 								</motion.div>
-							)}
+							))}
 						</div>
 					</motion.div>
 				</div>
