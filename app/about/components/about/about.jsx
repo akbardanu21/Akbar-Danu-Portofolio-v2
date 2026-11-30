@@ -25,7 +25,8 @@ export default function About() {
 			<div className="relative mx-auto container gap-4 px-10 grid grid-cols-1 md:grid-cols-2 mb-10">
 				<div className="flex justify-center items-start flex-col mb-5">
 					<div className="images relative w-full aspect-[4/5] sm:aspect-square lg:scale-110 xl:scale-125 lg:origin-center">
-						<div className="absolute top-16 left-2 sm:top-20 sm:left-6 lg:top-28 lg:left-4 w-[48%] sm:w-[50%] lg:w-[55%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
+						{/* foto me3 */}
+						<div className="absolute top-[22%] left-[4%] sm:top-[20%] sm:left-[6%] lg:top-[24%] lg:left-[4%] w-[50%] sm:w-[50%] lg:w-[55%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
 							<motion.div
 								initial={{ opacity: 0, scale: 0.5, x: 100 }}
 								whileInView={{
@@ -45,7 +46,8 @@ export default function About() {
 							</motion.div>
 						</div>
 
-						<div className="absolute top-2 right-2 sm:top-6 sm:right-10 lg:top-4 lg:right-4 w-[30%] sm:w-[32%] lg:w-[32%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
+						{/* foto me7 */}
+						<div className="absolute top-[10%] right-[2%] sm:top-[8%] sm:right-[4%] lg:top-[8%] lg:right-[3%] w-[36%] sm:w-[36%] lg:w-[38%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
 							<motion.div
 								initial={{
 									opacity: 0,
@@ -70,7 +72,8 @@ export default function About() {
 							</motion.div>
 						</div>
 
-						<div className="absolute bottom-2 right-4 sm:bottom-6 sm:right-8 lg:bottom-4 lg:right-4 w-[38%] sm:w-[40%] lg:w-[42%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
+						{/* foto me2 */}
+						<div className="absolute bottom-[8%] right-[8%] sm:bottom-[8%] sm:right-[10%] lg:bottom-[8%] lg:right-[8%] w-[40%] sm:w-[40%] lg:w-[42%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
 							<motion.div
 								initial={{
 									opacity: 0,
