@@ -47,7 +47,7 @@ export default function About() {
 						</div>
 
 						{/* foto me7 */}
-						<div className="absolute top-[10%] right-[2%] sm:top-[8%] sm:right-[4%] lg:top-[8%] lg:right-[3%] w-[36%] sm:w-[36%] lg:w-[38%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
+						<div className="absolute top-[10%] right-[10%] sm:top-[8%] sm:right-[4%] lg:top-[8%] lg:right-[3%] w-[36%] sm:w-[36%] lg:w-[38%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
 							<motion.div
 								initial={{
 									opacity: 0,
