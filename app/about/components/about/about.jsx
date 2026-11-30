@@ -87,7 +87,7 @@ export default function About() {
 								}}
 								className="relative w-full h-full">
 								<Image
-									src={Me7}
+									src={Me1}
 									alt="Akbar Danu"
 									fill
 									sizes="(max-width: 768px) 80vw, 35vw"
