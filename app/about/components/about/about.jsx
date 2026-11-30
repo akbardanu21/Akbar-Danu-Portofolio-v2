@@ -70,7 +70,7 @@ export default function About() {
 							</motion.div>
 						</div>
 
-						<div className="absolute bottom-16 right-20 w-[40%] lg:w-[45%] aspect-square grayscale hover:grayscale-0 transition-all ease duration-300">
+						<div className="absolute bottom-16 right-20 w-[40%] lg:w-[45%] aspect-[4/5] grayscale hover:grayscale-0 transition-all ease duration-300">
 							<motion.div
 								initial={{
 									opacity: 0,
