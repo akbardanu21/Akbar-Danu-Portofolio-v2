@@ -24,6 +24,11 @@ const experiences = [
 		position: "Editor",
 		company: "English Studio",
 	},
+	{
+		software: "Canva x Affinity",
+		position: "Editor",
+		company: "Daily Creative",
+	},
 ];
 
 export default function EditingExperience() {
