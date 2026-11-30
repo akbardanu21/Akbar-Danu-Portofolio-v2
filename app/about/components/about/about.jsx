@@ -2,8 +2,8 @@
 import Image from "next/image";
 import Card from "./spotify/card";
 import { motion } from "framer-motion";
-import Me1 from "@/public/image/me1.webp";
-import Me2 from "@/public/image/me3.webp";
+import Me1 from "@/public/image/me3.webp";
+import Me2 from "@/public/image/me7.webp";
 import Me3 from "@/public/image/me2.webp";
 import Hr from "@/components/Hr";
 
@@ -35,7 +35,7 @@ export default function About() {
 								}}
 								className="relative w-full h-full">
 								<Image
-									src={Me1}
+									src={Me3}
 									alt="Akbar Danu"
 									fill
 									sizes="(max-width: 768px) 80vw, 40vw"
@@ -87,7 +87,7 @@ export default function About() {
 								}}
 								className="relative w-full h-full">
 								<Image
-									src={Me3}
+									src={Me7}
 									alt="Akbar Danu"
 									fill
 									sizes="(max-width: 768px) 80vw, 35vw"
