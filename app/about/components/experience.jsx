@@ -2,8 +2,7 @@
 "use client";
 
 import Hr from "@/components/Hr";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 
 const experiences = [
 	{
@@ -206,11 +205,6 @@ function Wrapper({ children }) {
 }
 
 export default function Experience() {
-	const [showAll, setShowAll] = useState(false);
-	const displayedExperiences = showAll
-		? experiences
-		: experiences.slice(0, 3);
-
 	return (
 		<>
 			<Title />
@@ -222,84 +216,28 @@ export default function Experience() {
 					<div className="md:hidden absolute left-0 w-1 bg-gradient-to-b from-purple-600 via-purple-400 to-transparent h-full"></div>
 
 					<div className="space-y-12 md:space-y-16 relative">
-						<AnimatePresence>
-							{displayedExperiences.map((experience, index) => (
-								<div key={experience.id} className="relative">
-									<TimelineCard
-										experience={experience}
-										index={index}
-										isEven={index % 2 === 1}
-									/>
+						{experiences.map((experience, index) => (
+							<div key={experience.id} className="relative">
+								<TimelineCard
+									experience={experience}
+									index={index}
+									isEven={index % 2 === 1}
+								/>
 
-									<div
-										className={`absolute w-6 h-6 bg-purple-500 rounded-full border-4 border-purple-950 shadow-lg shadow-purple-500/30 z-30
-										md:left-1/2 md:-translate-x-1/2 md:top-4
-										left-0 -translate-x-1/2 top-5`}
-									/>
+								<div
+									className={`absolute w-6 h-6 bg-purple-500 rounded-full border-4 border-purple-950 shadow-lg shadow-purple-500/30 z-30
+									md:left-1/2 md:-translate-x-1/2 md:top-4
+									left-0 -translate-x-1/2 top-5`}
+								/>
 
-									<ExperienceCard
-										experience={experience}
-										index={index}
-										isEven={index % 2 === 1}
-									/>
-								</div>
-							))}
-						</AnimatePresence>
+								<ExperienceCard
+									experience={experience}
+									index={index}
+									isEven={index % 2 === 1}
+								/>
+							</div>
+						))}
 					</div>
-
-					{experiences.length > 3 && (
-						<motion.div
-							className="flex justify-center mt-12"
-							initial={{ opacity: 0 }}
-							whileInView={{ opacity: 1 }}
-							transition={{ delay: 0.5 }}
-						>
-							<button
-								onClick={() => setShowAll(!showAll)}
-								className="bg-purple-700/50 hover:bg-purple-600/70 border border-purple-400/40 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 shadow-lg shadow-purple-900/30 flex items-center gap-2"
-							>
-								{showAll ? (
-									<>
-										Show Less
-										<svg
-											className="w-4 h-4 transform rotate-180"
-											fill="none"
-											stroke="currentColor"
-											viewBox="0 0 24 24"
-										>
-											<path
-												strokeLinecap="round"
-												strokeLinejoin="round"
-												strokeWidth={2}
-												d="M19 9l-7 7-7-7"
-											/>
-										</svg>
-									</>
-								) : (
-									<>
-										View More Experience
-										<svg
-											className="w-4 h-4"
-											fill="none"
-											stroke="currentColor"
-											viewBox="0 0 24 24"
-										>
-											<path
-												strokeLinecap="round"
-												strokeLinejoin="round"
-												strokeWidth={2}
-												d="M19 9l-7 7-7-7"
-											/>
-										</svg>
-									</>
-								)}
-							</button>
-						</motion.div>
-					)}
-
-					{!showAll && (
-						<div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-purple-950 to-transparent pointer-events-none"></div>
-					)}
 				</div>
 			</Wrapper>
 		</>
