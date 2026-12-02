@@ -9,24 +9,78 @@ body {
 	font-family: var(--font-poppins), sans-serif !important;
 	color: #ffffff;
 	background-color: #09070f;
-	background-image:
-		radial-gradient(
-			ellipse 45rem 35rem at 8% 12%,
-			rgba(124, 58, 237, 0.16),
-			transparent 70%
-		),
-		radial-gradient(
-			ellipse 40rem 32rem at 90% 38%,
-			rgba(109, 40, 217, 0.13),
-			transparent 72%
-		),
-		radial-gradient(
-			ellipse 45rem 35rem at 48% 95%,
-			rgba(126, 34, 206, 0.11),
-			transparent 72%
-		);
-	background-repeat: no-repeat;
-	background-attachment: fixed;
+}
+
+/* moving, softly blurred ambient colors */
+.ambient-background {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.ambient-orb {
+	position: absolute;
+	display: block;
+	border-radius: 9999px;
+	filter: blur(108px);
+	opacity: 0.9;
+	transform: translate3d(0, 0, 0);
+	transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+
+.ambient-orb--violet {
+	top: -21%;
+	left: -14%;
+	width: 50vw;
+	height: 50vw;
+	background: radial-gradient(
+		circle,
+		rgba(124, 72, 226, 0.34) 0%,
+		rgba(124, 72, 226, 0.15) 43%,
+		transparent 72%
+	);
+}
+
+.ambient-orb--blue {
+	top: 12%;
+	right: -19%;
+	width: 48vw;
+	height: 48vw;
+	background: radial-gradient(
+		circle,
+		rgba(63, 88, 190, 0.27) 0%,
+		rgba(63, 88, 190, 0.12) 45%,
+		transparent 72%
+	);
+}
+
+.ambient-orb--pink {
+	bottom: -28%;
+	left: 17%;
+	width: 46vw;
+	height: 46vw;
+	background: radial-gradient(
+		circle,
+		rgba(166, 67, 142, 0.23) 0%,
+		rgba(166, 67, 142, 0.1) 46%,
+		transparent 72%
+	);
+}
+
+.ambient-orb--cyan {
+	right: 5%;
+	bottom: -17%;
+	width: 39vw;
+	height: 39vw;
+	background: radial-gradient(
+		circle,
+		rgba(48, 132, 153, 0.17) 0%,
+		rgba(48, 132, 153, 0.07) 45%,
+		transparent 72%
+	);
 }
 
 /* Hide scrollbar only for fullpage scroll pages */
@@ -102,4 +156,36 @@ a[title]:hover:after {
 ::selection {
 	background: #8b5cf6;
 	color: #ffffff;
+}
+
+@media (max-width: 768px) {
+	.ambient-orb {
+		filter: blur(76px);
+	}
+
+	.ambient-orb--violet {
+		width: 82vw;
+		height: 82vw;
+	}
+
+	.ambient-orb--blue {
+		width: 78vw;
+		height: 78vw;
+	}
+
+	.ambient-orb--pink {
+		width: 76vw;
+		height: 76vw;
+	}
+
+	.ambient-orb--cyan {
+		width: 68vw;
+		height: 68vw;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ambient-orb {
+		transition: none;
+	}
 }
