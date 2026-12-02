@@ -1,8 +1,14 @@
 
 "use client";
 
+import { useRef, useState } from "react";
 import Hr from "@/components/Hr";
-import { motion } from "framer-motion";
+import {
+	motion,
+	AnimatePresence,
+	useScroll,
+	useMotionValueEvent,
+} from "framer-motion";
 
 const experiences = [
 	{
@@ -93,97 +99,182 @@ const experiences = [
 	},
 ];
 
+const monthOrder = {
+	Jan: 1,
+	Feb: 2,
+	Mar: 3,
+	Apr: 4,
+	May: 5,
+	Jun: 6,
+	Jul: 7,
+	Aug: 8,
+	Sep: 9,
+	Oct: 10,
+	Nov: 11,
+	Dec: 12,
+};
+
+const orderedExperiences = [...experiences].sort((a, b) => {
+	const getDateValue = (date) => {
+		const [month, year] = date.split(" ");
+		return Number(year) * 12 + monthOrder[month];
+	};
+
+	return getDateValue(b.startDate) - getDateValue(a.startDate);
+});
+
 function Title() {
 	return (
 		<div className="mt-16 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
-			<div className="flex justify-center items-center flex-col my-5 self-start">
+			<div className="flex justify-center items-start flex-col my-5 self-start">
 				<Hr variant="long" />
+
 				<motion.h1
 					className="text-3xl font-bold mt-3 text-white"
 					initial={{ opacity: 0, x: -200 }}
 					whileInView={{ opacity: 1, x: 0 }}
-					transition={{ delay: 0.7, type: "spring" }}
+					viewport={{ once: true }}
+					transition={{ delay: 0.3, type: "spring" }}
 				>
 					Professional Experience
 				</motion.h1>
+
+				<motion.p
+					className="text-sm md:text-base text-purple-300 mt-3 tracking-wide"
+					initial={{ opacity: 0, y: 15 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ delay: 0.5, duration: 0.5 }}
+				>
+					Let's go back in time
+				</motion.p>
 			</div>
 		</div>
 	);
 }
 
-function TimelineCard({ experience, index, isEven }) {
+function YearDisplay({ year }) {
 	return (
-		<motion.div
-			initial={{ opacity: 0, y: -20 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			transition={{ delay: index * 0.15, duration: 0.5 }}
-			className={`flex px-10 md:px-0 ${
-				isEven
-					? "md:justify-center md:translate-x-68"
-					: "md:justify-center md:-translate-x-68"
-			} justify-center mb-4`}
-		>
-			<div className="bg-gradient-to-r from-purple-950 to-purple-800 text-white px-5 md:px-8 py-4 rounded-xl shadow-lg border border-purple-400/40 w-full max-w-[440px]">
-				<div className="grid grid-cols-2 gap-y-3">
-					<div className="text-center border-r border-purple-400/50">
-						<div className="text-sm font-bold">
-							{experience.startDate}
-						</div>
-						<div className="text-xs text-purple-200">Start</div>
-					</div>
+		<div className="relative flex flex-col justify-center">
+			<p className="text-xs uppercase tracking-[0.4em] text-purple-300/70 mb-4">
+				Experience timeline
+			</p>
 
-					<div className="text-center">
-						<div className="text-sm font-bold">
-							{experience.endDate}
-						</div>
-						<div className="text-xs text-purple-200">End</div>
-					</div>
+			<AnimatePresence mode="wait">
+				<motion.h2
+					key={year}
+					initial={{ opacity: 0, y: 35, filter: "blur(8px)" }}
+					animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+					exit={{ opacity: 0, y: -35, filter: "blur(8px)" }}
+					transition={{ duration: 0.45, ease: "easeInOut" }}
+					className="font-bold text-white leading-none tracking-tighter text-[clamp(5rem,11vw,11rem)]"
+				>
+					{year}
+				</motion.h2>
+			</AnimatePresence>
 
-					<div className="col-span-2 border-t border-purple-400/30 pt-3 text-center">
-						<div className="text-sm font-medium text-purple-100 break-words">
-							{experience.location}
-						</div>
-						<div className="text-xs text-purple-200">Location</div>
-					</div>
-				</div>
+			<div className="mt-7 flex items-center gap-3">
+				<div className="h-[2px] w-16 bg-purple-500" />
+				<span className="text-xs tracking-[0.25em] uppercase text-gray-400">
+					My journey
+				</span>
 			</div>
-		</motion.div>
+		</div>
 	);
 }
 
-function ExperienceCard({ experience, index, isEven }) {
+function ClockIcon() {
+	return (
+		<motion.svg
+			viewBox="0 0 48 48"
+			className="w-9 h-9 text-purple-300 shrink-0"
+			animate={{ rotate: 360 }}
+			transition={{
+				duration: 12,
+				repeat: Infinity,
+				ease: "linear",
+			}}
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+			aria-hidden="true"
+		>
+			<circle cx="24" cy="24" r="19" />
+			<circle cx="24" cy="24" r="2" fill="currentColor" />
+			<path d="M24 12V24L33 29" strokeLinecap="round" />
+			<path d="M24 3V7M45 24H41M24 45V41M3 24H7" />
+		</motion.svg>
+	);
+}
+
+function ExperiencePanel({ experience, index }) {
 	return (
 		<motion.div
-			initial={{ opacity: 0, y: 50 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			transition={{ delay: index * 0.2, duration: 0.6 }}
-			className={`relative group ${
-				isEven ? "md:ml-auto md:pl-12" : "md:mr-auto md:pr-12"
-			} md:w-1/2`}
+			key={experience.id}
+			initial={{ opacity: 0, y: 35, filter: "blur(8px)" }}
+			animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+			exit={{ opacity: 0, y: -25, filter: "blur(8px)" }}
+			transition={{ duration: 0.5, ease: "easeInOut" }}
+			className="w-full"
 		>
-			<div className="bg-purple-950/60 backdrop-blur-sm border border-purple-400/20 rounded-2xl p-6 shadow-lg hover:shadow-purple-900/40 hover:bg-purple-900/70 hover:border-purple-400/40 transition-all duration-300 ml-12 md:ml-0">
-				<div className="mb-4">
-					<h3 className="font-bold text-xl text-white mb-1">
-						{experience.company}
-					</h3>
-
-					<h4 className="font-medium text-lg text-purple-200">
-						{experience.position}
-						<span className="text-sm font-normal text-purple-300/70 ml-2">
-							• {experience.type}
+			<div className="bg-purple-950/60 backdrop-blur-md border border-purple-400/20 rounded-2xl p-5 md:p-8 shadow-lg hover:shadow-purple-900/40 hover:border-purple-400/40 transition-all duration-300">
+				{/* Date and clock */}
+				<div className="flex items-center justify-between gap-4 mb-5">
+					<div className="flex flex-col gap-2 min-w-0">
+						<span className="text-xs md:text-sm uppercase tracking-[0.18em] text-purple-200">
+							{experience.startDate} — {experience.endDate}
 						</span>
-					</h4>
+
+						<div className="h-[1px] w-full bg-purple-400/40" />
+					</div>
+
+					<ClockIcon />
 				</div>
 
-				<p className="text-gray-300 text-justify leading-relaxed mb-4">
+				{/* Experience number */}
+				<div className="flex items-center justify-between mb-5">
+					<span className="text-xs tracking-[0.25em] uppercase text-purple-300/70">
+						Work Experience
+					</span>
+
+					<span className="text-sm font-medium text-purple-200 tabular-nums">
+						{String(index + 1).padStart(2, "0")} /{" "}
+						{String(orderedExperiences.length).padStart(2, "0")}
+					</span>
+				</div>
+
+				{/* Company */}
+				<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-3 break-words">
+					{experience.company}
+				</h2>
+
+				{/* Position */}
+				<h3 className="text-lg md:text-xl font-semibold text-purple-200 mb-3">
+					{experience.position}
+				</h3>
+
+				{/* Type and location */}
+				<div className="flex flex-wrap items-center gap-2 mb-5">
+					<span className="text-xs md:text-sm text-purple-100 bg-purple-800/50 border border-purple-400/30 px-3 py-1 rounded-full">
+						{experience.type}
+					</span>
+
+					<span className="text-xs md:text-sm text-gray-400">
+						{experience.location}
+					</span>
+				</div>
+
+				{/* Description */}
+				<p className="text-sm md:text-base text-gray-300 leading-relaxed mb-6">
 					{experience.description}
 				</p>
 
+				{/* Skills */}
 				<div className="flex flex-wrap gap-2">
 					{experience.skills.map((skill, idx) => (
 						<span
 							key={idx}
-							className="bg-purple-800/50 hover:bg-purple-700/70 border border-purple-400/30 text-purple-100 px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 backdrop-blur-sm hover:scale-105"
+							className="bg-purple-800/50 hover:bg-purple-700/70 border border-purple-400/30 text-purple-100 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 backdrop-blur-sm hover:scale-105"
 						>
 							{skill}
 						</span>
@@ -194,52 +285,78 @@ function ExperienceCard({ experience, index, isEven }) {
 	);
 }
 
-function Wrapper({ children }) {
-	return (
-		<div className="mx-auto container px-6 py-10">
-			<div className="flex justify-center items-center flex-col">
-				{children}
-			</div>
-		</div>
-	);
-}
-
 export default function Experience() {
+	const scrollAreaRef = useRef(null);
+	const [activeIndex, setActiveIndex] = useState(0);
+
+	const { scrollYProgress } = useScroll({
+		target: scrollAreaRef,
+		offset: ["start start", "end end"],
+	});
+
+	useMotionValueEvent(scrollYProgress, "change", (latest) => {
+		const nextIndex = Math.round(
+			latest * (orderedExperiences.length - 1)
+		);
+
+		setActiveIndex(
+			Math.max(0, Math.min(nextIndex, orderedExperiences.length - 1))
+		);
+	});
+
+	const activeExperience = orderedExperiences[activeIndex];
+	const activeYear = activeExperience.startDate.split(" ")[1];
+
 	return (
 		<>
 			<Title />
 
-			<Wrapper>
-				<div className="relative w-full max-w-6xl mx-auto">
-					<div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-600 via-purple-400 to-transparent h-full"></div>
-
-					<div className="md:hidden absolute left-0 w-1 bg-gradient-to-b from-purple-600 via-purple-400 to-transparent h-full"></div>
-
-					<div className="space-y-12 md:space-y-16 relative">
-						{experiences.map((experience, index) => (
-							<div key={experience.id} className="relative">
-								<TimelineCard
-									experience={experience}
-									index={index}
-									isEven={index % 2 === 1}
-								/>
-
-								<div
-									className={`absolute w-6 h-6 bg-purple-500 rounded-full border-4 border-purple-950 shadow-lg shadow-purple-500/30 z-30
-									md:left-1/2 md:-translate-x-1/2 md:top-4
-									left-0 -translate-x-1/2 top-5`}
-								/>
-
-								<ExperienceCard
-									experience={experience}
-									index={index}
-									isEven={index % 2 === 1}
-								/>
+			<div className="mx-auto container px-6">
+				<div
+					ref={scrollAreaRef}
+					className="relative grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-5 md:gap-10"
+				>
+					{/* LEFT - STICKY YEAR */}
+					<div className="hidden md:block relative">
+						<div className="sticky top-0 h-screen flex items-center justify-center overflow-hidden">
+							<div className="w-full">
+								<YearDisplay year={activeYear} />
 							</div>
-						))}
+						</div>
+					</div>
+
+					{/* RIGHT - STICKY EXPERIENCE CONTENT */}
+					<div className="relative min-w-0">
+						<div className="sticky top-0 z-20 h-screen flex items-center py-6 md:py-10">
+							<div className="w-full">
+								{/* Mobile year display */}
+								<div className="md:hidden mb-5">
+									<YearDisplay year={activeYear} />
+								</div>
+
+								<AnimatePresence mode="wait">
+									<ExperiencePanel
+										key={activeExperience.id}
+										experience={activeExperience}
+										index={activeIndex}
+									/>
+								</AnimatePresence>
+							</div>
+						</div>
+
+						{/* SCROLL TRIGGERS */}
+						<div className="relative -mt-[100vh]">
+							{orderedExperiences.map((experience) => (
+								<div
+									key={experience.id}
+									className="h-screen w-full pointer-events-none"
+									aria-hidden="true"
+								/>
+							))}
+						</div>
 					</div>
 				</div>
-			</Wrapper>
+			</div>
 		</>
 	);
 }
