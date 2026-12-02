@@ -27,7 +27,7 @@ export default function AmbientBackground() {
 		let animationFrame = 0;
 
 		const updateGlows = () => {
-			const progress = scrollDistance * 0.00125;
+			const progress = scrollDistance * 0.0016;
 			const width = window.innerWidth;
 			const height = window.innerHeight;
 
@@ -36,15 +36,15 @@ export default function AmbientBackground() {
 				const speed = [0.78, 0.62, 0.91, 0.7][index] ?? 0.75;
 
 				const x =
-					Math.sin(progress * speed + phase) * width * 0.16 +
-					Math.sin(progress * 0.31 + phase * 1.7) * width * 0.055;
+					Math.sin(progress * speed + phase) * width * 0.25 +
+					Math.sin(progress * 0.34 + phase * 1.7) * width * 0.085;
 
 				const y =
-					Math.cos(progress * (speed * 0.73) + phase) * height * 0.15 +
-					Math.sin(progress * 0.27 + phase * 1.3) * height * 0.06;
+					Math.cos(progress * (speed * 0.73) + phase) * height * 0.22 +
+					Math.sin(progress * 0.29 + phase * 1.3) * height * 0.085;
 
 				const scale =
-					1 + Math.sin(progress * 0.38 + phase) * 0.09;
+					1 + Math.sin(progress * 0.46 + phase) * 0.12;
 
 				glow.style.transform =
 					`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
