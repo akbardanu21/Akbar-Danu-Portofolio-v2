@@ -25,8 +25,8 @@ export default function AmbientBackground() {
 
 		const updateGlow = () => {
 			const progress = scrollDistance * 0.0015;
-			const x = Math.sin(progress) * window.innerWidth * 0.32;
-			const y = Math.cos(progress * 0.78) * window.innerHeight * 0.28;
+			const x = Math.sin(progress) * window.innerWidth * 0.46;
+			const y = Math.cos(progress * 0.78) * window.innerHeight * 0.36;
 			const scale = 1 + Math.sin(progress * 0.42) * 0.045;
 
 			glow.style.transform =
@@ -69,20 +69,22 @@ export default function AmbientBackground() {
 			scheduleUpdate();
 		};
 
-		window.addEventListener("wheel", handleWheel, { passive: true });
+		window.addEventListener("wheel", handleWheel, { passive: true, capture: true });
 		window.addEventListener("scroll", handleScroll, { passive: true });
 		window.addEventListener("touchstart", handleTouchStart, {
 			passive: true,
+			capture: true,
 		});
 		window.addEventListener("touchmove", handleTouchMove, {
 			passive: true,
+			capture: true,
 		});
 
 		return () => {
-			window.removeEventListener("wheel", handleWheel);
+			window.removeEventListener("wheel", handleWheel, true);
 			window.removeEventListener("scroll", handleScroll);
-			window.removeEventListener("touchstart", handleTouchStart);
-			window.removeEventListener("touchmove", handleTouchMove);
+			window.removeEventListener("touchstart", handleTouchStart, true);
+			window.removeEventListener("touchmove", handleTouchMove, true);
 
 			if (animationFrame) {
 				window.cancelAnimationFrame(animationFrame);
