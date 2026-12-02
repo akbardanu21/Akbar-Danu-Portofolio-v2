@@ -28,7 +28,7 @@ export default function Page() {
 
 	return (
 		<>
-			<main className="overflow-hidden">
+			<main className="overflow-x-clip">
 				<FixedButton href="/#about">
 					<FontAwesomeIcon
 						icon={faChevronLeft}
