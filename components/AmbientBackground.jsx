@@ -15,29 +15,47 @@ export default function AmbientBackground() {
 
 		if (reduceMotion) return;
 
-		const glow = background.querySelector("[data-ambient-glow]");
-		if (!glow) return;
+		const glows = Array.from(
+			background.querySelectorAll("[data-ambient-glow]")
+		);
 
-		let scrollDistance = 0;
+		if (glows.length === 0) return;
+
+		let scrollDistance = window.scrollY;
 		let lastWindowY = window.scrollY;
 		let lastTouchY = 0;
 		let animationFrame = 0;
 
-		const updateGlow = () => {
-			const progress = scrollDistance * 0.0015;
-			const x = Math.sin(progress) * window.innerWidth * 0.46;
-			const y = Math.cos(progress * 0.78) * window.innerHeight * 0.36;
-			const scale = 1 + Math.sin(progress * 0.42) * 0.045;
+		const updateGlows = () => {
+			const progress = scrollDistance * 0.00125;
+			const width = window.innerWidth;
+			const height = window.innerHeight;
 
-			glow.style.transform =
-				`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+			glows.forEach((glow, index) => {
+				const phase = [0.2, 1.9, 3.6, 5.1][index] ?? index * 1.4;
+				const speed = [0.78, 0.62, 0.91, 0.7][index] ?? 0.75;
+
+				const x =
+					Math.sin(progress * speed + phase) * width * 0.16 +
+					Math.sin(progress * 0.31 + phase * 1.7) * width * 0.055;
+
+				const y =
+					Math.cos(progress * (speed * 0.73) + phase) * height * 0.15 +
+					Math.sin(progress * 0.27 + phase * 1.3) * height * 0.06;
+
+				const scale =
+					1 + Math.sin(progress * 0.38 + phase) * 0.09;
+
+				glow.style.transform =
+					`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+			});
 
 			animationFrame = 0;
 		};
 
 		const scheduleUpdate = () => {
 			if (!animationFrame) {
-				animationFrame = window.requestAnimationFrame(updateGlow);
+				animationFrame = window.requestAnimationFrame(updateGlows);
 			}
 		};
 
@@ -69,7 +87,10 @@ export default function AmbientBackground() {
 			scheduleUpdate();
 		};
 
-		window.addEventListener("wheel", handleWheel, { passive: true, capture: true });
+		window.addEventListener("wheel", handleWheel, {
+			passive: true,
+			capture: true,
+		});
 		window.addEventListener("scroll", handleScroll, { passive: true });
 		window.addEventListener("touchstart", handleTouchStart, {
 			passive: true,
@@ -79,6 +100,8 @@ export default function AmbientBackground() {
 			passive: true,
 			capture: true,
 		});
+
+		scheduleUpdate();
 
 		return () => {
 			window.removeEventListener("wheel", handleWheel, true);
@@ -98,10 +121,10 @@ export default function AmbientBackground() {
 			className="ambient-background"
 			aria-hidden="true"
 		>
-			<span
-				data-ambient-glow
-				className="ambient-glow"
-			/>
+			<span data-ambient-glow className="ambient-glow ambient-glow--one" />
+			<span data-ambient-glow className="ambient-glow ambient-glow--two" />
+			<span data-ambient-glow className="ambient-glow ambient-glow--three" />
+			<span data-ambient-glow className="ambient-glow ambient-glow--four" />
 		</div>
 	);
 }
