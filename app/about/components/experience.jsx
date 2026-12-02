@@ -174,7 +174,7 @@ function StickyStoryPanel({ experience }) {
 	const dateLabel = `${experience.startDate} — ${experience.endDate}`;
 
 	return (
-		<aside className="relative order-1 lg:col-start-2 lg:row-start-1 lg:row-span-1 lg:order-2 lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:self-start">
+		<aside className="relative order-1 lg:sticky lg:top-0 lg:order-2 lg:flex lg:h-screen lg:items-center">
 			<div className="w-full py-12 lg:py-10">
 				<p className="mb-4 text-xs font-medium uppercase tracking-[0.38em] text-purple-300/75 md:text-sm">
 					Professional Experience
@@ -304,11 +304,11 @@ export default function Experience() {
 	return (
 		<section className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-10 lg:py-24">
 			<div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-				{/* RIGHT: sticky story panel */}
+				{/* RIGHT: fixed story panel, shown first on small screens */}
 				<StickyStoryPanel experience={activeExperience} />
 
-				{/* LEFT: scrolling timeline; all experience cards stay visible */}
-				<div className="relative order-2 pb-10 lg:col-start-1 lg:row-start-1 lg:row-span-1 lg:order-1">
+				{/* LEFT: one continuous timeline; every experience card stays in the page */}
+				<div className="relative order-2 pb-10 lg:col-start-1 lg:row-start-1 lg:order-1">
 					<div
 						className="absolute bottom-8 left-[14px] top-2 w-px bg-gradient-to-b from-purple-300/80 via-purple-500/45 to-purple-500/5 md:left-[20px]"
 						aria-hidden="true"
