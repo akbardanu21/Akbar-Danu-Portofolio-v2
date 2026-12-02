@@ -146,7 +146,7 @@ function Title() {
 					viewport={{ once: true }}
 					transition={{ delay: 0.5, duration: 0.5 }}
 				>
-					Let&apos;s go back in time
+					Let us go back in time
 				</motion.p>
 			</div>
 		</div>
