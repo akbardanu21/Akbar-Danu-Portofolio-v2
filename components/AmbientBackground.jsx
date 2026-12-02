@@ -9,43 +9,35 @@ export default function AmbientBackground() {
 		const background = backgroundRef.current;
 		if (!background) return;
 
-		const reducedMotion = window.matchMedia(
+		const reduceMotion = window.matchMedia(
 			"(prefers-reduced-motion: reduce)"
 		).matches;
 
-		if (reducedMotion) return;
+		if (reduceMotion) return;
 
-		const orbs = Array.from(
-			background.querySelectorAll("[data-ambient-orb]")
-		);
+		const glow = background.querySelector("[data-ambient-glow]");
+		if (!glow) return;
 
 		let scrollDistance = 0;
 		let lastWindowY = window.scrollY;
 		let lastTouchY = 0;
 		let animationFrame = 0;
 
-		const updateOrbs = () => {
-			const progress = scrollDistance * 0.0022;
+		const updateGlow = () => {
+			const progress = scrollDistance * 0.0015;
+			const x = Math.sin(progress) * window.innerWidth * 0.32;
+			const y = Math.cos(progress * 0.78) * window.innerHeight * 0.28;
+			const scale = 1 + Math.sin(progress * 0.42) * 0.045;
 
-			orbs.forEach((orb, index) => {
-				const phase = index * 1.63;
-				const x = Math.sin(progress + phase) * (58 + index * 13);
-				const y =
-					Math.cos(progress * 0.82 + phase * 0.9) *
-					(48 + index * 15);
-				const scale =
-					1 + Math.sin(progress * 0.55 + phase) * 0.055;
-
-				orb.style.transform =
-					`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-			});
+			glow.style.transform =
+				`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
 
 			animationFrame = 0;
 		};
 
 		const scheduleUpdate = () => {
 			if (!animationFrame) {
-				animationFrame = window.requestAnimationFrame(updateOrbs);
+				animationFrame = window.requestAnimationFrame(updateGlow);
 			}
 		};
 
@@ -105,20 +97,8 @@ export default function AmbientBackground() {
 			aria-hidden="true"
 		>
 			<span
-				data-ambient-orb
-				className="ambient-orb ambient-orb--violet"
-			/>
-			<span
-				data-ambient-orb
-				className="ambient-orb ambient-orb--blue"
-			/>
-			<span
-				data-ambient-orb
-				className="ambient-orb ambient-orb--pink"
-			/>
-			<span
-				data-ambient-orb
-				className="ambient-orb ambient-orb--cyan"
+				data-ambient-glow
+				className="ambient-glow"
 			/>
 		</div>
 	);
