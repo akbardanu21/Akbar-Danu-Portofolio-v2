@@ -7,6 +7,7 @@ config.autoAddCss = false;
 import { Analytics } from "@vercel/analytics/react";
 import Chat from "@/components/Chat";
 import ClientTopProgressBar from "@/components/ClientTopProgressBar";
+import AmbientBackground from "@/components/AmbientBackground";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -70,11 +71,14 @@ export default function RootLayout({ children }) {
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
-				<ClientTopProgressBar />
-				<Navbar />
-				{children}
-				<Chat />
-				<Analytics />
+				<AmbientBackground />
+				<div className="relative z-10">
+					<ClientTopProgressBar />
+					<Navbar />
+					{children}
+					<Chat />
+					<Analytics />
+				</div>
 			</body>
 		</html>
 	);
