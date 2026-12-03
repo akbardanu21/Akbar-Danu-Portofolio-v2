@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://www.alvalens.my.id
+Host: https://akbar-danu-portofolio-v2-5225.vercel.app
 
 # Sitemaps
-Sitemap: https://www.alvalens.my.id/sitemap.xml
+Sitemap: https://akbar-danu-portofolio-v2-5225.vercel.app/sitemap.xml
