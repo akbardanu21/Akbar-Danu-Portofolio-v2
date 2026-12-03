@@ -1,63 +1,80 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark, faMusic } from "@fortawesome/free-solid-svg-icons";
+import { useEffect, useRef, useState } from "react";
 
-const PLAYLIST_EMBED_URL =
-	"https://www.youtube.com/embed/videoseries?list=PLasCo4J0LvvE&autoplay=1&playsinline=1&rel=0";
+const PLAYLIST_ID = "PLasCo4J0LvvE";
 
 export default function SoundtrackPlayer() {
-	const [isOpen, setIsOpen] = useState(false);
+	const iframeRef = useRef(null);
+	const playingRef = useRef(false);
+	const [playerSrc, setPlayerSrc] = useState("");
+
+	const announceState = (isPlaying) => {
+		playingRef.current = isPlaying;
+		window.dispatchEvent(
+			new CustomEvent("portfolio:soundtrack-state", {
+				detail: { isPlaying },
+			})
+		);
+	};
+
+	const sendCommand = (func) => {
+		iframeRef.current?.contentWindow?.postMessage(
+			JSON.stringify({ event: "command", func, args: [] }),
+			"*"
+		);
+	};
 
 	useEffect(() => {
-		const handlePlaySoundtrack = () => setIsOpen(true);
+		const startSoundtrack = () => {
+			if (!playerSrc) {
+				const origin = encodeURIComponent(window.location.origin);
+				setPlayerSrc(
+					`https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}&enablejsapi=1&autoplay=1&playsinline=1&rel=0&origin=${origin}`
+				);
+				announceState(true);
+				return;
+			}
 
-		window.addEventListener("portfolio:play-soundtrack", handlePlaySoundtrack);
-		return () => {
-			window.removeEventListener("portfolio:play-soundtrack", handlePlaySoundtrack);
+			sendCommand("playVideo");
+			announceState(true);
 		};
-	}, []);
 
-	if (!isOpen) return null;
+		const toggleSoundtrack = () => {
+			if (!playerSrc) {
+				startSoundtrack();
+				return;
+			}
+
+			const nextIsPlaying = !playingRef.current;
+			sendCommand(nextIsPlaying ? "playVideo" : "pauseVideo");
+			announceState(nextIsPlaying);
+		};
+
+		window.addEventListener("portfolio:play-soundtrack", startSoundtrack);
+		window.addEventListener("portfolio:toggle-soundtrack", toggleSoundtrack);
+
+		return () => {
+			window.removeEventListener("portfolio:play-soundtrack", startSoundtrack);
+			window.removeEventListener("portfolio:toggle-soundtrack", toggleSoundtrack);
+		};
+	}, [playerSrc]);
+
+	if (!playerSrc) return null;
 
 	return (
-		<aside
-			className="fixed bottom-4 right-4 z-[80] w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-purple-400/40 bg-[#09060f] shadow-[0_16px_60px_rgba(0,0,0,0.6)]"
-			aria-label="Persistent soundtrack player"
-		>
-			<div className="flex items-center justify-between gap-3 border-b border-purple-400/20 px-4 py-3">
-				<div className="flex min-w-0 items-center gap-2">
-					<FontAwesomeIcon icon={faMusic} className="text-sm text-purple-300" />
-					<div className="min-w-0">
-						<p className="truncate text-sm font-semibold text-white">My Soundtrack</p>
-						<p className="text-[10px] uppercase tracking-[0.16em] text-purple-300/70">
-							Playing across pages
-						</p>
-					</div>
-				</div>
-				<button
-					type="button"
-					onClick={() => setIsOpen(false)}
-					aria-label="Stop and close soundtrack player"
-					title="Stop music"
-					className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-purple-400/25 text-gray-300 transition-colors hover:bg-purple-500/20 hover:text-white"
-				>
-					<FontAwesomeIcon icon={faXmark} />
-				</button>
-			</div>
-
-			<div className="bg-black">
-				<iframe
-					className="block w-full"
-					height="190"
-					src={PLAYLIST_EMBED_URL}
-					title="My Soundtrack YouTube playlist"
-					allow="autoplay; encrypted-media; picture-in-picture; web-share"
-					allowFullScreen
-					referrerPolicy="strict-origin-when-cross-origin"
-				/>
-			</div>
-		</aside>
+		<iframe
+			ref={iframeRef}
+			src={playerSrc}
+			title="Background music player"
+			allow="autoplay; encrypted-media; picture-in-picture; web-share"
+			referrerPolicy="strict-origin-when-cross-origin"
+			aria-hidden="true"
+			tabIndex={-1}
+			className="pointer-events-none fixed left-[-10000px] top-0 h-[200px] w-[200px] opacity-0"
+			onLoad={() => {
+				if (playingRef.current) sendCommand("playVideo");
+			}}
+		/>
 	);
 }
