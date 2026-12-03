@@ -1,16 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const PLAYLIST_ID = "PLasCo4J0LvvE";
 
 export default function SoundtrackPlayer() {
+	const pathname = usePathname();
+	const [isMobile, setIsMobile] = useState(false);
+	const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
+	const showMobileMiniPlayer = isMobile && isAboutPage;
+
 	const playerMountRef = useRef(null);
 	const playerRef = useRef(null);
 	const playerReadyRef = useRef(false);
 	const playlistReadyRef = useRef(false);
 	const isPlayingRef = useRef(false);
 	const [playerStatus, setPlayerStatus] = useState("loading");
+
+	useEffect(() => {
+		const mediaQuery = window.matchMedia("(max-width: 767px)");
+		const updateDeviceMode = () => setIsMobile(mediaQuery.matches);
+		updateDeviceMode();
+		mediaQuery.addEventListener("change", updateDeviceMode);
+		return () => mediaQuery.removeEventListener("change", updateDeviceMode);
+	}, []);
+
+	useEffect(() => {
+		if (!isMobile || isAboutPage) return;
+
+		const player = playerRef.current;
+		if (!player || !playerReadyRef.current) return;
+
+		player.pauseVideo();
+		isPlayingRef.current = false;
+		window.dispatchEvent(
+			new CustomEvent("portfolio:soundtrack-state", {
+				detail: { isPlaying: false, isReady: true },
+			})
+		);
+	}, [isMobile, isAboutPage]);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -169,8 +198,13 @@ export default function SoundtrackPlayer() {
 
 	return (
 		<div
-			aria-hidden="true"
-			className="pointer-events-none fixed bottom-0 left-0 -z-50 h-[200px] w-[200px] overflow-hidden opacity-0"
+			aria-label={showMobileMiniPlayer ? "YouTube soundtrack mini player" : undefined}
+			aria-hidden={!showMobileMiniPlayer}
+			className={
+				showMobileMiniPlayer
+					? "fixed bottom-4 left-3 z-[40] h-[200px] w-[200px] overflow-hidden rounded-xl border border-purple-300/40 bg-black shadow-[0_12px_35px_rgba(0,0,0,0.55)] pointer-events-auto"
+					: "pointer-events-none fixed bottom-0 left-0 -z-50 h-[200px] w-[200px] overflow-hidden opacity-0"
+			}
 		>
 			<div
 				ref={playerMountRef}
