@@ -210,10 +210,10 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 					<ClockIcon rotation={clockRotation} />
 				</div>
 
-				<div className="relative mt-5 h-px w-full overflow-hidden bg-purple-400/20">
+				<div className="relative mt-5 h-[3px] w-full overflow-hidden rounded-full bg-purple-400/20">
 					<motion.div
-						className="absolute inset-y-0 left-0 w-[28%] bg-gradient-to-r from-transparent via-purple-200 to-transparent shadow-[0_0_12px_rgba(216,180,254,0.95)]"
-						style={{ x: linePosition }}
+						className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-purple-500 via-purple-300 to-purple-200 shadow-[0_0_12px_rgba(216,180,254,0.8)]"
+						style={{ scaleX: linePosition }}
 						aria-hidden="true"
 					/>
 				</div>
@@ -313,7 +313,7 @@ export default function Experience() {
 		offset: ["start start", "end end"],
 	});
 	const clockRotation = useTransform(scrollYProgress, [0, 1], [0, 720]);
-	const linePosition = useTransform(scrollYProgress, [0, 1], ["-100%", "400%"]);
+	const linePosition = scrollYProgress;
 
 	return (
 		<section ref={sectionRef} className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-10 lg:py-24">
