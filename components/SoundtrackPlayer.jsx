@@ -9,26 +9,27 @@ export default function SoundtrackPlayer() {
 	const playerRef = useRef(null);
 	const playerReadyRef = useRef(false);
 	const playlistReadyRef = useRef(false);
-	const pendingActionRef = useRef(null);
 	const isPlayingRef = useRef(false);
 	const [playerStatus, setPlayerStatus] = useState("loading");
 
 	useEffect(() => {
 		let cancelled = false;
 
-		const announceState = (isPlaying) => {
+		const announceState = (isPlaying, isReady = playlistReadyRef.current) => {
 			isPlayingRef.current = isPlaying;
 			window.dispatchEvent(
 				new CustomEvent("portfolio:soundtrack-state", {
-					detail: { isPlaying },
+					detail: { isPlaying, isReady },
 				})
 			);
 		};
 
 		const runAction = (action) => {
 			const player = playerRef.current;
+
+			// Never defer playback: on mobile, a delayed play call is no longer
+			// connected to the user's tap and may be blocked by browser policy.
 			if (!player || !playerReadyRef.current || !playlistReadyRef.current) {
-				pendingActionRef.current = action;
 				return;
 			}
 
@@ -60,6 +61,7 @@ export default function SoundtrackPlayer() {
 		window.addEventListener("portfolio:toggle-soundtrack", handleToggle);
 		window.addEventListener("portfolio:next-soundtrack", handleNext);
 		window.addEventListener("portfolio:previous-soundtrack", handlePrevious);
+		announceState(false, false);
 
 		const createPlayer = () => {
 			if (
@@ -86,7 +88,7 @@ export default function SoundtrackPlayer() {
 				events: {
 					onReady: (event) => {
 						playerReadyRef.current = true;
-						setPlayerStatus("ready");
+						setPlayerStatus("loading-playlist");
 						event.target.cuePlaylist({
 							listType: "playlist",
 							list: PLAYLIST_ID,
@@ -95,31 +97,30 @@ export default function SoundtrackPlayer() {
 					},
 					onStateChange: (event) => {
 						const states = window.YT?.PlayerState || {};
+
 						if (event.data === states.CUED) {
 							playlistReadyRef.current = true;
 							setPlayerStatus("ready");
-							if (pendingActionRef.current) {
-							const action = pendingActionRef.current;
-							pendingActionRef.current = null;
-							runAction(action);
-							}
+							announceState(false, true);
 						}
+
 						if (event.data === states.PLAYING) {
 							setPlayerStatus("playing");
-							announceState(true);
+							announceState(true, true);
 						}
+
 						if (event.data === states.PAUSED || event.data === states.ENDED) {
 							setPlayerStatus("ready");
-							announceState(false);
+							announceState(false, true);
 						}
 					},
 					onAutoplayBlocked: () => {
 						setPlayerStatus("tap-to-play");
-						announceState(false);
+						announceState(false, true);
 					},
 					onError: () => {
 						setPlayerStatus("error");
-						announceState(false);
+						announceState(false, false);
 					},
 				},
 			});
@@ -170,10 +171,10 @@ export default function SoundtrackPlayer() {
 					<p className="text-[10px] uppercase tracking-[0.15em] text-purple-300/70">
 						{playerStatus === "playing"
 							? "playing"
-							: playerStatus === "loading"
+							: playerStatus === "loading" || playerStatus === "loading-playlist"
 								? "loading player"
 								: playerStatus === "tap-to-play"
-									? "tap play to start"
+									? "browser blocked playback"
 									: playerStatus === "error"
 										? "player error"
 										: "ready"}
