@@ -1,7 +1,9 @@
 
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMusic, faPlay, faPause } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
 const navVariant = {
@@ -131,6 +133,22 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 const Navbar = () => {
 	const navRef = useRef(null);
 	const [isNavOpen, setIsNavOpen] = useState(false);
+	const [isSoundtrackPlaying, setIsSoundtrackPlaying] = useState(false);
+
+	useEffect(() => {
+		const handleSoundtrackState = (event) => {
+			setIsSoundtrackPlaying(Boolean(event.detail?.isPlaying));
+		};
+
+		window.addEventListener("portfolio:soundtrack-state", handleSoundtrackState);
+		return () => {
+			window.removeEventListener("portfolio:soundtrack-state", handleSoundtrackState);
+		};
+	}, []);
+
+	const toggleSoundtrack = () => {
+		window.dispatchEvent(new Event("portfolio:toggle-soundtrack"));
+	};
 
 	const toggleNav = () => {
 		setIsNavOpen(!isNavOpen);
@@ -151,7 +169,22 @@ const Navbar = () => {
 					</h1>
 				</div>
 
-				<div className="flex flex-row items-center">
+				<div className="flex flex-row items-center gap-4">
+					<button
+						type="button"
+						aria-label={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						aria-pressed={isSoundtrackPlaying}
+						title={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						onClick={toggleSoundtrack}
+						className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 ${
+							isSoundtrackPlaying
+								? "border-purple-300/60 bg-purple-500/20 text-purple-200"
+								: "border-white/15 bg-black/20 text-gray-300 hover:border-purple-300/50 hover:text-white"
+						}`}
+					>
+						<FontAwesomeIcon icon={isSoundtrackPlaying ? faPause : faPlay} className="text-sm" />
+						<span className="sr-only">My soundtrack</span>
+					</button>
 					<button
 						aria-label={isNavOpen ? "Close menu" : "Open menu"}
 						className="burger button flex flex-col justify-center items-center space-y-1.5"
