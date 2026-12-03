@@ -36,7 +36,7 @@ const Card = () => {
 				</button>
 			</div>
 			<p className="mt-3 text-xs text-gray-500">
-				The music player stays available as you explore the website
+				Music keeps playing while you explore the website
 			</p>
 		</div>
 	);
