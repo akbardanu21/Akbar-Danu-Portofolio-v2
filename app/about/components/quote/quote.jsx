@@ -37,7 +37,7 @@ export default function Quote() {
 	return (
 		<Wrapper>
 			<div ref={ref} className="text-center">
-				<h3 className="text-[2rem]">
+				<h3 className="text-[2rem] md:text-5xl">
 					{text1.map((word, index) => (
 						<motion.span
 							key={index}
@@ -61,7 +61,7 @@ export default function Quote() {
 						</motion.span>
 					))}
 				</h3>
-				<h3 className="text-xl">
+				<h3 className="text-xl md:text-3xl">
 					{text2.map((word, index) => (
 						<motion.span
 							key={index + text1.length}
