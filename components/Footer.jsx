@@ -17,7 +17,7 @@ export default function Footer({
 			<div className="flex justify-center items-center flex-col mt-5 self-center min-h-[50vh] border-b-2 min-w-[80vw]">
 				<Link href={href}>
 					<motion.h2
-						className="text-[clamp(0.7rem,3.4vw,1.25rem)] md:text-xl font-medium mt-3 px-2 text-center text-gray-400 hover:underline whitespace-normal md:whitespace-nowrap leading-tight md:leading-none md:tracking-[0.5rem]"
+						className="text-[clamp(0.55rem,2.6vw,0.85rem)] md:text-xl font-medium mt-3 px-2 text-center text-gray-400 hover:underline whitespace-normal md:whitespace-nowrap leading-tight md:leading-none md:tracking-[0.5rem]"
 						initial={{
 							opacity: 0,
 							x: -100,
@@ -34,7 +34,7 @@ export default function Footer({
 					</motion.h2>
 
 					<motion.h1
-						className="text-[clamp(1.3rem,6vw,2.5rem)] md:text-7xl font-medium mt-3 hover:underline whitespace-nowrap leading-none"
+						className="text-[clamp(0.95rem,4vw,1.25rem)] md:text-7xl font-medium mt-3 hover:underline whitespace-nowrap leading-none"
 						initial={{
 							opacity: 0,
 							x: 100,
