@@ -175,7 +175,7 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 	const dateLabel = `${experience.startDate} — ${experience.endDate}`;
 
 	return (
-		<aside className="sticky top-0 z-30 order-1 w-full self-start border-b border-purple-400/15 bg-[#07050b]/95 backdrop-blur-xl lg:col-start-1 lg:row-start-1 lg:row-span-1 lg:order-1 lg:flex lg:h-screen lg:items-center lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:sticky lg:top-0 lg:self-start">
+		<aside className="sticky top-16 z-30 order-1 w-full self-start border-b border-purple-400/15 bg-[#07050b]/95 backdrop-blur-xl lg:col-start-1 lg:row-start-1 lg:row-span-1 lg:order-1 lg:flex lg:h-screen lg:items-center lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:sticky lg:top-0 lg:self-start">
 			<div className="w-full py-4 lg:py-10">
 				<p className="mb-4 text-xs font-medium uppercase tracking-[0.38em] text-purple-300/75 md:text-sm">
 					Professional Experience
