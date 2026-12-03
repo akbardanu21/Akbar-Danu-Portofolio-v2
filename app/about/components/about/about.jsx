@@ -1,6 +1,5 @@
 
 import Image from "next/image";
-import Card from "./spotify/card";
 import { motion } from "framer-motion";
 import Me1 from "@/public/image/me2.webp";
 import Me2 from "@/public/image/me7.webp";
@@ -150,7 +149,6 @@ export default function About() {
 						. Dengan menggabungkan pengalaman kerja, pengetahuan akademis, dan keterampilan kreatif, saya ingin memperluas wawasan profesional serta memberikan kontribusi yang bermanfaat dalam berbagai proyek dan peluang bisnis di masa mendatang.
 					</p>
 
-					<Card />
 				</motion.div>
 			</div>
 		</>
