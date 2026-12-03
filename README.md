@@ -1,4 +1,4 @@
-# Alvalens Portfolio
+# Akbar Danu Portfolio
 
 ![visitor badge](https://visitor-badge.laobi.icu/badge?page_id=aleph-discord-bot.visitor-badge)
 
@@ -38,8 +38,8 @@ Personal portfolio website built with Next.js 15, featuring fullpage scrolling, 
 ### Installation
 
 ```bash
-git clone https://github.com/Alvalens/Alvalens-porto-2-nextJs.git
-cd Alvalens-porto-2-nextJs
+git clone https://github.com/synexsan21-web/Akbar-Danu-Portofolio-v2.git
+cd Akbar-Danu-Portofolio-v2
 pnpm install
 ```
 
@@ -128,4 +128,4 @@ Contributions are welcome! If you find any issues or have suggestions, feel free
 
 This project is licensed under the GPL-3.0 License — see the [LICENSE](LICENSE) file for details.
 
-Copyright (C) 2025 Alvalen Shafelbilyunazra
+Copyright (C) 2026 Akbar Danu
