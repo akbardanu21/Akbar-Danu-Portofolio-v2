@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Chat from "@/components/Chat";
 import ClientTopProgressBar from "@/components/ClientTopProgressBar";
 import AmbientBackground from "@/components/AmbientBackground";
+import SoundtrackPlayer from "@/components/SoundtrackPlayer";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
 					<Chat />
 					<Analytics />
 				</div>
+				<SoundtrackPlayer />
 			</body>
 		</html>
 	);
