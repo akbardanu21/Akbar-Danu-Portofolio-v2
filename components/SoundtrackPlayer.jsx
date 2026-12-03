@@ -202,13 +202,13 @@ export default function SoundtrackPlayer() {
 			aria-hidden={!showMobileMiniPlayer}
 			className={
 				showMobileMiniPlayer
-					? "fixed bottom-4 left-3 z-[40] h-[200px] w-[200px] overflow-hidden rounded-xl border border-purple-300/40 bg-black shadow-[0_12px_35px_rgba(0,0,0,0.55)] pointer-events-auto"
+					? "relative mx-auto my-6 aspect-video w-[min(90vw,320px)] overflow-hidden rounded-xl border border-purple-300/40 bg-black pointer-events-auto"
 					: "pointer-events-none fixed bottom-0 left-0 -z-50 h-[200px] w-[200px] overflow-hidden opacity-0"
 			}
 		>
 			<div
 				ref={playerMountRef}
-				className="h-[200px] w-[200px] [&_iframe]:!h-full [&_iframe]:!w-full"
+				className="h-full w-full [&_iframe]:!h-full [&_iframe]:!w-full"
 			/>
 		</div>
 	);
