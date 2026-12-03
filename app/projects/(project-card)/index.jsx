@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index, activeCategory }) {
 						}}>
 						<Image
 							src={project.thumbnail}
-							alt="Alvalens"
+							alt="Akbar Danu"
 							fill
 							placeholder="blur"
 							className="bg-slate-950 opacity-20 group-hover/tes:opacity-100 transition-all ease duration-500 object-cover"
