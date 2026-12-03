@@ -1,12 +1,39 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons";
-import { faPlay } from "@fortawesome/free-solid-svg-icons";
+import {
+	faPlay,
+	faPause,
+	faBackwardStep,
+	faForwardStep,
+} from "@fortawesome/free-solid-svg-icons";
 
 const Card = () => {
-	const startSoundtrack = () => {
-		window.dispatchEvent(new Event("portfolio:play-soundtrack"));
+	const [isPlaying, setIsPlaying] = useState(false);
+	const [isReady, setIsReady] = useState(false);
+
+	useEffect(() => {
+		const handleSoundtrackState = (event) => {
+			setIsPlaying(Boolean(event.detail?.isPlaying));
+			setIsReady(Boolean(event.detail?.isReady));
+		};
+
+		window.addEventListener("portfolio:soundtrack-state", handleSoundtrackState);
+		window.dispatchEvent(new Event("portfolio:request-soundtrack-state"));
+
+		return () => {
+			window.removeEventListener("portfolio:soundtrack-state", handleSoundtrackState);
+		};
+	}, []);
+
+	const toggleSoundtrack = () => {
+		window.dispatchEvent(new Event("portfolio:toggle-soundtrack"));
+	};
+
+	const skipTrack = (direction) => {
+		window.dispatchEvent(new Event(`portfolio:${direction}-soundtrack`));
 	};
 
 	return (
@@ -22,21 +49,53 @@ const Card = () => {
 						</h3>
 						<p className="text-xs text-gray-400 md:text-sm">
 							A playlist of songs I enjoy
-					</p>
+						</p>
 					</div>
 				</div>
 
-				<button
-					type="button"
-					onClick={startSoundtrack}
-					className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-purple-300/40 bg-purple-500/15 px-5 py-3 text-sm font-semibold text-purple-100 transition-colors duration-300 hover:border-purple-200/70 hover:bg-purple-500/30 sm:w-auto"
-				>
-					<FontAwesomeIcon icon={faPlay} className="text-xs" />
-					Play playlist
-				</button>
+				<div className="flex w-full items-center justify-center gap-3 sm:w-auto">
+					<button
+						type="button"
+						aria-label="Previous song"
+						title="Previous song"
+						disabled={!isReady}
+						onClick={() => skipTrack("previous")}
+						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
+					>
+						<FontAwesomeIcon icon={faBackwardStep} />
+					</button>
+
+					<button
+						type="button"
+						aria-label={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						title={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						aria-pressed={isPlaying}
+						disabled={!isReady}
+						onClick={toggleSoundtrack}
+						className="flex h-12 w-12 items-center justify-center rounded-full border border-purple-300/50 bg-purple-500/20 text-purple-100 transition-colors hover:bg-purple-500/35 disabled:cursor-not-allowed disabled:opacity-35"
+					>
+						<FontAwesomeIcon icon={isPlaying ? faPause : faPlay} />
+					</button>
+
+					<button
+						type="button"
+						aria-label="Next song"
+						title="Next song"
+						disabled={!isReady}
+						onClick={() => skipTrack("next")}
+						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
+					>
+						<FontAwesomeIcon icon={faForwardStep} />
+					</button>
+				</div>
 			</div>
+
 			<p className="mt-3 text-xs text-gray-500">
-				Music keeps playing while you explore the website
+				{!isReady
+					? "Preparing playlist..."
+					: isPlaying
+						? "Now playing · music continues as you explore"
+						: "Paused · press play to continue"}
 			</p>
 		</div>
 	);
