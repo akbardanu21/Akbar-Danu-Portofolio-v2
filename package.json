@@ -1,12 +1,12 @@
 {
-  "name": "alvalen-portfolio-website",
+  "name": "akbar-danu-portfolio-website",
   "author": {
-    "name": "Alvalen Shafelbilyunazra",
-    "email": "alvalen.shafel04@gmail.com",
-    "url": "https://alvalens.my.id"
+    "name": "Akbar Danu",
+    "email": "dw7753121@gmail.com",
+    "url": "https://akbar-danu-portofolio-v2-5225.vercel.app"
   },
   "license": "GPL-3.0",
-  "copyright": "Copyright (C) 2025 Alvalen Shafelbilyunazra",
+  "copyright": "Copyright (C) 2026 Akbar Danu",
   "version": "1.0.0",
   "private": true,
   "scripts": {
