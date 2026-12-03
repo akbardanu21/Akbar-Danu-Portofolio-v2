@@ -5,6 +5,8 @@ import {
 	AnimatePresence,
 	motion,
 	useInView,
+	useScroll,
+	useTransform,
 } from "framer-motion";
 
 const experiences = [
@@ -120,13 +122,12 @@ const orderedExperiences = [...experiences].sort((a, b) => {
 	return getDateValue(b.startDate) - getDateValue(a.startDate);
 });
 
-function ClockIcon() {
+function ClockIcon({ rotation }) {
 	return (
 		<motion.svg
 			viewBox="0 0 48 48"
 			className="h-9 w-9 shrink-0 text-purple-300 md:h-11 md:w-11"
-			animate={{ rotate: 360 }}
-			transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+			style={{ rotate: rotation }}
 			fill="none"
 			stroke="currentColor"
 			strokeWidth="1.5"
@@ -169,7 +170,7 @@ function YearDisplay({ year }) {
 	);
 }
 
-function StickyStoryPanel({ experience }) {
+function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 	const year = experience.startDate.split(" ")[1];
 	const dateLabel = `${experience.startDate} — ${experience.endDate}`;
 
@@ -206,10 +207,16 @@ function StickyStoryPanel({ experience }) {
 							</motion.p>
 						</AnimatePresence>
 					</div>
-					<ClockIcon />
+					<ClockIcon rotation={clockRotation} />
 				</div>
 
-				<div className="mt-5 h-px w-full bg-gradient-to-r from-purple-400/90 via-purple-400/35 to-transparent" />
+				<div className="relative mt-5 h-px w-full overflow-hidden bg-purple-400/20">
+					<motion.div
+						className="absolute inset-y-0 left-0 w-[28%] bg-gradient-to-r from-transparent via-purple-200 to-transparent shadow-[0_0_12px_rgba(216,180,254,0.95)]"
+						style={{ x: linePosition }}
+						aria-hidden="true"
+					/>
+				</div>
 				<p className="mt-5 text-xs uppercase tracking-[0.28em] text-gray-500">
 					A journey through my experience
 				</p>
@@ -299,13 +306,24 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 
 export default function Experience() {
 	const [activeIndex, setActiveIndex] = useState(0);
+	const sectionRef = useRef(null);
 	const activeExperience = orderedExperiences[activeIndex] || orderedExperiences[0];
+	const { scrollYProgress } = useScroll({
+		target: sectionRef,
+		offset: ["start start", "end end"],
+	});
+	const clockRotation = useTransform(scrollYProgress, [0, 1], [0, 720]);
+	const linePosition = useTransform(scrollYProgress, [0, 1], ["-100%", "400%"]);
 
 	return (
-		<section className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-10 lg:py-24">
+		<section ref={sectionRef} className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-10 lg:py-24">
 			<div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
 				{/* LEFT: sticky story panel */}
-				<StickyStoryPanel experience={activeExperience} />
+				<StickyStoryPanel
+					experience={activeExperience}
+					clockRotation={clockRotation}
+					linePosition={linePosition}
+				/>
 
 				{/* RIGHT: scrolling timeline; all experience cards stay visible */}
 				<div className="relative order-2 pb-10 lg:col-start-2 lg:row-start-1 lg:row-span-1 lg:order-2">
