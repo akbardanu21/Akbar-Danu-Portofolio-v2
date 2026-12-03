@@ -139,10 +139,12 @@ const Navbar = () => {
 	const navRef = useRef(null);
 	const [isNavOpen, setIsNavOpen] = useState(false);
 	const [isSoundtrackPlaying, setIsSoundtrackPlaying] = useState(false);
+	const [isSoundtrackReady, setIsSoundtrackReady] = useState(false);
 
 	useEffect(() => {
 		const handleSoundtrackState = (event) => {
 			setIsSoundtrackPlaying(Boolean(event.detail?.isPlaying));
+			setIsSoundtrackReady(Boolean(event.detail?.isReady));
 		};
 
 		window.addEventListener("portfolio:soundtrack-state", handleSoundtrackState);
@@ -183,21 +185,25 @@ const Navbar = () => {
 						type="button"
 						aria-label="Previous song"
 						title="Previous song"
+						disabled={!isSoundtrackReady}
 						onClick={() => skipTrack("previous")}
-						className="flex h-7 w-7 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
+						className="flex h-7 w-7 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 disabled:cursor-not-allowed disabled:opacity-35 md:h-10 md:w-10"
 					>
 						<FontAwesomeIcon icon={faBackwardStep} className="text-sm md:text-base" />
 					</button>
 					<button
 						type="button"
-						aria-label={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						aria-label={!isSoundtrackReady ? "Soundtrack is loading" : isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
 						aria-pressed={isSoundtrackPlaying}
-						title={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						title={!isSoundtrackReady ? "Soundtrack is loading" : isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						disabled={!isSoundtrackReady}
 						onClick={toggleSoundtrack}
 						className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-300 md:h-10 md:w-10 ${
-							isSoundtrackPlaying
-								? "border-purple-300/60 bg-purple-500/20 text-purple-200"
-								: "border-white/15 bg-black/20 text-gray-300 hover:border-purple-300/50 hover:text-white"
+							!isSoundtrackReady
+								? "cursor-wait border-white/10 bg-black/10 text-gray-500"
+								: isSoundtrackPlaying
+									? "border-purple-300/60 bg-purple-500/20 text-purple-200"
+									: "border-white/15 bg-black/20 text-gray-300 hover:border-purple-300/50 hover:text-white"
 						}`}
 					>
 						<FontAwesomeIcon icon={isSoundtrackPlaying ? faPause : faPlay} className="text-sm" />
@@ -207,8 +213,9 @@ const Navbar = () => {
 						type="button"
 						aria-label="Next song"
 						title="Next song"
+						disabled={!isSoundtrackReady}
 						onClick={() => skipTrack("next")}
-						className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
+						className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 disabled:cursor-not-allowed disabled:opacity-35 md:h-10 md:w-10"
 					>
 						<FontAwesomeIcon icon={faForwardStep} className="text-sm md:text-base" />
 					</button>
