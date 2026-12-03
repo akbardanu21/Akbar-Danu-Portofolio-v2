@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlay, faPause } from "@fortawesome/free-solid-svg-icons";
+import {
+	faPlay,
+	faPause,
+	faBackwardStep,
+	faForwardStep,
+} from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
 const navVariant = {
@@ -150,6 +155,10 @@ const Navbar = () => {
 		window.dispatchEvent(new Event("portfolio:toggle-soundtrack"));
 	};
 
+	const skipTrack = (direction) => {
+		window.dispatchEvent(new Event(`portfolio:${direction}-soundtrack`));
+	};
+
 	const toggleNav = () => {
 		setIsNavOpen(!isNavOpen);
 	};
@@ -169,7 +178,16 @@ const Navbar = () => {
 					</h1>
 				</div>
 
-				<div className="flex flex-row items-center gap-4">
+				<div className="flex flex-row items-center gap-1.5 md:gap-3">
+					<button
+						type="button"
+						aria-label="Previous song"
+						title="Previous song"
+						onClick={() => skipTrack("previous")}
+						className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
+					>
+						<FontAwesomeIcon icon={faBackwardStep} className="text-sm md:text-base" />
+					</button>
 					<button
 						type="button"
 						aria-label={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
@@ -184,6 +202,15 @@ const Navbar = () => {
 					>
 						<FontAwesomeIcon icon={isSoundtrackPlaying ? faPause : faPlay} className="text-sm" />
 						<span className="sr-only">My soundtrack</span>
+					</button>
+					<button
+						type="button"
+						aria-label="Next song"
+						title="Next song"
+						onClick={() => skipTrack("next")}
+						className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
+					>
+						<FontAwesomeIcon icon={faForwardStep} className="text-sm md:text-base" />
 					</button>
 					<button
 						aria-label={isNavOpen ? "Close menu" : "Open menu"}
