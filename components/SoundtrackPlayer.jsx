@@ -9,23 +9,23 @@ export default function SoundtrackPlayer() {
 	const playingRef = useRef(false);
 	const [playerSrc, setPlayerSrc] = useState("");
 
-	const announceState = (isPlaying) => {
-		playingRef.current = isPlaying;
-		window.dispatchEvent(
-			new CustomEvent("portfolio:soundtrack-state", {
-				detail: { isPlaying },
-			})
-		);
-	};
-
-	const sendCommand = (func) => {
-		iframeRef.current?.contentWindow?.postMessage(
-			JSON.stringify({ event: "command", func, args: [] }),
-			"*"
-		);
-	};
-
 	useEffect(() => {
+		const announceState = (isPlaying) => {
+			playingRef.current = isPlaying;
+			window.dispatchEvent(
+				new CustomEvent("portfolio:soundtrack-state", {
+					detail: { isPlaying },
+				})
+			);
+		};
+
+		const sendCommand = (func) => {
+			iframeRef.current?.contentWindow?.postMessage(
+				JSON.stringify({ event: "command", func, args: [] }),
+				"*"
+			);
+		};
+
 		const startSoundtrack = () => {
 			if (!playerSrc) {
 				const origin = encodeURIComponent(window.location.origin);
@@ -73,7 +73,12 @@ export default function SoundtrackPlayer() {
 			tabIndex={-1}
 			className="pointer-events-none fixed left-[-10000px] top-0 h-[200px] w-[200px] opacity-0"
 			onLoad={() => {
-				if (playingRef.current) sendCommand("playVideo");
+				if (playingRef.current) {
+					iframeRef.current?.contentWindow?.postMessage(
+						JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+						"*"
+					);
+				}
 			}}
 		/>
 	);
