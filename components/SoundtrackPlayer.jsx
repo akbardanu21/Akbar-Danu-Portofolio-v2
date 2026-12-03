@@ -54,13 +54,26 @@ export default function SoundtrackPlayer() {
 		const handlePlay = () => runAction("play");
 		const handleNext = () => runAction("next");
 		const handlePrevious = () => runAction("previous");
-		const handleToggle = () =>
-			runAction(isPlayingRef.current ? "pause" : "play");
+		const handleToggle = () => {
+			const player = playerRef.current;
+			if (!player || !playerReadyRef.current || !playlistReadyRef.current) return;
+
+			const states = window.YT?.PlayerState || {};
+			const currentState = player.getPlayerState?.();
+			const shouldPause =
+				currentState === states.PLAYING ||
+				currentState === states.BUFFERING;
+
+			runAction(shouldPause ? "pause" : "play");
+		};
+		const handleRequestState = () =>
+			announceState(isPlayingRef.current, playlistReadyRef.current);
 
 		window.addEventListener("portfolio:play-soundtrack", handlePlay);
 		window.addEventListener("portfolio:toggle-soundtrack", handleToggle);
 		window.addEventListener("portfolio:next-soundtrack", handleNext);
 		window.addEventListener("portfolio:previous-soundtrack", handlePrevious);
+		window.addEventListener("portfolio:request-soundtrack-state", handleRequestState);
 		announceState(false, false);
 
 		const createPlayer = () => {
@@ -146,6 +159,7 @@ export default function SoundtrackPlayer() {
 			window.removeEventListener("portfolio:toggle-soundtrack", handleToggle);
 			window.removeEventListener("portfolio:next-soundtrack", handleNext);
 			window.removeEventListener("portfolio:previous-soundtrack", handlePrevious);
+			window.removeEventListener("portfolio:request-soundtrack-state", handleRequestState);
 			if (playerRef.current?.destroy) playerRef.current.destroy();
 			playerRef.current = null;
 			playerReadyRef.current = false;
