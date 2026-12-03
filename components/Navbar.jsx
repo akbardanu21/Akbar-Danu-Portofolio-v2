@@ -167,7 +167,7 @@ const Navbar = () => {
 		<>
 			<nav
 				ref={navRef}
-				className={`navbar px-5 md:px-24 w-screen fixed transition-colors ease duration-500 ${
+				className={`navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${
 					isNavOpen
 						? "backdrop-filter backdrop-blur-md bg-purple-950 bg-opacity-70"
 						: "backdrop-filter backdrop-blur-md"
@@ -178,13 +178,13 @@ const Navbar = () => {
 					</h1>
 				</div>
 
-				<div className="flex flex-row items-center gap-1.5 md:gap-3">
+				<div className="flex flex-row items-center gap-1 md:gap-3">
 					<button
 						type="button"
 						aria-label="Previous song"
 						title="Previous song"
 						onClick={() => skipTrack("previous")}
-						className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
+						className="flex h-7 w-7 items-center justify-center rounded-full text-gray-300 transition-colors hover:text-purple-200 md:h-10 md:w-10"
 					>
 						<FontAwesomeIcon icon={faBackwardStep} className="text-sm md:text-base" />
 					</button>
@@ -194,7 +194,7 @@ const Navbar = () => {
 						aria-pressed={isSoundtrackPlaying}
 						title={isSoundtrackPlaying ? "Pause soundtrack" : "Play soundtrack"}
 						onClick={toggleSoundtrack}
-						className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 ${
+						className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-300 md:h-10 md:w-10 ${
 							isSoundtrackPlaying
 								? "border-purple-300/60 bg-purple-500/20 text-purple-200"
 								: "border-white/15 bg-black/20 text-gray-300 hover:border-purple-300/50 hover:text-white"
