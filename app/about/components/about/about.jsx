@@ -149,7 +149,23 @@ export default function About() {
 						</span>
 						. Dengan menggabungkan pengalaman kerja, pengetahuan akademis, dan keterampilan kreatif, saya ingin memperluas wawasan profesional serta memberikan kontribusi yang bermanfaat dalam berbagai proyek dan peluang bisnis di masa mendatang.
 					</p>
-					<Card />
+
+					<div className="mt-5 w-full md:hidden">
+						<div className="aspect-video w-full overflow-hidden rounded-xl border border-purple-400/30 bg-black">
+							<iframe
+								className="h-full w-full"
+								src="https://www.youtube.com/embed/videoseries?list=PLasCo4J0LvvE&playsinline=1&rel=0"
+								title="My Soundtrack playlist"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+								allowFullScreen
+								referrerPolicy="strict-origin-when-cross-origin"
+							/>
+						</div>
+					</div>
+
+					<div className="hidden w-full md:block">
+						<Card />
+					</div>
 
 				</motion.div>
 			</div>
