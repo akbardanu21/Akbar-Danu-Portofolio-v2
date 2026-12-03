@@ -5,6 +5,7 @@ import Me1 from "@/public/image/me2.webp";
 import Me2 from "@/public/image/me7.webp";
 import Me3 from "@/public/image/me3.webp";
 import Hr from "@/components/Hr";
+import Card from "./spotify/card";
 
 function Title() {
 	return (
@@ -148,6 +149,7 @@ export default function About() {
 						</span>
 						. Dengan menggabungkan pengalaman kerja, pengetahuan akademis, dan keterampilan kreatif, saya ingin memperluas wawasan profesional serta memberikan kontribusi yang bermanfaat dalam berbagai proyek dan peluang bisnis di masa mendatang.
 					</p>
+					<Card />
 
 				</motion.div>
 			</div>
