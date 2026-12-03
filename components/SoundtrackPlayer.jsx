@@ -42,6 +42,9 @@ export default function SoundtrackPlayer() {
 	}, [isMobile, isAboutPage]);
 
 	useEffect(() => {
+		// Mobile uses the visible About-page iframe; keep this global API player for desktop only.
+		if (window.matchMedia("(max-width: 767px)").matches) return;
+
 		let cancelled = false;
 
 		const announceState = (isPlaying, isReady = playlistReadyRef.current) => {
