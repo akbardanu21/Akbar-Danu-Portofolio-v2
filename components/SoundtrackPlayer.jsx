@@ -86,20 +86,16 @@ export default function SoundtrackPlayer() {
 					origin: window.location.origin,
 				},
 				events: {
-					onReady: (event) => {
+					onReady: () => {
 						playerReadyRef.current = true;
-						setPlayerStatus("loading-playlist");
-						event.target.cuePlaylist({
-							listType: "playlist",
-							list: PLAYLIST_ID,
-							index: 0,
-						});
+						playlistReadyRef.current = true;
+						setPlayerStatus("ready");
+						announceState(false, true);
 					},
 					onStateChange: (event) => {
 						const states = window.YT?.PlayerState || {};
 
 						if (event.data === states.CUED) {
-							playlistReadyRef.current = true;
 							setPlayerStatus("ready");
 							announceState(false, true);
 						}
