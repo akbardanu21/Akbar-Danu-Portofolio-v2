@@ -35,6 +35,16 @@ export default function Education() {
 	const certificationsByYear = {
 		2026: [
 			{
+				icon: faMedal,
+				title: "Mythical Immortal 100",
+				organizer: "Penyelenggara: Mobile Legends Bang Bang",
+				details:
+					"Deskripsi: Menunjukkan kemampuan membaca pergerakan lawan, penguasaan peta, inisiasi pertempuran, perlindungan rekan satu tim, serta koordinasi yang kuat sebagai pemain Roamer untuk menciptakan peluang dan mengendalikan jalannya pertandingan hingga meraih kemenangan.",
+				date: "27 Oktober 2026",
+				location: "Bojonegoro No.1 Minotour, Indonesia",
+				color: "from-yellow-400 to-orange-500",
+			},
+			{
 				icon: faGraduationCap,
 				title: "Capital Market School",
 				subtitle: "Sekolah Pasar Modal",
