@@ -36,10 +36,9 @@ export default function Education() {
 		2026: [
 			{
 				icon: faMedal,
-				title: "Mythical Immortal 100",
+				title: "ex.Mythical Immortal 101",
 				organizer: "Penyelenggara: Mobile Legends Bang Bang",
-				details:
-					"Deskripsi: Menunjukkan kemampuan membaca pergerakan lawan, penguasaan peta, inisiasi pertempuran, perlindungan rekan satu tim, serta koordinasi yang kuat sebagai pemain Roamer untuk menciptakan peluang dan mengendalikan jalannya pertandingan hingga meraih kemenangan.",
+				details: "Deskripsi: Roamer Only",
 				date: "27 Oktober 2026",
 				location: "Bojonegoro No.1 Minotour, Indonesia",
 				color: "from-yellow-400 to-orange-500",
