@@ -41,7 +41,7 @@ function EditingLogo({ item }) {
 		return (
 			<svg
 				viewBox="0 0 25 24"
-				className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20"
+				className="h-20 w-20 object-contain md:h-24 md:w-24"
 				role="img"
 				aria-label="CapCut logo"
 				fill="#ffffff"
@@ -53,24 +53,12 @@ function EditingLogo({ item }) {
 
 	if (item.logo === "affinity") {
 		return (
-			<svg
-				viewBox="0 0 64 64"
-				className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20"
-				role="img"
-				aria-label="Affinity logo">
-				<rect width="64" height="64" rx="13" fill="#A7F175" />
-				<text
-					x="31"
-					y="49"
-					textAnchor="middle"
-					fontFamily="Georgia, serif"
-					fontSize="54"
-					fontWeight="600"
-					letterSpacing="-5"
-					fill="#211D1D">
-					a
-				</text>
-			</svg>
+			<img
+				src="https://dezigma.com/files/logos/affinity/icon.svg"
+				alt="Affinity logo"
+				loading="lazy"
+				className="h-20 w-20 object-contain md:h-24 md:w-24"
+			/>
 		);
 	}
 
@@ -79,7 +67,7 @@ function EditingLogo({ item }) {
 			src={item.logo}
 			alt={`${item.software} logo`}
 			loading="lazy"
-			className="h-16 w-16 object-contain sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20"
+			className="h-20 w-20 object-contain md:h-24 md:w-24"
 		/>
 	);
 }
@@ -101,15 +89,15 @@ export default function EditingExperience() {
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="theme-purple-card flex min-h-28 items-center gap-4 rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm sm:min-h-32 sm:gap-6 sm:p-5 md:min-h-36 md:gap-7 md:p-6">
-						<div className="flex w-16 shrink-0 items-center justify-center sm:w-[4.5rem] md:w-20">
+						className="theme-purple-card flex min-h-[8.5rem] items-center gap-5 rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm sm:min-h-36 sm:gap-7 sm:p-5 md:min-h-40 md:gap-8 md:p-6">
+						<div className="flex w-20 shrink-0 items-center justify-center md:w-24">
 							<EditingLogo item={item} />
 						</div>
 						<div className="min-w-0 flex-1">
-							<h2 className="break-words text-lg font-bold leading-snug text-purple-200 sm:text-xl md:text-2xl">
+							<h2 className="break-words text-xl font-bold leading-snug text-purple-200 sm:text-2xl md:text-3xl">
 								{item.software}
 							</h2>
-							<p className="mt-2 text-sm leading-relaxed text-gray-300 sm:text-base">
+							<p className="mt-2 text-base leading-relaxed text-gray-300 sm:text-lg">
 								{item.position} — {item.company}
 							</p>
 						</div>
