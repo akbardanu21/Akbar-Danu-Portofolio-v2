@@ -89,7 +89,7 @@ export default function EditingExperience() {
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="theme-purple-card flex w-fit max-w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 pr-2.5 backdrop-blur-sm sm:w-full sm:max-w-none sm:min-h-28 sm:gap-3 sm:p-4 md:min-h-36 md:gap-4 md:p-5">
+						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:min-h-36 md:gap-4 md:p-5">
 						<div className="flex w-14 shrink-0 items-center justify-center sm:w-16 md:w-20">
 							<EditingLogo item={item} />
 						</div>
