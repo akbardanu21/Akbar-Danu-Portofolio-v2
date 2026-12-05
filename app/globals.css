@@ -731,7 +731,6 @@ body {
 
 /* vertical left sidebar purple liquid glass */
 .theme-glass-sidebar {
-  position: relative;
   isolation: isolate;
   overflow: hidden;
   background: linear-gradient(145deg, rgba(190, 145, 255, 0.34), rgba(91, 33, 182, 0.52) 52%, rgba(216, 180, 254, 0.26)) !important;
