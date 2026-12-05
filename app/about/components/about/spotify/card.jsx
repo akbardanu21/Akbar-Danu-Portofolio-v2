@@ -37,17 +37,17 @@ const Card = () => {
 	};
 
 	return (
-		<div className="mt-6 w-full overflow-hidden rounded-2xl border border-purple-400/35 bg-[#09060f] p-4 shadow-[0_12px_45px_rgba(88,28,135,0.16)] md:p-5">
+		<div className="theme-soundtrack-card mt-6 w-full overflow-hidden rounded-2xl border border-purple-400/35 bg-[#09060f] p-4 shadow-[0_12px_45px_rgba(88,28,135,0.16)] md:p-5">
 			<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex min-w-0 items-center gap-3">
-					<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10">
-						<FontAwesomeIcon icon={faYoutube} className="text-2xl text-purple-200" />
+					<div className="theme-soundtrack-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10">
+						<FontAwesomeIcon icon={faYoutube} className="theme-soundtrack-youtube text-2xl text-purple-200" />
 					</div>
 					<div className="min-w-0">
-						<h3 className="text-lg font-semibold text-white md:text-xl">
+						<h3 className="theme-soundtrack-title text-lg font-semibold text-white md:text-xl">
 							My Soundtrack
 						</h3>
-						<p className="text-xs text-gray-400 md:text-sm">
+						<p className="theme-soundtrack-subtitle text-xs text-gray-400 md:text-sm">
 							A playlist of songs I enjoy
 						</p>
 					</div>
@@ -60,7 +60,7 @@ const Card = () => {
 						title="Previous song"
 						disabled={!isReady}
 						onClick={() => skipTrack("previous")}
-						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
+						className="theme-soundtrack-control flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						<FontAwesomeIcon icon={faBackwardStep} />
 					</button>
@@ -72,7 +72,7 @@ const Card = () => {
 						aria-pressed={isPlaying}
 						disabled={!isReady}
 						onClick={toggleSoundtrack}
-						className="flex h-12 w-12 items-center justify-center rounded-full border border-purple-300/50 bg-purple-500/20 text-purple-100 transition-colors hover:bg-purple-500/35 disabled:cursor-not-allowed disabled:opacity-35"
+						className="theme-soundtrack-control theme-soundtrack-control-primary flex h-12 w-12 items-center justify-center rounded-full border border-purple-300/50 bg-purple-500/20 text-purple-100 transition-colors hover:bg-purple-500/35 disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						<FontAwesomeIcon icon={isPlaying ? faPause : faPlay} />
 					</button>
@@ -90,7 +90,7 @@ const Card = () => {
 				</div>
 			</div>
 
-			<p className="mt-3 text-xs text-gray-500">
+			<p className="theme-soundtrack-status mt-3 text-xs text-gray-500">
 				{!isReady
 					? "Preparing playlist..."
 					: isPlaying
