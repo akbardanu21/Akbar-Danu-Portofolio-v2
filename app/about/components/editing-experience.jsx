@@ -44,7 +44,6 @@ const experiences = [
 				src: "https://api.iconify.design/thesvg/capcut.svg",
 				alt: "CapCut logo",
 			},
-			},
 		],
 		position: "Editor",
 		company: "English Studio",
