@@ -241,8 +241,8 @@ const MyPage = () => {
               transition={{ delay: 0.2, type: "spring" }}
             >
               Selected works and projects I have built over the years.
+              <br />
               <span className="text-gray-200">
-                {" "}
                 More projects are currently in progress.
               </span>
             </motion.p>
