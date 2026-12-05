@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 
 const navVariant = {
 	open: {
@@ -131,6 +133,20 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 const Navbar = () => {
 	const navRef = useRef(null);
 	const [isNavOpen, setIsNavOpen] = useState(false);
+	const [theme, setTheme] = useState("dark");
+
+	useEffect(() => {
+		const currentTheme = document.documentElement.dataset.theme || "dark";
+		setTheme(currentTheme);
+	}, []);
+
+	const toggleTheme = () => {
+		const nextTheme = theme === "dark" ? "light" : "dark";
+		document.documentElement.dataset.theme = nextTheme;
+		window.localStorage.setItem("portfolio-theme", nextTheme);
+		setTheme(nextTheme);
+	};
+
 	const toggleNav = () => {
 		setIsNavOpen(!isNavOpen);
 	};
@@ -150,7 +166,17 @@ const Navbar = () => {
 					</h1>
 				</div>
 
-				<button
+				<div className="flex items-center gap-4">
+					<button
+						type="button"
+						aria-label={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
+						title={theme === "dark" ? "Tema terang" : "Tema gelap"}
+						onClick={toggleTheme}
+						className="theme-toggle flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300"
+					>
+						<FontAwesomeIcon icon={theme === "dark" ? faSun : faMoon} />
+					</button>
+					<button
 					aria-label={isNavOpen ? "Close menu" : "Open menu"}
 					className="burger button flex flex-col justify-center items-center space-y-1.5"
 					onClick={toggleNav}>
@@ -162,7 +188,8 @@ const Navbar = () => {
 						className={`w-10 h-1 bg-purple-400 rounded-full transition-all ease duration-300 ${
 							isNavOpen ? "-rotate-45 -translate-y-2" : ""
 						}`}></div>
-				</button>
+					</button>
+				</div>
 			</nav>
 
 			<NavItems isNavOpen={isNavOpen} setIsNavOpen={setIsNavOpen} />
