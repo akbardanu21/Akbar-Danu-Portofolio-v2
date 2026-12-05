@@ -89,12 +89,13 @@ function SkillCard({ skill, isSelected, onClick }) {
 	return (
 		<motion.div
 			onClick={onClick}
-			className={`relative cursor-pointer group p-6 rounded-2xl border transition-all duration-300 ${
+			className={`theme-skill-card relative cursor-pointer group p-6 rounded-2xl border transition-all duration-300 ${
 				isSelected
 					? "bg-purple-600/25 border-purple-400/70 border-2 shadow-lg shadow-purple-950/40"
 					: "bg-purple-950/50 border-purple-400/20 hover:bg-purple-900/60 hover:border-purple-400/50"
 			}`}
 			whileHover={{ scale: 1.03 }}
+			data-selected={isSelected ? "true" : "false"}
 			whileTap={{ scale: 0.97 }}
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
@@ -106,7 +107,7 @@ function SkillCard({ skill, isSelected, onClick }) {
 
 			<div className="relative z-10 flex flex-col items-center text-center space-y-4">
 				<div
-					className={`p-4 rounded-xl transition-all duration-300 ${
+					className={`theme-skill-icon p-4 rounded-xl transition-all duration-300 ${
 						isSelected
 							? "bg-purple-500/40"
 							: "bg-purple-500/15 group-hover:bg-purple-500/30"
@@ -116,10 +117,10 @@ function SkillCard({ skill, isSelected, onClick }) {
 				</div>
 
 				<div>
-					<h3 className="font-semibold text-white text-lg mb-2">
+					<h3 className="theme-skill-card-title font-semibold text-white text-lg mb-2">
 						{skill.title}
 					</h3>
-					<p className="text-gray-300 text-sm leading-relaxed">
+					<p className="theme-skill-card-description text-gray-300 text-sm leading-relaxed">
 						{skill.description}
 					</p>
 				</div>
@@ -146,12 +147,12 @@ function SkillDetails({ selectedSkill }) {
 		>
 			{/* First Skills Panel */}
 			<motion.div
-				className="bg-purple-950/60 border border-purple-400/30 rounded-2xl p-8 shadow-sm"
+				className="theme-skill-panel bg-purple-950/60 border border-purple-400/30 rounded-2xl p-8 shadow-sm"
 				initial={{ opacity: 0, x: -50 }}
 				animate={{ opacity: 1, x: 0 }}
 				transition={{ delay: 0.2 }}
 			>
-				<h3 className="text-2xl font-semibold text-white mb-6 text-center">
+				<h3 className="theme-skill-panel-title text-2xl font-semibold text-white mb-6 text-center">
 					{selectedSkill.primaryTitle}
 				</h3>
 
@@ -174,7 +175,7 @@ function SkillDetails({ selectedSkill }) {
 						<motion.span
 							key={skill}
 							variants={tagVariants}
-							className="px-4 py-2 rounded-full text-sm font-medium bg-purple-600/50 text-white shadow-md border border-purple-400/50"
+							className="theme-skill-tag px-4 py-2 rounded-full text-sm font-medium bg-purple-600/50 text-white shadow-md border border-purple-400/50"
 						>
 							{skill}
 						</motion.span>
@@ -184,12 +185,12 @@ function SkillDetails({ selectedSkill }) {
 
 			{/* Second Skills Panel */}
 			<motion.div
-				className="bg-purple-950/50 border border-purple-400/20 rounded-2xl p-8"
+				className="theme-skill-panel bg-purple-950/50 border border-purple-400/20 rounded-2xl p-8"
 				initial={{ opacity: 0, x: 50 }}
 				animate={{ opacity: 1, x: 0 }}
 				transition={{ delay: 0.4 }}
 			>
-				<h3 className="text-xl font-medium text-purple-200 mb-6 text-center uppercase tracking-wider">
+				<h3 className="theme-skill-panel-subtitle text-xl font-medium text-purple-200 mb-6 text-center uppercase tracking-wider">
 					{selectedSkill.secondaryTitle}
 				</h3>
 
@@ -212,7 +213,7 @@ function SkillDetails({ selectedSkill }) {
 						<motion.span
 							key={item}
 							variants={tagVariants}
-							className="px-4 py-1.5 bg-purple-900/60 border border-purple-400/20 rounded-lg text-gray-200 text-xs font-medium"
+							className="theme-skill-competency px-4 py-1.5 bg-purple-900/60 border border-purple-400/20 rounded-lg text-gray-200 text-xs font-medium"
 						>
 							{item}
 						</motion.span>
@@ -235,11 +236,11 @@ export default function Skills() {
 					transition={{ duration: 0.6 }}
 					className="text-center space-y-4 mb-16"
 				>
-					<h2 className="text-5xl font-bold bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+					<h2 className="theme-section-heading text-5xl font-bold">
 						Skills & Expertise
 					</h2>
 
-					<p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
+					<p className="theme-section-description text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
 						Explore my professional skills and competencies across different
 						fields. Select a category to discover my areas of expertise.
 					</p>
