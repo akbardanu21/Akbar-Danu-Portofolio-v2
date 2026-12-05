@@ -765,55 +765,6 @@ body {
 }
 
 
-/* Individual translucent liquid-glass buttons inside the left sidebar */
-.theme-glass-sidebar-button {
-  isolation: isolate;
-  overflow: hidden;
-  color: #fbf7ff;
-  background: linear-gradient(135deg, rgba(216, 180, 254, 0.13), rgba(109, 40, 217, 0.17) 55%, rgba(233, 213, 255, 0.10));
-  border: 1px solid rgba(233, 213, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(167,139,250,0.10), 0 4px 14px rgba(35,12,64,0.10);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  transition: background 250ms ease, border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
-}
-
-.theme-glass-sidebar-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(125deg, rgba(255,255,255,0.17), transparent 42%, rgba(196,181,253,0.08));
-}
-
-.theme-glass-sidebar-button:hover {
-  transform: translateY(-1px);
-  background: linear-gradient(135deg, rgba(216,180,254,0.25), rgba(109,40,217,0.28), rgba(233,213,255,0.17));
-  border-color: rgba(237,221,255,0.48);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), 0 6px 18px rgba(109,40,217,0.16);
-}
-
-.theme-glass-sidebar-button.is-active {
-  background: linear-gradient(135deg, rgba(216,180,254,0.24), rgba(109,40,217,0.30), rgba(233,213,255,0.18));
-  border-color: rgba(237,221,255,0.52);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 6px 18px rgba(109,40,217,0.18), 0 0 12px rgba(192,132,252,0.12);
-}
-
-:root[data-theme="light"] .theme-glass-sidebar-button {
-  color: #21182f;
-  background: linear-gradient(135deg, rgba(255,255,255,0.20), rgba(167,139,250,0.16) 55%, rgba(255,255,255,0.12));
-  border-color: rgba(109,40,217,0.25);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.44), 0 4px 14px rgba(76,29,149,0.10);
-}
-
-:root[data-theme="light"] .theme-glass-sidebar-button.is-active {
-  background: linear-gradient(135deg, rgba(216,180,254,0.34), rgba(139,92,246,0.26), rgba(255,255,255,0.18));
-  border-color: rgba(109,40,217,0.42);
-}
-
-
 /* softer, diffused hover glow for non-sidebar liquid-glass controls */
 .theme-glass-control {
   overflow: visible;
