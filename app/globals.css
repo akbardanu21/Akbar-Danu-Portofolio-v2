@@ -563,3 +563,56 @@ body {
 	}
 
 }
+
+
+/* Desktop soundtrack card - soft lavender treatment in light theme */
+@media (min-width: 1024px) {
+	:root[data-theme="light"] .theme-soundtrack-card {
+		background: linear-gradient(135deg, #f5efff 0%, #ebe0ff 58%, #fdfbff 100%) !important;
+		border-color: rgba(124, 58, 237, 0.24) !important;
+		box-shadow: 0 16px 42px rgba(91, 33, 182, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-card .theme-soundtrack-title {
+		color: #32145a !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-card .theme-soundtrack-subtitle,
+	:root[data-theme="light"] .theme-soundtrack-card .theme-soundtrack-status {
+		color: #655477 !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-icon {
+		background: rgba(221, 207, 255, 0.9) !important;
+		border-color: rgba(124, 58, 237, 0.24) !important;
+		color: #5b21b6 !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-youtube {
+		color: #5b21b6 !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-control {
+		background: rgba(255, 255, 255, 0.72) !important;
+		border-color: rgba(109, 40, 217, 0.26) !important;
+		color: #5b21b6 !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-control:hover {
+		background: #ded0ff !important;
+		border-color: rgba(109, 40, 217, 0.46) !important;
+		color: #4c1d95 !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-control-primary {
+		background: #7c3aed !important;
+		border-color: #7c3aed !important;
+		color: #ffffff !important;
+	}
+
+	:root[data-theme="light"] .theme-soundtrack-control-primary:hover {
+		background: #6d28d9 !important;
+		border-color: #6d28d9 !important;
+		color: #ffffff !important;
+	}
+}
