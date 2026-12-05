@@ -30,7 +30,7 @@ const Sidebar = () => {
 						<button
 							aria-label={item.label}
 							onClick={() => moveTo(index)}
-							className="relative flex items-center justify-center w-10 h-10">
+							className={`theme-glass-sidebar-button relative flex items-center justify-center w-10 h-10 rounded-xl ${activeIndex === index ? "is-active" : ""}`}>
 							{activeIndex === index && (
 								<motion.div
 									layoutId="sidebar-active"
