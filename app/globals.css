@@ -619,3 +619,93 @@ body {
 		color: #ffffff !important;
 	}
 }
+
+
+/* purple-tinted liquid glass surfaces */
+.theme-glass-control,
+.theme-glass-navbar,
+.theme-glass-menu {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(190, 145, 255, 0.24), rgba(91, 33, 182, 0.28) 52%, rgba(216, 180, 254, 0.16)) !important;
+  border: 1px solid rgba(221, 194, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(167, 139, 250, 0.18), 0 8px 28px rgba(76, 29, 149, 0.18);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+
+.theme-glass-control {
+  color: #fbf7ff !important;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition: background 250ms ease, border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.theme-glass-control::before,
+.theme-glass-navbar::before,
+.theme-glass-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,255,255,0.22), transparent 34%, rgba(196,181,253,0.10) 72%, rgba(255,255,255,0.12));
+}
+
+.theme-glass-control:hover {
+  background: linear-gradient(135deg, rgba(216, 180, 254, 0.38), rgba(109, 40, 217, 0.42), rgba(233, 213, 255, 0.24)) !important;
+  border-color: rgba(237, 221, 255, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 10px 32px rgba(109,40,217,0.28), 0 0 18px rgba(192,132,252,0.18);
+  transform: translateY(-2px);
+}
+
+.theme-glass-navbar {
+  background: linear-gradient(100deg, rgba(132, 75, 196, 0.28), rgba(76, 29, 149, 0.32) 52%, rgba(167, 139, 250, 0.22)) !important;
+  border-bottom: 1px solid rgba(221, 194, 255, 0.34) !important;
+  box-shadow: 0 8px 32px rgba(35, 12, 64, 0.18), inset 0 1px 0 rgba(255,255,255,0.24);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+
+.theme-glass-navbar-open {
+  background: linear-gradient(100deg, rgba(132, 75, 196, 0.38), rgba(76, 29, 149, 0.44)) !important;
+}
+
+.theme-glass-menu {
+  background: linear-gradient(145deg, rgba(111, 55, 164, 0.76), rgba(42, 18, 72, 0.86)) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(165%);
+  backdrop-filter: blur(34px) saturate(165%);
+}
+
+.theme-button-primary,
+.theme-button-secondary {
+  background: linear-gradient(135deg, rgba(190, 145, 255, 0.30), rgba(91, 33, 182, 0.34), rgba(216, 180, 254, 0.20)) !important;
+  border: 1px solid rgba(221, 194, 255, 0.48) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 8px 24px rgba(76,29,149,0.18);
+}
+
+:root[data-theme="light"] .theme-glass-navbar {
+  background: linear-gradient(100deg, rgba(179, 132, 239, 0.40), rgba(126, 72, 194, 0.34), rgba(216, 180, 254, 0.38)) !important;
+  border-bottom-color: rgba(109, 40, 217, 0.30) !important;
+}
+
+:root[data-theme="light"] .theme-glass-control {
+  color: #fff !important;
+}
+
+:root[data-theme="light"] .theme-glass-menu {
+  background: linear-gradient(145deg, rgba(126, 72, 194, 0.82), rgba(55, 25, 94, 0.90)) !important;
+}
+
+:root[data-theme="light"] .theme-button-primary,
+:root[data-theme="light"] .theme-button-secondary {
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-glass-control {
+    transition: none;
+  }
+}
