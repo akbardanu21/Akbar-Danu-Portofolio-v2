@@ -174,7 +174,7 @@ const MyPage = () => {
 
           <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
             <motion.h1
-              className="bg-purple-950 lg:bg-transparent bg-opacity-50 px-3 md-px-0 text-white text-5xl md:text-8xl font-bold"
+              className="text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
@@ -226,7 +226,7 @@ const MyPage = () => {
 
           <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
             <motion.h1
-              className="bg-purple-950 lg:bg-transparent bg-opacity-50 px-3 md-px-0 text-white text-5xl md:text-8xl font-bold"
+              className="text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
@@ -241,7 +241,7 @@ const MyPage = () => {
               transition={{ delay: 0.2, type: "spring" }}
             >
               Selected works and projects I have built over the years.
-              <span className="bg-transparent md:bg-purple-950 bg-opacity-50 xl:bg-transparent">
+              <span className="text-gray-200">
                 {" "}
                 More projects are currently in progress.
               </span>
@@ -285,7 +285,7 @@ const MyPage = () => {
             className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 overflow-hidden"
           >
             <motion.h1
-              className="bg-purple-950 lg:bg-transparent bg-opacity-50 px-3 md-px-0 text-white text-5xl md:text-8xl font-bold mb-3"
+              className="text-white text-5xl md:text-8xl font-bold mb-3"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
