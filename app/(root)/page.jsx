@@ -350,7 +350,7 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex justify-center items-center bg-purple-600/30 w-14 h-14 rounded-full text-white hover:bg-purple-600/50 transition-all ease-in-out duration-300"
+                className="theme-social-link flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ y: { delay: 0.3 }, opacity: { delay: 0.4 } }}
