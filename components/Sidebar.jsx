@@ -9,7 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useFullPage } from "@alvalens/react-fullpage-snap";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
 	{ icon: faHome, label: "Go to Home section", anchor: "home" },
@@ -19,12 +19,24 @@ const navItems = [
 ];
 
 const Sidebar = () => {
-	const { moveTo, activeIndex } = useFullPage();
+	const { moveTo, activeIndex, isScrolling, scrollDirection } = useFullPage();
 	const [selectedIndex, setSelectedIndex] = useState(activeIndex);
+	const navigationByClick = useRef(false);
 
 	useEffect(() => {
-		setSelectedIndex(activeIndex);
-	}, [activeIndex]);
+		if (!isScrolling || !scrollDirection) return;
+
+		if (navigationByClick.current) {
+			navigationByClick.current = false;
+			return;
+		}
+
+		setSelectedIndex((currentIndex) => {
+			const nextIndex =
+				currentIndex + (scrollDirection === "down" ? 1 : -1);
+			return Math.max(0, Math.min(navItems.length - 1, nextIndex));
+		});
+	}, [isScrolling, scrollDirection]);
 
 	return (
 		<div className="theme-glass-sidebar hidden md:flex fixed z-40 h-[50vh] w-14 flex-col justify-between items-center p-4 left-0 top-1/4 rounded-e-3xl">
@@ -36,8 +48,13 @@ const Sidebar = () => {
 						<button
 							aria-label={item.label}
 							onClick={() => {
+								if (isScrolling) return;
+
 								setSelectedIndex(index);
-								moveTo(index);
+								if (index !== activeIndex) {
+									navigationByClick.current = true;
+									moveTo(index);
+								}
 							}}
 							className="relative z-0 flex items-center justify-center w-10 h-10">
 							{selectedIndex === index && (
