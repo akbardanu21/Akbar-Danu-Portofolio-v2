@@ -70,7 +70,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 
 						<Link href="/#home">
 							<div
-								className="text-2xl font-bold text-white"
+								className="theme-glass-menu-item text-2xl font-bold text-white"
 								onClick={handleItemClick}>
 								<motion.h2
 									className="text-white hover:text-purple-300 transition-colors duration-300"
@@ -155,9 +155,9 @@ const Navbar = () => {
 		<>
 			<nav
 				ref={navRef}
-				className={`navbar theme-glass-navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${
+				className={`navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${
 					isNavOpen
-						? "theme-glass-navbar-open backdrop-filter backdrop-blur-md"
+						? "backdrop-filter backdrop-blur-md bg-purple-950 bg-opacity-70"
 						: "backdrop-filter backdrop-blur-md"
 				} inset-0 bg-opacity-50 flex flex-row justify-between items-center h-16 z-50`}>
 				<div>
@@ -178,7 +178,7 @@ const Navbar = () => {
 					</button>
 					<button
 					aria-label={isNavOpen ? "Close menu" : "Open menu"}
-					className="burger button theme-glass-control flex flex-col justify-center items-center space-y-1.5"
+					className="burger button flex flex-col justify-center items-center space-y-1.5"
 					onClick={toggleNav}>
 					<div
 						className={`w-10 h-1 bg-purple-400 rounded-full transition-all ease duration-300 ${
