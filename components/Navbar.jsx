@@ -59,7 +59,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 				variants={navVariant}
 				animate={isNavOpen ? "open" : "closed"}
 				initial={false}>
-				<div className="relative opacity-95 flex flex-col items-center space-x-8 min-h-[100vh] bg-purple-950 min-w-[100vw]">
+				<div className="theme-glass-menu relative flex flex-col items-center space-x-8 min-h-[100vh] min-w-[100vw]">
 					<div className="flex flex-col items-center space-y-8 my-auto mx-0 z-50">
 						<motion.h1
 							variants={itemVariants}
@@ -155,9 +155,9 @@ const Navbar = () => {
 		<>
 			<nav
 				ref={navRef}
-				className={`navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${
+				className={`navbar theme-glass-navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${
 					isNavOpen
-						? "backdrop-filter backdrop-blur-md bg-purple-950 bg-opacity-70"
+						? "theme-glass-navbar-open backdrop-filter backdrop-blur-md"
 						: "backdrop-filter backdrop-blur-md"
 				} inset-0 bg-opacity-50 flex flex-row justify-between items-center h-16 z-50`}>
 				<div>
@@ -178,7 +178,7 @@ const Navbar = () => {
 					</button>
 					<button
 					aria-label={isNavOpen ? "Close menu" : "Open menu"}
-					className="burger button flex flex-col justify-center items-center space-y-1.5"
+					className="burger button theme-glass-control flex flex-col justify-center items-center space-y-1.5"
 					onClick={toggleNav}>
 					<div
 						className={`w-10 h-1 bg-purple-400 rounded-full transition-all ease duration-300 ${
