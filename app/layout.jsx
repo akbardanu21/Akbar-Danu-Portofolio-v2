@@ -66,7 +66,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" className={`${poppins.variable} ${jost.variable}`}>
+		<html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jost.variable}`}>
 			<head>
 				<script
 					dangerouslySetInnerHTML={{
