@@ -21,7 +21,7 @@ const Sidebar = () => {
 	const { moveTo, activeIndex } = useFullPage();
 
 	return (
-		<div className="hidden md:flex fixed z-40 bg-purple-950 h-[50vh] w-14 flex-col justify-between items-center p-4 left-0 top-1/4 rounded-e-3xl border border-purple-500/20 shadow-lg shadow-purple-950/30">
+		<div className="theme-glass-sidebar hidden md:flex fixed z-40 h-[50vh] w-14 flex-col justify-between items-center p-4 left-0 top-1/4 rounded-e-3xl">
 			<ul
 				id="sidebar"
 				className="flex flex-col justify-evenly items-center h-full text-white">
@@ -34,7 +34,7 @@ const Sidebar = () => {
 							{activeIndex === index && (
 								<motion.div
 									layoutId="sidebar-active"
-									className="absolute inset-0 bg-purple-500 rounded-xl shadow-md shadow-purple-400/30"
+									className="theme-glass-sidebar-active absolute inset-0 rounded-xl"
 									transition={{
 										type: "spring",
 										stiffness: 350,
