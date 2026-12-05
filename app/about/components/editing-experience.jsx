@@ -41,7 +41,7 @@ function EditingLogo({ item }) {
 		return (
 			<svg
 				viewBox="0 0 25 24"
-				className="h-20 w-20 object-contain md:h-24 md:w-24"
+				className="h-16 w-16 object-contain sm:h-20 sm:w-20"
 				role="img"
 				aria-label="CapCut logo"
 				fill="#ffffff"
@@ -82,22 +82,22 @@ export default function EditingExperience() {
 				</h1>
 			</div>
 
-			<div className="container mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-3 sm:px-5 md:gap-5 md:px-10">
+			<div className="container mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-3 sm:px-5 md:grid-cols-2 md:gap-5 md:px-10">
 				{experiences.map((item, index) => (
 					<motion.div
 						key={item.software}
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="theme-purple-card flex min-h-[8.5rem] items-center gap-5 rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm sm:min-h-36 sm:gap-7 sm:p-5 md:min-h-40 md:gap-8 md:p-6">
-						<div className="flex w-20 shrink-0 items-center justify-center md:w-24">
+						className="theme-purple-card flex min-h-32 items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3 backdrop-blur-sm sm:min-h-36 sm:gap-4 sm:p-4 md:min-h-36 md:gap-4 md:p-5">
+						<div className="flex w-16 shrink-0 items-center justify-center sm:w-20">
 							<EditingLogo item={item} />
 						</div>
 						<div className="min-w-0 flex-1">
-							<h2 className="break-words text-xl font-bold leading-snug text-purple-200 sm:text-2xl md:text-3xl">
+							<h2 className="break-words text-lg font-bold leading-snug text-purple-200 sm:text-xl md:text-xl">
 								{item.software}
 							</h2>
-							<p className="mt-2 text-base leading-relaxed text-gray-300 sm:text-lg">
+							<p className="mt-1.5 text-sm leading-relaxed text-gray-300 sm:text-base">
 								{item.position} — {item.company}
 							</p>
 						</div>
