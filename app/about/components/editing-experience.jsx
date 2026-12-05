@@ -48,7 +48,7 @@ export default function EditingExperience() {
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="border border-white/10 bg-white/5 backdrop-blur-sm p-6 rounded-lg">
+						className="theme-purple-card border border-white/10 bg-white/5 backdrop-blur-sm p-6 rounded-lg">
 						<h2 className="text-xl font-bold text-purple-200">
 							{item.software}
 						</h2>
