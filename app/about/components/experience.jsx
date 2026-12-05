@@ -268,7 +268,7 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 					<span className="text-xs font-medium uppercase tracking-[0.2em] text-purple-200">
 						{experience.startDate} — {experience.endDate}
 					</span>
-					<span className="rounded-full border border-purple-400/30 bg-purple-800/40 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-purple-100 md:text-xs">
+					<span className="theme-experience-chip rounded-full border border-purple-400/30 bg-purple-800/40 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-purple-100 md:text-xs">
 						{experience.type}
 					</span>
 				</div>
@@ -294,7 +294,7 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 					{experience.skills.map((skill) => (
 						<span
 							key={skill}
-							className="rounded-full border border-purple-400/25 bg-purple-800/35 px-3 py-1.5 text-xs font-medium text-purple-100 transition-colors duration-300 hover:border-purple-300/50 hover:bg-purple-700/60 md:text-sm"
+							className="theme-experience-chip rounded-full border border-purple-400/25 bg-purple-800/35 px-3 py-1.5 text-xs font-medium text-purple-100 transition-colors duration-300 hover:border-purple-300/50 hover:bg-purple-700/60 md:text-sm"
 						>
 							{skill}
 						</span>
