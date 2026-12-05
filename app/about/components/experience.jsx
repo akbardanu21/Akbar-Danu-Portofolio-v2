@@ -176,11 +176,8 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 
 	return (
 		<aside className="sticky top-16 z-30 isolate order-1 w-full self-start lg:col-start-1 lg:row-start-1 lg:row-span-1 lg:order-1 lg:flex lg:h-screen lg:items-center lg:sticky lg:top-0 lg:self-start">
-			<div
-				className="absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 border-b border-purple-400/15 bg-[#07050b]/95 backdrop-blur-xl lg:hidden"
-				aria-hidden="true"
-			/>
-			<div className="theme-purple-card relative z-10 w-full rounded-2xl border border-purple-400/25 bg-purple-950/70 p-5 shadow-[0_12px_50px_rgba(88,28,135,0.18)] backdrop-blur-xl lg:py-10">
+
+			<div className="relative z-10 w-full p-5 lg:py-10">
 				<p className="mb-4 text-xs font-medium uppercase tracking-[0.38em] text-purple-300/75 md:text-sm">
 					Professional Experience
 				</p>
