@@ -85,7 +85,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/about">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="theme-glass-menu-item text-2xl font-bold text-white">
 								<motion.h2
 									className="text-white hover:text-purple-300 transition-colors duration-300"
 									variants={itemVariants}
@@ -99,7 +99,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/projects">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="theme-glass-menu-item text-2xl font-bold text-white">
 								<motion.h2
 									className="text-white hover:text-purple-300 transition-colors duration-300"
 									variants={itemVariants}
@@ -113,7 +113,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
 						<Link href="/#contact">
 							<div
 								onClick={handleItemClick}
-								className="text-2xl font-bold text-white">
+								className="theme-glass-menu-item text-2xl font-bold text-white">
 								<motion.h2
 									className="text-white hover:text-purple-300 transition-colors duration-300"
 									variants={itemVariants}
