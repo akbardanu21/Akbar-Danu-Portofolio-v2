@@ -180,7 +180,7 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 				className="absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 border-b border-purple-400/15 bg-[#07050b]/95 backdrop-blur-xl lg:hidden"
 				aria-hidden="true"
 			/>
-			<div className="relative z-10 w-full py-4 lg:py-10">
+			<div className="theme-purple-card relative z-10 w-full rounded-2xl border border-purple-400/25 bg-purple-950/70 p-5 shadow-[0_12px_50px_rgba(88,28,135,0.18)] backdrop-blur-xl lg:py-10">
 				<p className="mb-4 text-xs font-medium uppercase tracking-[0.38em] text-purple-300/75 md:text-sm">
 					Professional Experience
 				</p>
@@ -261,7 +261,7 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 			/>
 
 			<div
-				className={`rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 md:p-7 ${
+				className={`theme-purple-card rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 md:p-7 ${
 					isInCenter
 						? "border-purple-400/45 bg-purple-950/70 shadow-[0_12px_50px_rgba(88,28,135,0.18)]"
 						: "border-purple-400/20 bg-purple-950/40"
