@@ -711,3 +711,19 @@ body {
     transition: none;
   }
 }
+
+
+/* light theme contrast for primary actions and purple liquid-glass social links */
+:root[data-theme="light"] .theme-button,
+:root[data-theme="light"] .theme-button a {
+  color: #17111f !important;
+}
+
+.theme-social-link {
+  color: #fbf7ff !important;
+}
+
+:root[data-theme="light"] .theme-social-link,
+:root[data-theme="light"] .theme-social-link svg {
+  color: #17111f !important;
+}
