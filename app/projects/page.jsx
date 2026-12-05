@@ -36,7 +36,7 @@ export default function Page() {
 		<>
 			<main className="overflow-hidden">
 				<FixedButon href="/#projects">
-					<FontAwesomeIcon icon={faChevronLeft} className="text-white pr-10" />
+					<FontAwesomeIcon icon={faChevronLeft} className="text-white" />
 				</FixedButon>
 
 				<div className="relative h-screen w-screen gap-4 p-10 flex justify-center items-center flex-col mb-10 overflow-hidden">
