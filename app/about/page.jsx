@@ -28,13 +28,10 @@ export default function Page() {
 
 	return (
 		<>
+			<FixedButton href="/#about">
+				<FontAwesomeIcon icon={faChevronLeft} className="text-white" />
+			</FixedButton>
 			<main className="overflow-x-clip">
-				<FixedButton href="/#about">
-					<FontAwesomeIcon
-						icon={faChevronLeft}
-						className="text-white"
-					/>
-				</FixedButton>
 				<div className="relative h-screen gap-4 p-10 flex justify-center items-center flex-col mb-10 overflow-hidden">
 					{/* hero */}
 					<div className="z-0 mb-48 md:mb-0 md:absolute top-1/4 md:right-[10%] md:-translate-y-16">
