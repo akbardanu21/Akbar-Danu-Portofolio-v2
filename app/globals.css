@@ -552,12 +552,18 @@ body {
 }
 
 
-/* Mobile-only light theme hero and experience backgrounds */
+/* Mobile-only light and dark theme experience panel backgrounds */
 @media (max-width: 767px) {
 	:root[data-theme="light"] .theme-experience-mobile-panel {
 		background: linear-gradient(135deg, #ffffff 0%, #f7f2ff 100%) !important;
 		border-bottom: 1px solid rgba(109, 40, 217, 0.18);
 		box-shadow: 0 12px 30px rgba(76, 29, 149, 0.10);
+	}
+
+	:root[data-theme="dark"] .theme-experience-mobile-panel {
+		background: linear-gradient(135deg, #160d24 0%, #0d0815 100%) !important;
+		border-bottom: 1px solid rgba(192, 132, 252, 0.22);
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
 	}
 }
 
