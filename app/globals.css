@@ -851,3 +851,20 @@ body {
     0 12px 34px rgba(109, 40, 217, 0.14),
     0 24px 58px rgba(139, 92, 246, 0.08);
 }
+
+
+/* remove external drop shadows from non-sidebar liquid-glass controls */
+.theme-glass-control,
+.theme-glass-control:hover,
+:root[data-theme="light"] .theme-glass-control,
+:root[data-theme="light"] .theme-glass-control:hover,
+:root[data-theme="dark"] .theme-glass-control,
+:root[data-theme="dark"] .theme-glass-control:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+/* keep the glass surface clean without Tailwind drop shadows */
+.theme-button.theme-glass-control {
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-shadow-colored: 0 0 #0000 !important;
+}
