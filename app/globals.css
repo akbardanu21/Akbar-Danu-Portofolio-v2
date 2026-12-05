@@ -544,14 +544,9 @@ body {
 
 
 /* Experience chips use dark text in light mode */
-:root[data-theme="light"] .theme-experience-chip {
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip,
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip:hover {
 	background: rgba(233, 213, 255, 0.96) !important;
 	border-color: rgba(126, 34, 206, 0.32) !important;
-	color: #21182f !important;
-}
-
-:root[data-theme="light"] .theme-experience-chip:hover {
-	background: rgba(216, 180, 254, 0.98) !important;
-	border-color: rgba(126, 34, 206, 0.48) !important;
 	color: #21182f !important;
 }
