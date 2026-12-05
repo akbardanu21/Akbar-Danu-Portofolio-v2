@@ -41,7 +41,7 @@ function EditingLogo({ item }) {
 		return (
 			<svg
 				viewBox="0 0 25 24"
-				className="h-12 w-12 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
+				className="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
 				role="img"
 				aria-label="CapCut logo"
 				fill="#ffffff"
@@ -57,7 +57,7 @@ function EditingLogo({ item }) {
 				src="https://dezigma.com/files/logos/affinity/icon.svg"
 				alt="Affinity logo"
 				loading="lazy"
-				className="h-12 w-12 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
+				className="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
 			/>
 		);
 	}
@@ -67,7 +67,7 @@ function EditingLogo({ item }) {
 			src={item.logo}
 			alt={`${item.software} logo`}
 			loading="lazy"
-			className="h-12 w-12 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
+			className="h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20"
 		/>
 	);
 }
@@ -90,14 +90,14 @@ export default function EditingExperience() {
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
 						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:min-h-36 md:gap-4 md:p-5">
-						<div className="flex w-12 shrink-0 items-center justify-center sm:w-16 md:w-20">
+						<div className="flex w-14 shrink-0 items-center justify-center sm:w-16 md:w-20">
 							<EditingLogo item={item} />
 						</div>
 						<div className="min-w-0 flex-1">
-							<h2 className="break-words text-base font-bold leading-snug text-purple-200 sm:text-lg md:text-xl">
+							<h2 className="break-words text-lg font-bold leading-snug text-purple-200 sm:text-lg md:text-xl">
 								{item.software}
 							</h2>
-							<p className="mt-1 text-xs leading-snug text-gray-300 sm:mt-1.5 sm:text-sm md:text-base">
+							<p className="mt-1 text-sm leading-snug text-gray-300 sm:mt-1.5 sm:text-sm md:text-base">
 								{item.position} — {item.company}
 							</p>
 						</div>
