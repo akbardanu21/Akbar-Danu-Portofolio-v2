@@ -301,7 +301,7 @@ const MyPage = () => {
               transition={{ delay: 0.2, type: "spring" }}
             >
               Feel free to contact me if you have any{" "}
-              <span className="bg-transparent md:bg-purple-950 bg-opacity-50 xl:bg-transparent">
+              <span className="text-gray-200">
                 questions or just want to say hi.
               </span>
             </motion.p>
