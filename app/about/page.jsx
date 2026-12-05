@@ -32,7 +32,7 @@ export default function Page() {
 				<FixedButton href="/#about">
 					<FontAwesomeIcon
 						icon={faChevronLeft}
-						className="text-white pr-10"
+						className="text-white"
 					/>
 				</FixedButton>
 				<div className="relative h-screen gap-4 p-10 flex justify-center items-center flex-col mb-10 overflow-hidden">
