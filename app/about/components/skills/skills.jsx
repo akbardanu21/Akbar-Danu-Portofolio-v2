@@ -147,7 +147,7 @@ function SkillDetails({ selectedSkill }) {
 		>
 			{/* First Skills Panel */}
 			<motion.div
-				className="theme-skill-panel bg-purple-950/60 border border-purple-400/30 rounded-2xl p-8 shadow-sm"
+				className="theme-purple-card theme-skill-panel bg-purple-950/60 border border-purple-400/30 rounded-2xl p-8 shadow-sm"
 				initial={{ opacity: 0, x: -50 }}
 				animate={{ opacity: 1, x: 0 }}
 				transition={{ delay: 0.2 }}
@@ -185,7 +185,7 @@ function SkillDetails({ selectedSkill }) {
 
 			{/* Second Skills Panel */}
 			<motion.div
-				className="theme-skill-panel bg-purple-950/50 border border-purple-400/20 rounded-2xl p-8"
+				className="theme-purple-card theme-skill-panel bg-purple-950/50 border border-purple-400/20 rounded-2xl p-8"
 				initial={{ opacity: 0, x: 50 }}
 				animate={{ opacity: 1, x: 0 }}
 				transition={{ delay: 0.4 }}
