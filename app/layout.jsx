@@ -67,6 +67,13 @@ const jsonLd = {
 export default function RootLayout({ children }) {
 	return (
 		<html lang="en" className={`${poppins.variable} ${jost.variable}`}>
+			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `try { var savedTheme = localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark"; } catch (error) { document.documentElement.dataset.theme = "dark"; }`,
+					}}
+				/>
+			</head>
 			<body>
 				<script
 					type="application/ld+json"
