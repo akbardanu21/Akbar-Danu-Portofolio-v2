@@ -34,6 +34,36 @@ const experiences = [
 		position: "Editor",
 		company: "Daily Creative",
 	},
+	{
+		software: "Visual Studio Code",
+		logo: "https://api.iconify.design/logos/visual-studio-code.svg",
+		position: "Code Editor",
+		company: "Personal Projects",
+	},
+	{
+		software: "PixelLab",
+		logo: "https://play-lh.googleusercontent.com/sau_UnfHaOkp1-1SLDxGvM5v-dxjVGMeU7_dWLNGlGnsoIz7vJOdMneEeUaQ1ebehoZNfqK1hH-yTYR7-VX9_bE=w240-h480",
+		position: "Graphic Design",
+		company: "Personal Projects",
+	},
+	{
+		software: "Picsart",
+		logo: "https://api.iconify.design/simple-icons/picsart.svg?color=%23ffffff",
+		position: "Photo Editing",
+		company: "Personal Projects",
+	},
+	{
+		software: "Alight Motion",
+		logo: "https://api.iconify.design/arcticons:alight-motion.svg?color=%23ffffff",
+		position: "Motion Graphics",
+		company: "Personal Projects",
+	},
+	{
+		software: "Filmora",
+		logo: "https://api.iconify.design/simple-icons/wondersharefilmora.svg?color=%23ffffff",
+		position: "Video Editing",
+		company: "Personal Projects",
+	},
 ];
 
 function EditingLogo({ item }) {
