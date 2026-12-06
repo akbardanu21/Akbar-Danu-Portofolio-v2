@@ -252,7 +252,7 @@ body {
 /* Stronger color accents on the light canvas, shared by every route */
 :root[data-theme="light"] .ambient-background {
 	background: var(--ambient-bg);
-	transition: background 500ms ease;
+	transition: background 250ms ease;
 }
 
 :root[data-theme="light"] .ambient-glow--one {
