@@ -1,4 +1,3 @@
-
 "use client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -9,7 +8,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useFullPage } from "@alvalens/react-fullpage-snap";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
 
 const navItems = [
 	{ icon: faHome, label: "Go to Home section", anchor: "home" },
@@ -19,24 +17,7 @@ const navItems = [
 ];
 
 const Sidebar = () => {
-	const { moveTo, activeIndex, isScrolling, scrollDirection } = useFullPage();
-	const [selectedIndex, setSelectedIndex] = useState(activeIndex);
-	const navigationByClick = useRef(false);
-
-	useEffect(() => {
-		if (!isScrolling || !scrollDirection) return;
-
-		if (navigationByClick.current) {
-			navigationByClick.current = false;
-			return;
-		}
-
-		setSelectedIndex((currentIndex) => {
-			const nextIndex =
-				currentIndex + (scrollDirection === "down" ? 1 : -1);
-			return Math.max(0, Math.min(navItems.length - 1, nextIndex));
-		});
-	}, [isScrolling, scrollDirection]);
+	const { moveTo, activeIndex, isScrolling } = useFullPage();
 
 	return (
 		<div className="theme-glass-sidebar hidden md:flex fixed z-40 h-[50vh] w-14 flex-col justify-between items-center p-4 left-0 top-1/4 rounded-e-3xl">
@@ -48,16 +29,11 @@ const Sidebar = () => {
 						<button
 							aria-label={item.label}
 							onClick={() => {
-								if (isScrolling) return;
-
-								setSelectedIndex(index);
-								if (index !== activeIndex) {
-									navigationByClick.current = true;
-									moveTo(index);
-								}
+								if (isScrolling || index === activeIndex) return;
+								moveTo(index);
 							}}
 							className="relative z-0 flex items-center justify-center w-10 h-10">
-							{selectedIndex === index && (
+							{activeIndex === index && (
 								<motion.div
 									layoutId="sidebar-active"
 									className="theme-glass-sidebar-active absolute left-1/2 top-1/2 z-0 h-14 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -71,9 +47,7 @@ const Sidebar = () => {
 							<FontAwesomeIcon
 								icon={item.icon}
 								className={`relative z-10 text-xl text-white transition-transform duration-300 ${
-									selectedIndex === index
-										? "scale-110"
-										: "scale-100"
+									activeIndex === index ? "scale-110" : "scale-100"
 								}`}
 							/>
 						</button>
