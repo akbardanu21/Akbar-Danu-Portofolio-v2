@@ -66,11 +66,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jost.variable}`}>
+		<html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} ${jost.variable}`}>
 			<head>
 				<script
 					dangerouslySetInnerHTML={{
-						__html: `try { var savedTheme = localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark"; } catch (error) { document.documentElement.dataset.theme = "dark"; }`,
+						__html: `try { var savedTheme = localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark"; } catch (error) { document.documentElement.dataset.theme = "dark"; }`,
 					}}
 				/>
 			</head>
