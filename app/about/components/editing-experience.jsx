@@ -48,7 +48,7 @@ const experiences = [
 	},
 	{
 		software: "Picsart",
-		logo: "https://api.iconify.design/simple-icons/picsart.svg?color=%23ff4fa3",
+		logo: "https://dezigma.com/files/seo/picsart-logo.png",
 		position: "Tools",
 		company: "Daily Creative",
 	},
