@@ -48,7 +48,7 @@ const experiences = [
 	},
 	{
 		software: "Picsart",
-		logo: "https://api.iconify.design/simple-icons/picsart.svg",
+		logo: "https://api.iconify.design/simple-icons/picsart.svg?color=%23ff4fa3",
 		position: "Tools",
 		company: "Daily Creative",
 	},
@@ -61,8 +61,8 @@ const experiences = [
 	{
 		software: "Filmora",
 		logo: "https://api.iconify.design/simple-icons/wondersharefilmora.svg?color=%23ffffff",
-		position: "Video Editing",
-		company: "Personal Projects",
+		position: "Vidio Editing",
+		company: "Daily Creative",
 	},
 ];
 
