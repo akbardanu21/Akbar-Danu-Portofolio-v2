@@ -203,7 +203,7 @@ a[title]:hover:after {
 
 :root[data-theme="light"] {
 	color-scheme: light;
-	--page-bg: #f7f5fc;
+	--page-bg: #d9d3e5;
 	--page-text: #21182f;
 	--muted-text: #514760;
 	--soft-text: #756b83;
@@ -212,7 +212,11 @@ a[title]:hover:after {
 	--surface-border: rgba(109, 40, 217, 0.18);
 	--accent: #6d28d9;
 	--accent-strong: #5b21b6;
-	--ambient-bg: #f7f5fc;
+	--ambient-bg:
+		radial-gradient(ellipse 76% 58% at 100% 2%, rgba(47, 38, 68, 0.92) 0%, rgba(78, 65, 105, 0.72) 38%, transparent 76%),
+		radial-gradient(ellipse 78% 62% at 0% 74%, rgba(248, 244, 255, 0.98) 0%, rgba(207, 198, 228, 0.88) 46%, transparent 78%),
+		radial-gradient(ellipse 62% 48% at 76% 100%, rgba(83, 68, 111, 0.68) 0%, rgba(142, 128, 169, 0.36) 48%, transparent 78%),
+		linear-gradient(138deg, #bcb2d1 0%, #e0dbea 42%, #8e82a8 100%);
 }
 
 html,
@@ -247,10 +251,8 @@ body {
 
 /* Stronger color accents on the light canvas, shared by every route */
 :root[data-theme="light"] .ambient-background {
-	background:
-		radial-gradient(ellipse at 8% 12%, rgba(167, 139, 250, 0.12), transparent 38%),
-		radial-gradient(ellipse at 92% 82%, rgba(139, 92, 246, 0.10), transparent 42%),
-		#f7f5fc;
+	background: var(--ambient-bg);
+	transition: background 500ms ease;
 }
 
 :root[data-theme="light"] .ambient-glow--one {
