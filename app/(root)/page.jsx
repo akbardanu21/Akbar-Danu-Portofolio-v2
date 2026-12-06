@@ -115,7 +115,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.5, type: "spring" }}
             >
-              <Button variation="primary" className="glass-cv-button">
+              <Button variation="primary">
                 <Link
                   href={"/docs/cv.pdf"}
                   target="_blank"
