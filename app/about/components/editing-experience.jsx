@@ -102,6 +102,24 @@ function EditingLogo({ item }) {
 	);
 }
 
+function EditingCardContent({ item }) {
+	return (
+		<>
+			<div className="flex w-14 shrink-0 items-center justify-center sm:w-16 md:w-20">
+				<EditingLogo item={item} />
+			</div>
+			<div className="min-w-0 flex-1">
+				<h2 className="break-words text-lg font-bold leading-snug text-purple-200 sm:text-lg md:text-xl">
+					{item.software}
+				</h2>
+				<p className="mt-1 text-sm leading-snug text-gray-300 sm:mt-1.5 sm:text-sm md:text-base">
+					{item.position} — {item.company}
+				</p>
+			</div>
+		</>
+	);
+}
+
 export default function EditingExperience() {
 	return (
 		<section className="mt-10 mb-20 flex w-full flex-col items-center justify-start pl-4 sm:pl-6 md:pl-32">
@@ -115,22 +133,26 @@ export default function EditingExperience() {
 			<div className="container mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-3 sm:px-5 md:grid-cols-2 md:gap-5 md:px-10">
 				{experiences.map((item, index) => (
 					<motion.div
-						key={item.software}
+						key={`${item.software}-desktop`}
+						initial={{
+							opacity: 0,
+							x: index % 2 === 0 ? -100 : 100,
+						}}
+						whileInView={{ opacity: 1, x: 0 }}
+						transition={{ type: "spring" }}
+						className="theme-purple-card hidden w-full min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:min-h-28 sm:gap-3 sm:p-4 md:flex md:min-h-36 md:gap-4 md:p-5">
+						<EditingCardContent item={item} />
+					</motion.div>
+				))}
+
+				{experiences.map((item, index) => (
+					<motion.div
+						key={`${item.software}-mobile`}
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:min-h-36 md:gap-4 md:p-5">
-						<div className="flex w-14 shrink-0 items-center justify-center sm:w-16 md:w-20">
-							<EditingLogo item={item} />
-						</div>
-						<div className="min-w-0 flex-1">
-							<h2 className="break-words text-lg font-bold leading-snug text-purple-200 sm:text-lg md:text-xl">
-								{item.software}
-							</h2>
-							<p className="mt-1 text-sm leading-snug text-gray-300 sm:mt-1.5 sm:text-sm md:text-base">
-								{item.position} — {item.company}
-							</p>
-						</div>
+						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:hidden">
+						<EditingCardContent item={item} />
 					</motion.div>
 				))}
 			</div>
