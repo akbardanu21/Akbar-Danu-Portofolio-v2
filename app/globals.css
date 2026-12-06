@@ -819,3 +819,10 @@ body {
   --tw-shadow: 0 0 #0000 !important;
   --tw-shadow-colored: 0 0 #0000 !important;
 }
+
+/* Keep homepage section titles white on mobile in light theme */
+@media (max-width: 767px) {
+  :root[data-theme="light"] .theme-home-section-title {
+    color: #ffffff !important;
+  }
+}
