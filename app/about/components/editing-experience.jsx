@@ -43,19 +43,19 @@ const experiences = [
 	{
 		software: "PixelLab",
 		logo: "https://play-lh.googleusercontent.com/sau_UnfHaOkp1-1SLDxGvM5v-dxjVGMeU7_dWLNGlGnsoIz7vJOdMneEeUaQ1ebehoZNfqK1hH-yTYR7-VX9_bE=w240-h480",
-		position: "Editor",
+		position: "Graphic Design",
 		company: "Daily Creative",
 	},
 	{
 		software: "Picsart",
-		logo: "https://cdn140.picsart.com/72921236444987842955.png",
-		position: "Editor",
+		logo: "https://api.iconify.design/simple-icons/picsart.svg",
+		position: "Tools",
 		company: "Daily Creative",
 	},
 	{
 		software: "Alight Motion",
 		logo: "https://play-lh.googleusercontent.com/LRjRXaVEtoeHyiFcnMLCHs1ZJV8Q4q70PggflRDAfgOkulzFTbJg65y0drg6Yapo22Xoos_XCbyh7EgycBhQ=w240-h480",
-		position: "Editor",
+		position: "Motion Graphics",
 		company: "Daily Creative",
 	},
 	{
