@@ -324,7 +324,7 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="theme-social-link flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
+                className="theme-social-link glass-cv-button flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
                 initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ y: { delay: 0.1 }, opacity: { delay: 0.2 } }}
@@ -337,7 +337,7 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram profile"
-                className="theme-social-link flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
+                className="theme-social-link glass-cv-button flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ y: { delay: 0.2 }, opacity: { delay: 0.3 } }}
@@ -350,7 +350,7 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="theme-social-link flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
+                className="theme-social-link glass-cv-button flex justify-center items-center theme-glass-control w-14 h-14 rounded-full transition-all ease-in-out duration-300"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ y: { delay: 0.3 }, opacity: { delay: 0.4 } }}
