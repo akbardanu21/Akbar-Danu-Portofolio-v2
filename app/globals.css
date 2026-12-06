@@ -777,6 +777,9 @@ body {
 }
 
 .theme-glass-sidebar-active {
+  position: absolute;
+  isolation: isolate;
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.08);
   box-shadow:
@@ -784,6 +787,40 @@ body {
     inset 0 -1px 0 rgba(255, 255, 255, 0.06);
   -webkit-backdrop-filter: blur(8px) saturate(145%);
   backdrop-filter: blur(8px) saturate(145%);
+}
+
+.theme-glass-sidebar-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.62),
+    transparent
+  );
+}
+
+.theme-glass-sidebar-active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62),
+    transparent,
+    rgba(255, 255, 255, 0.18)
+  );
 }
 
 /* softer, diffused hover glow for non-sidebar liquid-glass controls */
@@ -902,6 +939,11 @@ body {
 .glass-cv-button > svg {
   position: relative;
   z-index: 1;
+}
+
+/* Keep social glass controls circular */
+.theme-social-link.glass-cv-button {
+  border-radius: 9999px;
 }
 
 .glass-cv-button:hover {
