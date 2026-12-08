@@ -18,7 +18,7 @@ module.exports = withBundleAnalyzer({
   },
   webpack: (config) => {
     config.module.rules.push({
-      test: /\\.pdf$/i,
+      test: /\.pdf$/i,
       type: "asset/source",
     });
 
