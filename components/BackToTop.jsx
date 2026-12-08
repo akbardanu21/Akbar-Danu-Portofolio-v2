@@ -24,7 +24,7 @@ function ArrowIcon() {
   );
 }
 
-function BackToTopButton({ onClick, label, visible }) {
+function BackToTopButton({ onClick, label, visible, mobileUnderNav = false }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ function BackToTopButton({ onClick, label, visible }) {
       title={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`back-to-top-button theme-glass-control flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${
+      className={`back-to-top-button ${mobileUnderNav ? "back-to-top-button--under-nav" : ""} theme-glass-control flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${
         visible
           ? "visible translate-y-0 opacity-100"
           : "invisible pointer-events-none translate-y-3 opacity-0"
@@ -91,6 +91,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       label={t("Back to top")}
       visible={visible}
+      mobileUnderNav
     />
   );
 }
