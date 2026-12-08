@@ -23,8 +23,10 @@ import {
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function ScrollIndicator() {
+  const { t } = useLanguage();
   const { activeIndex } = useFullPage();
   const [dismissed, setDismissed] = useState(false);
 
@@ -42,7 +44,7 @@ function ScrollIndicator() {
           exit={{ opacity: 0, transition: { duration: 0.4 } }}
         >
           <span className="text-[10px] uppercase tracking-[4px] text-purple-300 font-medium">
-            Scroll
+            {t("Scroll")}
           </span>
           <motion.div
             className="w-[1.5px] h-14 bg-purple-400 origin-top"
@@ -64,6 +66,8 @@ function ScrollIndicator() {
 }
 
 const MyPage = () => {
+  const { t } = useLanguage();
+
   return (
     <FullPageWrapper>
       {/* hero section */}
@@ -103,10 +107,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
             >
-              Hello, I am Dan, an adaptable professional with over 2 years
-              of experience in production, sales, customer service, and
-              administration, while also working as a freelance graphic designer
-              with an interest in visual communication and creative development.
+              {t("Hello, I am Dan, an adaptable professional with over 2 years of experience in production, sales, customer service, and administration, while also working as a freelance graphic designer with an interest in visual communication and creative development.")}
             </motion.p>
 
             <motion.div
@@ -122,11 +123,11 @@ const MyPage = () => {
                   rel="noopener noreferrer"
                   download
                 >
-                  Download CV
+                  {t("Download CV")}
                 </Link>
               </Button>
               <Button variation="secondary">
-                <a href="#contact">Contact Me</a>
+                <a href="#contact">{t("Contact Me")}</a>
               </Button>
             </motion.div>
           </motion.div>
@@ -179,7 +180,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
             >
-              About Me
+              {t("About Me")}
             </motion.h1>
             <Hr />
             <motion.p
@@ -188,7 +189,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
             >
-              A brief introduction to my professional journey.
+              {t("A brief introduction to my professional journey.")}
             </motion.p>
             <motion.div
               initial={{ y: 40, opacity: 0 }}
@@ -196,7 +197,7 @@ const MyPage = () => {
               transition={{ delay: 0.3, type: "spring" }}
             >
               <Button variation="primary">
-                <Link href="/about">Learn More</Link>
+                <Link href="/about">{t("Learn More")}</Link>
               </Button>
             </motion.div>
           </div>
@@ -231,7 +232,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
             >
-              My Projects
+              {t("My Projects")}
             </motion.h1>
             <Hr />
             <motion.p
@@ -240,10 +241,10 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
             >
-              Selected works and projects I have built over the years.
+              {t("Selected works and projects I have built over the years.")}
               <br />
               <span className="text-gray-200">
-                More projects are currently in progress.
+                {t("More projects are currently in progress.")}
               </span>
             </motion.p>
             <motion.div
@@ -290,7 +291,7 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
             >
-              Get In Touch
+              {t("Get In Touch")}
             </motion.h1>
             <Hr />
 
@@ -300,9 +301,9 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
             >
-              Feel free to contact me if you have any{" "}
+              {t("Feel free to contact me if you have any")}{" "}
               <span className="text-gray-200">
-                questions or just want to say hi.
+                {t("questions or just want to say hi.")}
               </span>
             </motion.p>
 
