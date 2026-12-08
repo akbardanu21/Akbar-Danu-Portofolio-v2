@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import {
 	AnimatePresence,
 	motion,
@@ -170,15 +171,15 @@ function YearDisplay({ year }) {
 	);
 }
 
-function StickyStoryPanel({ experience, clockRotation, linePosition }) {
+function StickyStoryPanel({ experience, clockRotation, linePosition, t }) {
 	const year = experience.startDate.split(" ")[1];
-	const dateLabel = `${experience.startDate} — ${experience.endDate}`;
+	const dateLabel = `${t(experience.startDate)} — ${t(experience.endDate)}`;
 
 	return (
 		<aside className="theme-experience-mobile-panel sticky top-16 z-30 isolate order-1 -mx-5 w-[calc(100%+2.5rem)] self-start lg:mx-0 lg:w-full lg:col-start-1 lg:row-start-1 lg:row-span-1 lg:order-1 lg:flex lg:h-screen lg:items-center lg:sticky lg:top-0 lg:self-start">
 			<div className="relative z-10 w-full p-5 lg:py-10">
 				<p className="mb-4 text-xs font-medium uppercase tracking-[0.38em] text-purple-300/75 md:text-sm">
-					Professional Experience
+					{t("Professional Experience")}
 				</p>
 
 				<h2 className="mb-3 max-w-xl text-3xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:mb-12 lg:text-6xl">
@@ -192,7 +193,7 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 				<div className="flex min-h-12 items-center justify-between gap-5">
 					<div className="min-w-0">
 						<p className="mb-1 text-[10px] font-medium uppercase tracking-[0.3em] text-purple-300/65 md:text-xs">
-							Timeline date
+							{t("Timeline date")}
 						</p>
 						<AnimatePresence mode="wait" initial={false}>
 							<motion.p
@@ -218,14 +219,14 @@ function StickyStoryPanel({ experience, clockRotation, linePosition }) {
 					/>
 				</div>
 				<p className="mt-5 text-xs uppercase tracking-[0.28em] text-gray-500">
-					A journey through my experience
+					{t("A journey through my experience")}
 				</p>
 			</div>
 		</aside>
 	);
 }
 
-function TimelineCard({ experience, index, setActiveIndex }) {
+function TimelineCard({ experience, index, setActiveIndex, t }) {
 	const cardRef = useRef(null);
 	const isInCenter = useInView(cardRef, {
 		margin: "-44% 0px -44% 0px",
@@ -265,28 +266,28 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 			>
 				<div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 					<span className="text-xs font-medium uppercase tracking-[0.2em] text-purple-200">
-						{experience.startDate} — {experience.endDate}
+						{t(experience.startDate)} — {t(experience.endDate)}
 					</span>
 					<span className="theme-experience-chip rounded-full border border-purple-400/30 bg-purple-800/40 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-purple-100 md:text-xs">
-						{experience.type}
+						{t(experience.type)}
 					</span>
 				</div>
 
 				<p className="mb-2 text-[10px] uppercase tracking-[0.28em] text-purple-300/65 md:text-xs">
-					Experience {String(index + 1).padStart(2, "0")} / {String(orderedExperiences.length).padStart(2, "0")}
+					{t("Experience")} {String(index + 1).padStart(2, "0")} / {String(orderedExperiences.length).padStart(2, "0")}
 				</p>
 
 				<h3 className="mb-2 break-words text-2xl font-bold leading-tight text-white md:text-3xl">
 					{experience.company}
 				</h3>
 				<p className="mb-3 text-base font-semibold leading-snug text-purple-200 md:text-lg">
-					{experience.position}
+					{t(experience.position)}
 				</p>
 				<p className="mb-5 text-xs leading-relaxed text-gray-400 md:text-sm">
-					{experience.location}
+					{t(experience.location)}
 				</p>
 				<p className="mb-6 text-sm leading-relaxed text-gray-300 md:text-base">
-					{experience.description}
+					{t(experience.description)}
 				</p>
 
 				<div className="flex flex-wrap gap-2">
@@ -295,7 +296,7 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 							key={skill}
 							className="theme-experience-chip rounded-full border border-purple-400/25 bg-purple-800/35 px-3 py-1.5 text-xs font-medium text-purple-100 transition-colors duration-300 hover:border-purple-300/50 hover:bg-purple-700/60 md:text-sm"
 						>
-							{skill}
+							{t(skill)}
 						</span>
 					))}
 				</div>
@@ -305,6 +306,7 @@ function TimelineCard({ experience, index, setActiveIndex }) {
 }
 
 export default function Experience() {
+	const { t } = useLanguage();
 	const [activeIndex, setActiveIndex] = useState(0);
 	const sectionRef = useRef(null);
 	const activeExperience = orderedExperiences[activeIndex] || orderedExperiences[0];
@@ -323,6 +325,7 @@ export default function Experience() {
 					experience={activeExperience}
 					clockRotation={clockRotation}
 					linePosition={linePosition}
+					t={t}
 				/>
 
 				{/* RIGHT: scrolling timeline; all experience cards stay visible */}
@@ -339,6 +342,7 @@ export default function Experience() {
 								experience={experience}
 								index={index}
 								setActiveIndex={setActiveIndex}
+								t={t}
 							/>
 						))}
 					</div>
