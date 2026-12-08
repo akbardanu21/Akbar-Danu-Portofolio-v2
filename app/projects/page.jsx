@@ -198,7 +198,7 @@ export default function Page() {
 								delay: 0.7,
 								type: "spring",
 							}}>
-							{t("Other Note Worthy Projects")}
+							{t("Other Noteworthy Projects")}
 						</motion.h1>
 					</div>
 				</div>
