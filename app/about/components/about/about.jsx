@@ -120,34 +120,34 @@ export default function About() {
 					</h2>
 
 					<p className="text-gray-200 text-justify title text-lg leading-relaxed">
-						Perjalanan profesional saya memberi kesempatan untuk mengenal berbagai bidang pekerjaan, mulai dari operasional bisnis dan pelayanan pelanggan hingga proses produksi dan desain kreatif. Dari berbagai pengalaman tersebut, saya memperoleh pemahaman mengenai koordinasi kerja, pengelolaan administrasi, distribusi produk, penanganan pelanggan, serta proses operasional sehari-hari.
+						My professional journey has given me the opportunity to explore a range of fields, from business operations and customer service to production processes and creative design. Through these experiences, I have developed an understanding of work coordination, administrative management, product distribution, customer support, and day-to-day operations.
 
 						<br />
 						<br />
 
-						Dalam beberapa pekerjaan sebelumnya, saya terlibat dalam pengelolaan dokumentasi dan jadwal, koordinasi tim, kegiatan penjualan dan pemasaran, pelayanan pelanggan, hingga menjaga kualitas produk. Berbagai tanggung jawab tersebut membentuk kemampuan saya dalam bekerja secara fleksibel, teliti, serta beradaptasi dengan kebutuhan dan lingkungan kerja yang berbeda.
+						In previous roles, I have been involved in managing documentation and schedules, coordinating teams, supporting sales and marketing activities, serving customers, and maintaining product quality. These responsibilities have strengthened my ability to work flexibly, pay attention to detail, and adapt to different workplace needs and environments.
 
 						<br />
 						<br />
 
-						Saat ini, saya sedang menempuh pendidikan di bidang{" "}
+						I am currently pursuing a degree in{" "}
 						<span className="text-purple-300 font-medium">
-							Manajemen Ritel di Universitas Bojonegoro
+							Retail Management at Bojonegoro University
 						</span>
-						. Saya memiliki ketertarikan pada dunia bisnis ritel, pemasaran, pengelolaan persediaan, dan manajemen operasional. Selain itu, saya juga mengembangkan kemampuan sebagai{" "}
+						. I am interested in the retail business, marketing, inventory management, and business operations. I also work as a{" "}
 						<span className="text-purple-300 font-medium">
-							desainer grafis lepas
+							freelance graphic designer
 						</span>
-						, khususnya dalam komunikasi visual dan pengembangan ide kreatif melalui desain digital.
+						, focusing on visual communication and developing creative ideas through digital design.
 
 						<br />
 						<br />
 
-						Saya terus mengembangkan kemampuan di bidang{" "}
+						I continue to develop my skills in{" "}
 						<span className="text-purple-300 font-medium">
-							desain grafis, pemasaran digital, operasional penjualan, dan manajemen bisnis
+							graphic design, digital marketing, sales operations, and business management
 						</span>
-						. Dengan menggabungkan pengalaman kerja, pengetahuan akademis, dan keterampilan kreatif, saya ingin memperluas wawasan profesional serta memberikan kontribusi yang bermanfaat dalam berbagai proyek dan peluang bisnis di masa mendatang.
+						. By combining my work experience, academic knowledge, and creative skills, I aim to broaden my professional perspective and make meaningful contributions to future projects and business opportunities.
 					</p>
 
 					<div className="mt-5 w-full md:hidden">
