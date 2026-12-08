@@ -62,7 +62,7 @@ const experiences = [
 	{
 		software: "Filmora",
 		logo: "https://api.iconify.design/simple-icons/wondersharefilmora.svg?color=%23ffffff",
-		position: "Vidio Editing",
+		position: "Video Editing",
 		company: "Daily Creative",
 	},
 ];
