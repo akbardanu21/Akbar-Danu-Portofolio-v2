@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://akbar-danu-portofolio-v2-5225.vercel.app
+Host: https://akbardanu21.github.io
 
 # Sitemaps
-Sitemap: https://akbar-danu-portofolio-v2-5225.vercel.app/sitemap.xml
+Sitemap: https://akbardanu21.github.io/sitemap.xml
