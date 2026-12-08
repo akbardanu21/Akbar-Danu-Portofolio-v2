@@ -144,7 +144,7 @@ function Page(props) {
 					<div className="min-h-screen sm:min-h-0 flex justify-center items-start flex-col mb-5 space-y-10 mx-auto">
 						<div>
 							<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">
-								Project
+								{t("Project")}
 							</h2>
 							<h1 className="text-4xl font-medium text-neutral-900">
 								{t(data.title)}
@@ -152,7 +152,7 @@ function Page(props) {
 						</div>
 						<div>
 							<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">
-								Technology
+								{t("Technology")}
 							</h2>
 							<p className="text-2xl font-normal text-neutral-900">
 								{data.tech.join(", ")}
@@ -160,7 +160,7 @@ function Page(props) {
 						</div>
 						<div>
 							<h2 className="uppercase font-normal text-lg tracking-[8px] text-neutral-400">
-								Year
+								{t("Year")}
 							</h2>
 							<p className="text-2xl font-normal text-neutral-900">
 								{data.year}
@@ -176,7 +176,7 @@ function Page(props) {
 										href={data.preview}
 										target="_blank"
 										rel="noopener noreferrer">
-										Preview{" "}
+										{t("Preview")}{" "}
 										<FontAwesomeIcon
 											icon={faArrowUpRightFromSquare}
 											className="ml-3"
