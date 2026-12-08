@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useFullPage } from "@alvalens/react-fullpage-snap";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -24,7 +25,15 @@ function ArrowIcon() {
 }
 
 function BackToTopButton({ onClick, label, visible }) {
-  return (
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <button
       type="button"
       onClick={onClick}
@@ -32,14 +41,15 @@ function BackToTopButton({ onClick, label, visible }) {
       title={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`theme-glass-control fixed bottom-24 right-5 md:bottom-8 md:right-8 z-[70] flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${
+      className={`back-to-top-button theme-glass-control flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${
         visible
           ? "visible translate-y-0 opacity-100"
           : "invisible pointer-events-none translate-y-3 opacity-0"
       }`}
     >
       <ArrowIcon />
-    </button>
+    </button>,
+    document.body
   );
 }
 
