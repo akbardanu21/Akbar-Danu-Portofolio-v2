@@ -150,7 +150,7 @@ export default function Education() {
 							</h2>
 
 							<h3 className="text-md font-normal mb-3 text-purple-200">
-								Bachelor's Degree in Retail Management | Faculty of Economics and Business
+								Bachelor&apos;s Degree in Retail Management | Faculty of Economics and Business
 							</h3>
 
 							<div className="gap-4 mb-4 flex items-stretch md:h-[300px] xl:h-[400px]">
