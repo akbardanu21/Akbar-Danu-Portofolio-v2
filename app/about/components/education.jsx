@@ -211,10 +211,10 @@ export default function Education() {
 
 							<div className="flex flex-wrap gap-2 mt-4 text-sm">
 								<div className="bg-purple-700/40 border border-purple-400/30 text-purple-100 px-3 py-1 rounded-2xl">
-									Retail Management
+									{t("Retail Management")}
 								</div>
 								<div className="bg-purple-700/40 border border-purple-400/30 text-purple-100 px-3 py-1 rounded-2xl">
-									Business Management
+									{t("Business Management")}
 								</div>
 							</div>
 						</div>
@@ -228,11 +228,11 @@ export default function Education() {
 						transition={{ duration: 0.8, delay: 0.4 }}
 					>
 						<h2 className="font-semibold text-xl mt-7 text-white">
-							Certifications
+							{t("Certifications")}
 						</h2>
 
 						<p className="text-md font-normal mb-3 md:mb-6 text-gray-300">
-							Certificates, training programs, and academic achievements.
+							{t("Certificates, training programs, and academic achievements.")}
 						</p>
 
 						<div className="space-y-4">
