@@ -182,6 +182,8 @@ const idMessages = {
   "Page not found": "Halaman tidak ditemukan",
   "Go Back": "Kembali",
   "Want something like this?": "Ingin membuat sesuatu seperti ini?",
+  "want to see more of my work?": "ingin melihat lebih banyak karya saya?",
+  "explore my projects": "jelajahi proyek saya",
   "Go to Home section": "Buka bagian beranda",
   "Go to About section": "Buka bagian tentang saya",
   "Go to Projects section": "Buka bagian proyek",
