@@ -6,40 +6,40 @@
       <stop offset="1" stop-color="#E7DDF7"/>
     </linearGradient>
     <radialGradient id="glowA" cx="0" cy="0" r="1" gradientTransform="matrix(800 520 -520 800 780 420)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#C4A5F8" stop-opacity=".34"/>
+      <stop stop-color="#C4A5F8" stop-opacity=".12"/>
       <stop offset="1" stop-color="#C4A5F8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbonA" x1="0" y1="330" x2="1600" y2="620" gradientUnits="userSpaceOnUse">
       <stop stop-color="#A855F7" stop-opacity=".20"/>
-      <stop offset=".28" stop-color="#7C3AED" stop-opacity=".48"/>
-      <stop offset=".53" stop-color="#A855F7" stop-opacity=".30"/>
-      <stop offset=".78" stop-color="#8B5CF6" stop-opacity=".46"/>
-      <stop offset="1" stop-color="#C084FC" stop-opacity=".24"/>
+      <stop offset=".28" stop-color="#7C3AED" stop-opacity=".28"/>
+      <stop offset=".53" stop-color="#A855F7" stop-opacity=".10"/>
+      <stop offset=".78" stop-color="#8B5CF6" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#C084FC" stop-opacity=".14"/>
     </linearGradient>
     <linearGradient id="ribbonB" x1="0" y1="270" x2="1600" y2="700" gradientUnits="userSpaceOnUse">
       <stop stop-color="#C084FC" stop-opacity=".18"/>
-      <stop offset=".32" stop-color="#9333EA" stop-opacity=".42"/>
-      <stop offset=".58" stop-color="#7C3AED" stop-opacity=".26"/>
-      <stop offset=".83" stop-color="#A855F7" stop-opacity=".44"/>
+      <stop offset=".32" stop-color="#9333EA" stop-opacity=".24"/>
+      <stop offset=".58" stop-color="#7C3AED" stop-opacity=".15"/>
+      <stop offset=".83" stop-color="#A855F7" stop-opacity=".25"/>
       <stop offset="1" stop-color="#C4B5FD" stop-opacity=".18"/>
     </linearGradient>
     <linearGradient id="edge" x1="0" y1="300" x2="1600" y2="580" gradientUnits="userSpaceOnUse">
       <stop stop-color="#D8B4FE" stop-opacity=".12"/>
-      <stop offset=".26" stop-color="#8B5CF6" stop-opacity=".82"/>
+      <stop offset=".26" stop-color="#8B5CF6" stop-opacity=".48"/>
       <stop offset=".54" stop-color="#C084FC" stop-opacity=".30"/>
-      <stop offset=".82" stop-color="#7C3AED" stop-opacity=".70"/>
+      <stop offset=".82" stop-color="#7C3AED" stop-opacity=".42"/>
       <stop offset="1" stop-color="#D8B4FE" stop-opacity=".14"/>
     </linearGradient>
     <filter id="soft" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="28"/>
+      <feGaussianBlur stdDeviation="24"/>
     </filter>
   </defs>
   <rect width="1600" height="900" fill="url(#bg)"/>
   <rect width="1600" height="900" fill="url(#glowA)"/>
-  <path d="M-90 390C130 250 285 260 455 400C625 540 720 650 914 590C1110 530 1170 305 1375 300C1495 297 1570 362 1690 405" stroke="#A855F7" stroke-opacity=".26" stroke-width="130" filter="url(#soft)"/>
+  <path d="M-90 390C130 250 285 260 455 400C625 540 720 650 914 590C1110 530 1170 305 1375 300C1495 297 1570 362 1690 405" stroke="#A855F7" stroke-opacity=".14" stroke-width="130" filter="url(#soft)"/>
   <path d="M-90 360C120 226 290 250 466 390C630 520 730 632 916 576C1110 518 1184 292 1377 292C1500 292 1576 352 1690 400L1690 535C1560 478 1486 425 1374 432C1193 444 1110 660 902 692C696 725 576 535 425 444C240 330 118 330-90 482V360Z" fill="url(#ribbonA)"/>
   <path d="M-90 440C120 315 282 340 468 485C655 630 775 696 962 594C1138 498 1195 370 1378 366C1490 364 1573 421 1690 472" stroke="url(#edge)" stroke-width="5" stroke-linecap="round"/>
   <path d="M-90 492C128 345 282 386 456 520C620 648 780 708 953 624C1135 535 1194 407 1382 408C1490 408 1580 457 1690 505L1690 610C1563 552 1484 516 1381 519C1207 524 1114 718 918 747C716 776 581 605 424 516C246 416 120 413-90 570V492Z" fill="url(#ribbonB)"/>
-  <path d="M-80 414C144 270 296 292 469 430C650 575 750 663 936 603C1125 542 1190 332 1380 333C1491 332 1577 392 1680 435" stroke="#FFFFFF" stroke-opacity=".44" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M-80 520C135 372 283 414 454 547C630 684 768 736 953 650C1126 570 1208 453 1384 452C1500 451 1575 504 1680 548" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-80 414C144 270 296 292 469 430C650 575 750 663 936 603C1125 542 1190 332 1380 333C1491 332 1577 392 1680 435" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M-80 520C135 372 283 414 454 547C630 684 768 736 953 650C1126 570 1208 453 1384 452C1500 451 1575 504 1680 548" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"/>
 </svg>
