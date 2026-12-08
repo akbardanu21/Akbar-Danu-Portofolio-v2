@@ -75,6 +75,11 @@ export default function AmbientBackground() {
       context.imageSmoothingEnabled = true;
     };
 
+    const handleResize = () => {
+      resizeCanvas();
+      draw(performance.now());
+    };
+
     const drawRibbon = (layer, time, palette, theme, index) => {
       const centerY = height * 0.565 + layer.offset * height;
       const amplitude = Math.max(34, height * layer.amplitude);
@@ -207,14 +212,10 @@ export default function AmbientBackground() {
     draw(performance.now());
 
     if ("ResizeObserver" in window) {
-      resizeObserver = new ResizeObserver(() => {
-        resizeCanvas();
-        draw(performance.now());
-      });
+      resizeObserver = new ResizeObserver(handleResize);
       resizeObserver.observe(canvas);
     } else {
-      window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("resize", () => draw(performance.now()));
+      window.addEventListener("resize", handleResize);
     }
 
     const themeObserver = new MutationObserver(() => draw(performance.now()));
@@ -233,7 +234,7 @@ export default function AmbientBackground() {
       resizeObserver?.disconnect();
       themeObserver.disconnect();
       motionQuery.removeEventListener?.("change", restartAnimation);
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
