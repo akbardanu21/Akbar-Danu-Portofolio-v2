@@ -11,7 +11,7 @@ export default function CreativeMedia() {
 			<div className="flex justify-center items-center flex-col my-5 self-start">
 				<Hr variant="long" />
 				<h1 className="text-3xl font-bold mt-3 text-white">
-					Creative & Media
+					{t("Creative & Media")}
 				</h1>
 			</div>
 
@@ -22,10 +22,10 @@ export default function CreativeMedia() {
 					transition={{ type: "spring" }}
 					className="text-gray-300">
 					<h2 className="text-2xl font-bold text-purple-200 mb-4">
-						Photography
+						{t("Photography")}
 					</h2>
 					<p className="text-lg text-justify leading-relaxed">
-						I have a strong interest in photography, with skills ranging from composition, lighting, and perspective to capturing moments through a creative visual approach. I also edit photographs to create compelling, distinctive imagery.
+						{t("I have a strong interest in photography, with skills ranging from composition, lighting, and perspective to capturing moments through a creative visual approach. I also edit photographs to create compelling, distinctive imagery.")}
 					</p>
 				</motion.div>
 
@@ -35,10 +35,10 @@ export default function CreativeMedia() {
 					transition={{ type: "spring" }}
 					className="text-gray-300">
 					<h2 className="text-2xl font-bold text-purple-200 mb-4">
-						Videography
+						{t("Videography")}
 					</h2>
 					<p className="text-lg text-justify leading-relaxed">
-						I have experience in videography, including camera work, visual composition, lighting, and video editing, with a focus on storytelling through dynamic, detailed, and cinematic visuals.
+						{t("I have experience in videography, including camera work, visual composition, lighting, and video editing, with a focus on storytelling through dynamic, detailed, and cinematic visuals.")}
 					</p>
 				</motion.div>
 			</div>
