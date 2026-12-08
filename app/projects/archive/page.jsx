@@ -66,7 +66,7 @@ export default function Page() {
 								duration: 1,
 								type: "spring",
 							}}>
-							Archive
+							{t("Archive")}
 						</motion.h1>
 					</div>
 
@@ -96,7 +96,7 @@ export default function Page() {
 										<td>
 											<div className="flex flex-row justify-center items-center">
 												{project.code && (
-													<a href={project.code} title="Link to GitHub">
+													<a href={project.code} title={t("Link to GitHub")}>
 														<FontAwesomeIcon
 															icon={faGithub}
 															className="text-xl mr-2"
@@ -106,7 +106,7 @@ export default function Page() {
 												{project.preview && (
 													<a
 														href={project.preview}
-														title="Link to project preview">
+														title={t("Link to project preview")}>
 														<FontAwesomeIcon
 															icon={faArrowUpRightFromSquare}
 															className="text-xl"
