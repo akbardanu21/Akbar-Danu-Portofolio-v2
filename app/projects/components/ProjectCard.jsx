@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import PropTypes from "prop-types";
 import BlurImage from "@/public/image/placeholder/blur.jpg";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function ProjectCard({ project, index, activeCategory }) {
+	const { t } = useLanguage();
 	return (
 		<>
 			{project.category.includes(parseInt(activeCategory)) && (
@@ -34,11 +38,11 @@ export default function ProjectCard({ project, index, activeCategory }) {
 							<h4 className="text-white">{project.year}</h4>
 						</div>
 						<div className="transition-all ease duration-500 opacity-100 content text-center group-hover/tes:opacity-0 z-10">
-							<h1 className="text-3xl font-bold mb-3">{project.title}</h1>
+							<h1 className="text-3xl font-bold mb-3">{t(project.title)}</h1>
 							<p>
-								{project.desc[0].length > 125
-									? `${project.desc[0].slice(0, 125)}...`
-									: project.desc[0]}
+								{t(project.desc[0]).length > 125
+									? `${t(project.desc[0]).slice(0, 125)}...`
+									: t(project.desc[0])}
 							</p>
 							<div className="flex justify-center items-center flex-row mt-5 flex-wrap">
 								{project.tech.map((t, index) => (
