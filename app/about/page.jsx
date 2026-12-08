@@ -54,11 +54,11 @@ export default function Page() {
 					</div>
 					<div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 pt-4 md:pt-0">
 						<h1 className="text-white text-5xl md:text-8xl font-bold">
-							About Me
+							{t("About Me")}
 						</h1>
 						<Hr />
 						<p className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5">
-							A brief introduction to my profesional journey.
+							{t("A brief introduction to my profesional journey.")}
 						</p>
 						<motion.div
 							initial={{ opacity: 0 }}
