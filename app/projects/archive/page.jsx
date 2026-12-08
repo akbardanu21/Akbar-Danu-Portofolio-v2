@@ -8,8 +8,10 @@ import FixedButon from "@/components/FixedButton";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import Projects from "@/json/data.json";
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Page() {
+	const { t } = useLanguage();
 	const projects = Projects.Projects;
 	return (
 		<>
@@ -73,10 +75,10 @@ export default function Page() {
 						<table className="space-y-3">
 							<thead>
 								<tr className=" hover:shadow-md  transition-all ease duration-500">
-									<th className="text-start">Year</th>
-									<th className="text-start">Title</th>
-									<th className="text-start">Technology</th>
-									<th className="text-start">Link</th>
+									<th className="text-start">{t("Year")}</th>
+									<th className="text-start">{t("Title")}</th>
+									<th className="text-start">{t("Technology")}</th>
+									<th className="text-start">{t("Link")}</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -87,7 +89,7 @@ export default function Page() {
 										<td>{project.year}</td>
 										<td>
 											<Link href={`/projects/${project.slug}`}>
-												{project.title}
+												{t(project.title)}
 											</Link>
 										</td>
 										<td>{project.tech.map((t) => `${t}, `)}</td>
