@@ -1,6 +1,7 @@
 // Quote.js
 import "./style.css";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useIntersectionObserver } from "./useIntersectionObserver";
 
 function Wrapper({ children }) {
@@ -28,10 +29,9 @@ function Wrapper({ children }) {
 }
 
 export default function Quote() {
-	const text1 = '"Love yourself, Focus on yourself'.split(" ");
-	const text2 = 'No one can beat you"'.split(
-		" "
-	);
+	const { t } = useLanguage();
+	const text1 = t('"Love yourself, Focus on yourself').split(" ");
+	const text2 = t('No one can beat you"').split(" ");
 	const [ref, isIntersecting] = useIntersectionObserver();
 
 	return (
