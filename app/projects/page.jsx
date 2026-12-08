@@ -17,6 +17,7 @@ import Projects from "@/json/data.json";
 import FixedButon from "@/components/FixedButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const category = {
 	1: "Web Development",
@@ -25,6 +26,7 @@ const category = {
 };
 
 export default function Page() {
+	const { t } = useLanguage();
 	const [activeCategory, setActiveCategory] = useState(1);
 	const projects = Projects.Projects.filter((item) => item.show === true);
 
@@ -80,7 +82,7 @@ export default function Page() {
 								});
 							}}
 							className="mb-3">
-							<Button variation="primary">Scroll Down</Button>
+							<Button variation="primary">{t("Scroll Down")}</Button>
 						</motion.div>
 					</div>
 				</div>
@@ -88,7 +90,7 @@ export default function Page() {
 				<div className="mt-10 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
 					<div className="flex justify-center items-center flex-col my-5 self-start">
 						<Hr variant="long"></Hr>
-						<h1 className="text-3xl font-bold mt-3 text-white">Hightlight</h1>
+						<h1 className="text-3xl font-bold mt-3 text-white">{t("Hightlight")}</h1>
 					</div>
 				</div>
 
@@ -173,7 +175,7 @@ export default function Page() {
 
 						<div className="mt-3">
 							<Button variation="primary">
-								<Link href="projects/intervyou">More</Link>
+								<Link href="projects/intervyou">{t("More")}</Link>
 							</Button>
 							<Button variation="secondary">
 								<a
@@ -232,7 +234,7 @@ export default function Page() {
 									: "bg-purple-950/40 text-purple-100 border-purple-500/30 hover:bg-purple-600/30 hover:text-white hover:border-purple-300/70"
 							}`}
 							onClick={() => setActiveCategory(key)}>
-							{category[key]}
+							{t(category[key])}
 						</button>
 					))}
 				</motion.div>
@@ -258,7 +260,7 @@ export default function Page() {
 					}}
 					className="flex justify-center items-center flex-col my-5 self-start">
 					<Button variation="primary">
-						<Link href="projects/archive">View In Archive</Link>
+						<Link href="projects/archive">{t("View In Archive")}</Link>
 					</Button>
 				</motion.div>
 			</main>
