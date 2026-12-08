@@ -178,7 +178,7 @@ function SkillDetails({ selectedSkill, t }) {
 							variants={tagVariants}
 							className="theme-skill-tag px-4 py-2 rounded-full text-sm font-medium bg-purple-600/50 text-white shadow-md border border-purple-400/50"
 						>
-							{skill}
+							{t(skill)}
 						</motion.span>
 					))}
 				</motion.div>
@@ -216,7 +216,7 @@ function SkillDetails({ selectedSkill, t }) {
 							variants={tagVariants}
 							className="theme-skill-competency px-4 py-1.5 bg-purple-900/60 border border-purple-400/20 rounded-lg text-gray-200 text-xs font-medium"
 						>
-							{item}
+							{t(item)}
 						</motion.span>
 					))}
 				</motion.div>
