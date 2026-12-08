@@ -224,7 +224,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
+          <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[46%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
