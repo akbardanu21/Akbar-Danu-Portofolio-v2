@@ -23,12 +23,7 @@ export default function CreativeMedia() {
 						Photography
 					</h2>
 					<p className="text-lg text-justify leading-relaxed">
-						Memiliki ketertarikan dan kemampuan dalam fotografi,
-						mulai dari memahami komposisi, pencahayaan,
-						perspektif, hingga mengabadikan momen melalui sudut
-						pandang visual yang kreatif, serta mengolah hasil
-						foto untuk menghasilkan visual yang lebih menarik
-						dan berkarakter.
+						I have a strong interest in photography, with skills ranging from composition, lighting, and perspective to capturing moments through a creative visual approach. I also edit photographs to create compelling, distinctive imagery.
 					</p>
 				</motion.div>
 
@@ -41,11 +36,7 @@ export default function CreativeMedia() {
 						Videography
 					</h2>
 					<p className="text-lg text-justify leading-relaxed">
-						Memiliki kemampuan dalam videografi, mencakup
-						pengambilan gambar, komposisi visual, pencahayaan,
-						serta penyuntingan video, dengan fokus pada
-						penyampaian cerita melalui visual yang dinamis,
-						detail, dan sinematik.
+						I have experience in videography, including camera work, visual composition, lighting, and video editing, with a focus on storytelling through dynamic, detailed, and cinematic visuals.
 					</p>
 				</motion.div>
 			</div>
