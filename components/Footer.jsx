@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -13,6 +14,28 @@ export default function Footer({
 	largeText = "Get In Touch",
 }) {
 	const { t } = useLanguage();
+	const [hideBackToTop, setHideBackToTop] = useState(false);
+
+	useEffect(() => {
+		let previousScrollY = window.scrollY;
+
+		const handleScroll = () => {
+			const currentScrollY = window.scrollY;
+			const scrollDifference = currentScrollY - previousScrollY;
+
+			if (scrollDifference < -2) {
+				setHideBackToTop(true);
+			} else if (scrollDifference > 2) {
+				setHideBackToTop(false);
+			}
+
+			previousScrollY = currentScrollY;
+		};
+
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
+
 	return (
 		<div className="flex justify-center items-center flex-col mt-5 overflow-hidden">
 			<div className="flex justify-center items-center flex-col mt-5 self-center min-h-[50vh] border-b-2 min-w-[80vw]">
@@ -60,6 +83,8 @@ export default function Footer({
 					type="button"
 					aria-label={t("Back to top")}
 					title={t("Back to top")}
+					aria-hidden={hideBackToTop}
+					tabIndex={hideBackToTop ? -1 : 0}
 					onClick={() => {
 						const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 						window.scrollTo({
@@ -67,7 +92,7 @@ export default function Footer({
 							behavior: prefersReducedMotion ? "auto" : "smooth",
 						});
 					}}
-					className="theme-glass-control ml-8 mt-6 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+					className={`theme-glass-control ml-8 mt-6 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
 				>
 					<svg
 						aria-hidden="true"
