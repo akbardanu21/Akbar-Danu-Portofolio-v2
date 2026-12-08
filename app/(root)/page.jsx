@@ -312,11 +312,11 @@ const MyPage = () => {
               transition={{ delay: 0.3, type: "spring" }}
               aria-label={t("Professional availability")}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-emerald-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-emerald-200 theme-availability-status">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
                 {t("Available for Freelance")}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-sky-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-sky-200 theme-availability-status">
                 <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
                 {t("Open to Collaboration")}
               </span>
