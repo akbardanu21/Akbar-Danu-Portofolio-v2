@@ -193,6 +193,7 @@ const idMessages = {
   "Open menu": "Buka menu",
   "Close menu": "Tutup menu",
   "2024 - Present": "2024 - Sekarang",
+  "Sales Operations": "Operasional Penjualan",
   "My Soundtrack": "Musik Saya",
   "A playlist of songs I enjoy": "Daftar lagu yang saya sukai",
   "Previous song": "Lagu sebelumnya",
