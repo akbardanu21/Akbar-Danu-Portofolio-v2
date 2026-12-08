@@ -183,7 +183,7 @@ function StickyStoryPanel({ experience, clockRotation, linePosition, t }) {
 				</p>
 
 				<h2 className="mb-3 max-w-xl text-3xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:mb-12 lg:text-6xl">
-					Let&apos;s go back in time.
+					{t("Let's go back in time."}
 				</h2>
 
 				<div className="mb-3 lg:mb-7">
