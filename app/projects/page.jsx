@@ -61,14 +61,13 @@ export default function Page() {
 
 					<div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[60%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-10 pt-4 md:pt-0">
 						<h1 className="text-white text-5xl md:text-8xl font-bold">
-							My Projects
+							{t("My Projects")}
 						</h1>
 						<Hr />
 						<p className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5">
-							List of my projects that I have done and{" "}
+							{t("List of my projects that I have done and")}{" "}
 							<span className="text-gray-200">
-								{" "}
-								currently working on.
+								{t("currently working on.")}
 							</span>
 						</p>
 						<motion.div
@@ -90,7 +89,7 @@ export default function Page() {
 				<div className="mt-10 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
 					<div className="flex justify-center items-center flex-col my-5 self-start">
 						<Hr variant="long"></Hr>
-						<h1 className="text-3xl font-bold mt-3 text-white">{t("Hightlight")}</h1>
+						<h1 className="text-3xl font-bold mt-3 text-white">{t("Highlights")}</h1>
 					</div>
 				</div>
 
@@ -163,14 +162,7 @@ export default function Page() {
 							Intervyou AI
 						</h2>
 						<p className="text-gray-200 text-justify title text-lg">
-							AI Based interview Preparation Website created to help fresh
-							graduates and job seekers prepare for interviews and optimize
-							their CV through AI-powered features. The website is built using
-							Next.js, TypeScript, Tailwind CSS, Shadcn UI, Prisma, and MySQL
-							(TiDB). This website can comprehensively analyze the user&apos;s
-							interview performance by providing a analysis of the user&apos;s
-							answer, gesture, and material recommendation to improve the user&apos;s
-							interview skills.
+							{t("AI Based interview Preparation Website created to help fresh graduates and job seekers prepare for interviews and optimize their CV through AI-powered features. The website is built using Next.js, TypeScript, Tailwind CSS, Shadcn UI, Prisma, and MySQL (TiDB). This website can comprehensively analyze the user's interview performance by providing a analysis of the user's answer, gesture, and material recommendation to improve the user's interview skills.")}
 						</p>
 
 						<div className="mt-3">
@@ -182,7 +174,7 @@ export default function Page() {
 									href="https://www.intervyou.me"
 									target="_blank"
 									rel="noopener noreferrer">
-									Preview
+									{t("Preview")}
 								</a>
 							</Button>
 						</div>
@@ -206,7 +198,7 @@ export default function Page() {
 								delay: 0.7,
 								type: "spring",
 							}}>
-							Other Note Worthy Projects
+							{t("Other Note Worthy Projects")}
 						</motion.h1>
 					</div>
 				</div>
