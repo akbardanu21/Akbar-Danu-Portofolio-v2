@@ -2,44 +2,61 @@
 
 export default function AmbientBackground() {
 	return (
-		<div className="ambient-background" aria-hidden="true">
-			<svg className="ambient-wave ambient-wave--one" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+		<div className="flowing-wave-container" aria-hidden="true">
+			<svg
+				className="flowing-waves"
+				viewBox="0 0 1920 1080"
+				preserveAspectRatio="xMidYMid slice"
+				focusable="false"
+			>
 				<defs>
-					<linearGradient id="ambient-violet-one" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.08" />
-						<stop offset="48%" stopColor="#A855F7" stopOpacity="0.72" />
-						<stop offset="100%" stopColor="#7C3AED" stopOpacity="0.12" />
+					<linearGradient id="wave-light-1" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.02" />
+						<stop offset="48%" stopColor="#a78bfa" stopOpacity="0.46" />
+						<stop offset="100%" stopColor="#7c3aed" stopOpacity="0.04" />
 					</linearGradient>
-					<filter id="ambient-wave-glow-one" x="-40%" y="-80%" width="180%" height="260%">
-						<feGaussianBlur stdDeviation="22" />
-					</filter>
-				</defs>
-				<path d="M-120 610 C180 260 360 300 620 500 S1080 790 1740 250" stroke="url(#ambient-violet-one)" strokeWidth="150" filter="url(#ambient-wave-glow-one)" />
-				<path d="M-120 610 C180 260 360 300 620 500 S1080 790 1740 250" stroke="url(#ambient-violet-one)" strokeWidth="54" />
-			</svg>
-			<svg className="ambient-wave ambient-wave--two" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-				<defs>
-					<linearGradient id="ambient-violet-two" x1="1" y1="0" x2="0" y2="1">
-						<stop offset="0%" stopColor="#7C3AED" stopOpacity="0.08" />
-						<stop offset="55%" stopColor="#8B5CF6" stopOpacity="0.68" />
-						<stop offset="100%" stopColor="#C084FC" stopOpacity="0.10" />
+					<linearGradient id="wave-light-2" x1="100%" y1="0%" x2="0%" y2="100%">
+						<stop offset="0%" stopColor="#ddd6fe" stopOpacity="0.02" />
+						<stop offset="52%" stopColor="#c084fc" stopOpacity="0.34" />
+						<stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.03" />
 					</linearGradient>
-					<filter id="ambient-wave-glow-two" x="-40%" y="-80%" width="180%" height="260%">
-						<feGaussianBlur stdDeviation="18" />
-					</filter>
-				</defs>
-				<path d="M-180 230 C210 620 430 700 700 470 S1210 180 1780 620" stroke="url(#ambient-violet-two)" strokeWidth="120" filter="url(#ambient-wave-glow-two)" />
-				<path d="M-180 230 C210 620 430 700 700 470 S1210 180 1780 620" stroke="url(#ambient-violet-two)" strokeWidth="42" />
-			</svg>
-			<svg className="ambient-wave ambient-wave--three" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-				<defs>
-					<linearGradient id="ambient-violet-three" x1="0" y1="1" x2="1" y2="0">
-						<stop offset="0%" stopColor="#C084FC" stopOpacity="0.08" />
-						<stop offset="50%" stopColor="#7C3AED" stopOpacity="0.58" />
-						<stop offset="100%" stopColor="#A855F7" stopOpacity="0.08" />
+					<linearGradient id="wave-light-3" x1="0%" y1="100%" x2="100%" y2="0%">
+						<stop offset="0%" stopColor="#a78bfa" stopOpacity="0.02" />
+						<stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.28" />
+						<stop offset="100%" stopColor="#ddd6fe" stopOpacity="0.02" />
+					</linearGradient>
+					<linearGradient id="wave-dark-1" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" stopColor="#7c3aed" stopOpacity="0.02" />
+						<stop offset="48%" stopColor="#a78bfa" stopOpacity="0.66" />
+						<stop offset="100%" stopColor="#6d28d9" stopOpacity="0.06" />
+					</linearGradient>
+					<linearGradient id="wave-dark-2" x1="100%" y1="0%" x2="0%" y2="100%">
+						<stop offset="0%" stopColor="#6d28d9" stopOpacity="0.03" />
+						<stop offset="52%" stopColor="#c084fc" stopOpacity="0.52" />
+						<stop offset="100%" stopColor="#7c3aed" stopOpacity="0.04" />
+					</linearGradient>
+					<linearGradient id="wave-dark-3" x1="0%" y1="100%" x2="100%" y2="0%">
+						<stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.02" />
+						<stop offset="50%" stopColor="#a855f7" stopOpacity="0.44" />
+						<stop offset="100%" stopColor="#6d28d9" stopOpacity="0.03" />
 					</linearGradient>
 				</defs>
-				<path d="M-160 820 C260 500 450 430 760 610 S1260 860 1770 420" stroke="url(#ambient-violet-three)" strokeWidth="34" />
+
+				<path
+					className="wave-ribbon ribbon-1"
+					d="M-160 260 C 190 20 500 90 770 300 C 1050 520 1320 560 1620 350 C 1780 240 1900 210 2110 300 L 2110 430 C 1850 330 1770 390 1650 480 C 1320 720 1030 650 700 420 C 430 230 180 180 -160 420 Z"
+					fill="url(#wave-light-1)"
+				/>
+				<path
+					className="wave-ribbon ribbon-2"
+					d="M-180 560 C 150 330 430 360 720 560 C 1030 770 1330 850 1620 650 C 1790 530 1940 500 2130 570 L 2130 690 C 1900 620 1780 680 1660 770 C 1320 1010 1010 900 650 680 C 370 510 150 500 -180 720 Z"
+					fill="url(#wave-light-2)"
+				/>
+				<path
+					className="wave-ribbon ribbon-3"
+					d="M-150 850 C 170 650 430 650 690 800 C 980 970 1260 1040 1530 880 C 1770 740 1940 740 2130 810 L 2130 900 C 1900 850 1780 890 1570 1010 C 1260 1180 940 1110 630 930 C 360 780 150 790 -150 970 Z"
+					fill="url(#wave-light-3)"
+				/>
 			</svg>
 		</div>
 	);
