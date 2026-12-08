@@ -3,6 +3,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import {
 	CodepenIcon,
 	WebhookIcon,
@@ -83,7 +84,7 @@ const skillCategories = {
 	},
 };
 
-function SkillCard({ skill, isSelected, onClick }) {
+function SkillCard({ skill, isSelected, onClick, t }) {
 	const Icon = skill.icon;
 
 	return (
@@ -118,10 +119,10 @@ function SkillCard({ skill, isSelected, onClick }) {
 
 				<div>
 					<h3 className="theme-skill-card-title font-semibold text-white text-lg mb-2">
-						{skill.title}
+						{t(skill.title)}
 					</h3>
 					<p className="theme-skill-card-description text-gray-300 text-sm leading-relaxed">
-						{skill.description}
+						{t(skill.description)}
 					</p>
 				</div>
 			</div>
@@ -134,7 +135,7 @@ const tagVariants = {
 	show: { opacity: 1, scale: 1 },
 };
 
-function SkillDetails({ selectedSkill }) {
+function SkillDetails({ selectedSkill, t }) {
 	if (!selectedSkill) return null;
 
 	return (
@@ -153,7 +154,7 @@ function SkillDetails({ selectedSkill }) {
 				transition={{ delay: 0.2 }}
 			>
 				<h3 className="theme-skill-panel-title text-2xl font-semibold text-white mb-6 text-center">
-					{selectedSkill.primaryTitle}
+					{t(selectedSkill.primaryTitle)}
 				</h3>
 
 				<motion.div
@@ -191,7 +192,7 @@ function SkillDetails({ selectedSkill }) {
 				transition={{ delay: 0.4 }}
 			>
 				<h3 className="theme-skill-panel-subtitle text-xl font-medium text-purple-200 mb-6 text-center uppercase tracking-wider">
-					{selectedSkill.secondaryTitle}
+					{t(selectedSkill.secondaryTitle)}
 				</h3>
 
 				<motion.div
@@ -225,6 +226,7 @@ function SkillDetails({ selectedSkill }) {
 }
 
 export default function Skills() {
+	const { t } = useLanguage();
 	const [selectedCategory, setSelectedCategory] = useState("manufacturing");
 
 	return (
@@ -237,12 +239,11 @@ export default function Skills() {
 					className="text-center space-y-4 mb-16"
 				>
 					<h2 className="theme-section-heading text-5xl font-bold">
-						Skills & Expertise
+						{t("Skills & Expertise")}
 					</h2>
 
 					<p className="theme-section-description text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-						Explore my professional skills and competencies across different
-						fields. Select a category to discover my areas of expertise.
+						{t("Explore my professional skills and competencies across different fields. Select a category to discover my areas of expertise.")}
 					</p>
 				</motion.div>
 
@@ -257,6 +258,7 @@ export default function Skills() {
 						>
 							<SkillCard
 								skill={skill}
+								t={t}
 								isSelected={selectedCategory === key}
 								onClick={() => setSelectedCategory(key)}
 							/>
@@ -267,6 +269,7 @@ export default function Skills() {
 				{/* Dynamic Skill Details */}
 				<AnimatePresence mode="wait">
 					<SkillDetails
+						t={t}
 						key={selectedCategory}
 						selectedSkill={skillCategories[selectedCategory]}
 					/>
