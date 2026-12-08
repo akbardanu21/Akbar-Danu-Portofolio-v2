@@ -55,6 +55,34 @@ export default function Footer({
 						/>
 					</motion.h1>
 				</Link>
+
+				<button
+					type="button"
+					aria-label={t("Back to top")}
+					title={t("Back to top")}
+					onClick={() => {
+						const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+						window.scrollTo({
+							top: 0,
+							behavior: prefersReducedMotion ? "auto" : "smooth",
+						});
+					}}
+					className="theme-glass-control ml-8 mt-6 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
+				>
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="none"
+						className="h-5 w-5"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+					>
+						<path d="M12 19V5" />
+						<path d="m5 12 7-7 7 7" />
+					</svg>
+				</button>
 			</div>
 
 			<footer className="flex justify-center items-center flex-col my-5 self-start]">
