@@ -183,6 +183,7 @@ const idMessages = {
   "Source Code": "Kode Sumber",
   "Description": "Deskripsi",
   "Go back": "Kembali",
+  "Back to top": "Kembali ke atas",
   "Page not found": "Halaman tidak ditemukan",
   "Go Back": "Kembali",
   "Want something like this?": "Ingin membuat sesuatu seperti ini?",
