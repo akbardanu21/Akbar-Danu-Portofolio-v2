@@ -7,75 +7,105 @@ html {
 body {
 	font-family: var(--font-poppins), sans-serif !important;
 	color: #ffffff;
-	background-color: #09070f;
+	background-color: var(--page-bg, #09070f);
 }
 
-/* fixed animated purple silk waves behind every page */
-.ambient-background {
+/* animated flowing ribbon background behind every page */
+.flowing-wave-container {
 	position: fixed;
 	inset: 0;
 	z-index: 0;
 	overflow: hidden;
 	pointer-events: none;
 	isolation: isolate;
-	background: #0a0414;
+	background: var(--page-bg, #0a0414);
+	transition: background-color 350ms ease;
 }
 
-.ambient-wave {
+.flowing-waves {
 	position: absolute;
-	inset: -18% -12%;
-	width: 124%;
-	height: 136%;
-	transform-origin: center;
+	top: 0;
+	left: 0;
+	width: 200%;
+	height: 100%;
+	display: block;
 	will-change: transform;
+	animation: flowing-wave-shift 36s ease-in-out infinite alternate;
 }
 
-.ambient-wave path {
-	fill: none;
-	stroke-linecap: round;
-	stroke-linejoin: round;
+.wave-ribbon {
+	transform-box: fill-box;
+	transform-origin: center;
+	will-change: transform, opacity;
 }
 
-.ambient-wave--one {
-	opacity: 0.78;
-	animation: ambient-wave-drift-one 24s ease-in-out infinite alternate;
+.ribbon-1 {
+	opacity: 0.88;
+	animation: ribbon-drift-one 32s ease-in-out infinite alternate;
 }
 
-.ambient-wave--two {
-	opacity: 0.54;
-	animation: ambient-wave-drift-two 31s ease-in-out infinite alternate;
+.ribbon-2 {
+	opacity: 0.72;
+	animation: ribbon-drift-two 39s ease-in-out infinite alternate;
 }
 
-.ambient-wave--three {
-	opacity: 0.36;
-	animation: ambient-wave-drift-three 38s ease-in-out infinite alternate;
+.ribbon-3 {
+	opacity: 0.58;
+	animation: ribbon-drift-three 46s ease-in-out infinite alternate;
 }
 
-@keyframes ambient-wave-drift-one {
-	0% { transform: translate3d(-2%, -1%, 0) rotate(-2deg) scale(1.02); }
-	100% { transform: translate3d(2%, 1.5%, 0) rotate(2deg) scale(1.08); }
+@keyframes flowing-wave-shift {
+	0% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(-12%, 0, 0); }
 }
 
-@keyframes ambient-wave-drift-two {
-	0% { transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.06); }
-	100% { transform: translate3d(-2%, -1.5%, 0) rotate(-2deg) scale(1.01); }
+@keyframes ribbon-drift-one {
+	0% { transform: translate3d(0, -1.5%, 0); }
+	100% { transform: translate3d(0, 1.5%, 0); }
 }
 
-@keyframes ambient-wave-drift-three {
-	0% { transform: translate3d(-1%, 2%, 0) rotate(1deg) scale(1.02); }
-	100% { transform: translate3d(1.5%, -2%, 0) rotate(-1deg) scale(1.07); }
+@keyframes ribbon-drift-two {
+	0% { transform: translate3d(0, 1.2%, 0); }
+	100% { transform: translate3d(0, -1.2%, 0); }
 }
 
-:root[data-theme="light"] .ambient-background {
-	background: #f7f4fd;
+@keyframes ribbon-drift-three {
+	0% { transform: translate3d(0, -0.8%, 0); }
+	100% { transform: translate3d(0, 0.8%, 0); }
 }
 
-:root[data-theme="light"] .ambient-wave--one { opacity: 0.30; }
-:root[data-theme="light"] .ambient-wave--two { opacity: 0.22; }
-:root[data-theme="light"] .ambient-wave--three { opacity: 0.17; }
+:root[data-theme="dark"] .flowing-waves {
+	mix-blend-mode: screen;
+	filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.12));
+}
+
+:root[data-theme="dark"] .ribbon-1 {
+	fill: url(#wave-dark-1);
+}
+
+:root[data-theme="dark"] .ribbon-2 {
+	fill: url(#wave-dark-2);
+}
+
+:root[data-theme="dark"] .ribbon-3 {
+	fill: url(#wave-dark-3);
+}
+
+:root[data-theme="light"] .flowing-waves {
+	mix-blend-mode: normal;
+	filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.05));
+}
+
+:root[data-theme="light"] .ribbon-1 { opacity: 0.62; }
+:root[data-theme="light"] .ribbon-2 { opacity: 0.48; }
+:root[data-theme="light"] .ribbon-3 { opacity: 0.36; }
 
 @media (prefers-reduced-motion: reduce) {
-	.ambient-wave { animation: none !important; }
+	.flowing-waves,
+	.wave-ribbon {
+		animation: none !important;
+		will-change: auto;
+	}
 }
 
 /* Hide scrollbar only for fullpage scroll pages */
@@ -194,16 +224,7 @@ body {
 	color: var(--page-text);
 }
 
-.ambient-background {
-	background: var(--ambient-bg);
-	transition: background-color 350ms ease;
-}
-
 /* Stronger color accents on the light canvas, shared by every route */
-:root[data-theme="light"] .ambient-background {
-	background: var(--ambient-bg);
-	transition: background 250ms ease;
-}
 
 /* Readable light-theme typography and polished skill panels */
 :root[data-theme="light"] .theme-section-heading {
@@ -438,7 +459,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
 	html,
 	body,
-	.ambient-background,
+	.flowing-wave-container,
 	.theme-toggle {
 		transition: none;
 	}
