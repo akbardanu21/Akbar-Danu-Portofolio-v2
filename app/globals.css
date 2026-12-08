@@ -129,39 +129,6 @@ a[title]:hover:after {
 	color: #ffffff;
 }
 
-@media (max-width: 768px) {
-	.ambient-glow {
-		filter: blur(76px);
-	}
-
-	.ambient-glow--one {
-		width: 78vw;
-		height: 78vw;
-	}
-
-	.ambient-glow--two {
-		width: 82vw;
-		height: 82vw;
-	}
-
-	.ambient-glow--three {
-		width: 84vw;
-		height: 84vw;
-	}
-
-	.ambient-glow--four {
-		width: 70vw;
-		height: 70vw;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.ambient-glow {
-		transition: none;
-	}
-}
-
-
 /* Portfolio theme system */
 :root {
 	color-scheme: dark;
