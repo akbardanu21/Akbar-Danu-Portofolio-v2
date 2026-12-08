@@ -20,8 +20,10 @@ import Hero from "@/public/image/me1.webp";
 
 import Hr from "@/components/Hr";
 import About from "./components/about/about.jsx";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Page() {
+	const { t } = useLanguage();
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, []);
@@ -69,7 +71,7 @@ export default function Page() {
 								});
 							}}
 							className="mb-3">
-							<Button variation="primary">Scroll Down</Button>
+							<Button variation="primary">{t("Scroll Down")}</Button>
 						</motion.div>
 					</div>
 				</div>
