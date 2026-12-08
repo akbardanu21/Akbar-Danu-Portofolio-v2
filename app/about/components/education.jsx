@@ -47,9 +47,9 @@ export default function Education() {
 				icon: faGraduationCap,
 				title: "Capital Market School",
 				subtitle: "Capital Market School",
-				organizer: "Organizer: PT Bursa Efek Indonesia",
-				details: "Activity: Sekolah Pasar Modal",
-				date: "25 June 2026",
+				organizer: "Organizer: Indonesia Stock Exchange",
+				details: "Activity: Capital Market School Program",
+				date: "June 25, 2026",
 				location: "Surabaya, Indonesia",
 				color: "from-blue-500 to-purple-600",
 			},
@@ -64,7 +64,7 @@ export default function Education() {
 				details: "Event: Retail Management Connect Vol. 1",
 				achievement:
 					"Achievement: 2nd Place in Department Video Competition",
-				date: "10 July 2025",
+				date: "July 10, 2025",
 				color: "from-yellow-400 to-orange-500",
 			},
 			{
@@ -75,18 +75,18 @@ export default function Education() {
 				details: "Program: Student Advance Program",
 				period: "Even Semester 2024/2025",
 				assessment: "Assessment: Satisfactory",
-				date: "Certificate issued: 29 August 2025",
+				date: "Certificate issued: August 29, 2025",
 				color: "from-blue-500 to-purple-600",
 			},
 			{
 				icon: faAward,
 				title: "Active Participant",
-				subtitle: "Manajemen Ritel Connect Vol. 1",
+				subtitle: "Retail Management Connect Vol. 1",
 				organizer:
 					"Retail Management Student Association, Bojonegoro University",
 				details:
 					"Activity: Retail Management Study Program Orientation 2024/2025",
-				date: "4–6 January 2025",
+				date: "January 4–6, 2025",
 				location: "Bojonegoro, Indonesia",
 				color: "from-amber-500 to-yellow-600",
 			},
@@ -97,8 +97,8 @@ export default function Education() {
 				organizer:
 					"Student Executive Board, Faculty of Economics, Bojonegoro University",
 				details: "Activity: Faculty of Economics Orientation II",
-				period: "Event period: 5–6 October 2024",
-				date: "Certificate issued: 28 June 2025",
+				period: "Event period: October 5–6, 2024",
+				date: "Certificate issued: June 28, 2025",
 				color: "from-purple-500 to-indigo-600",
 			},
 		],
@@ -146,7 +146,7 @@ export default function Education() {
 
 						<div>
 							<h2 className="font-semibold text-xl text-white">
-								Universitas Bojonegoro
+								Bojonegoro University
 							</h2>
 
 							<h3 className="text-md font-normal mb-3 text-purple-200">
