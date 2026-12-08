@@ -142,7 +142,7 @@ const Navbar = () => {
 
           <button
             type="button"
-            aria-label={isNavOpen ? "Close menu" : "Open menu"}
+            aria-label={isNavOpen ? t("Close menu") : t("Open menu")}
             aria-expanded={isNavOpen}
             className="burger button flex flex-col justify-center items-center space-y-1.5"
             onClick={() => setIsNavOpen((current) => !current)}
