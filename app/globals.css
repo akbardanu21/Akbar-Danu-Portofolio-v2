@@ -919,3 +919,14 @@ body {
   bottom: calc(6rem + env(safe-area-inset-bottom)) !important;
   z-index: 9999 !important;
 }
+
+
+/* On mobile detail pages, stack Back to Top directly below the page return button. */
+@media (max-width: 767px) {
+  .back-to-top-button--under-nav {
+    top: 128px !important;
+    left: 1rem !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+}
