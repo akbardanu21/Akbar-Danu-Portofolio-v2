@@ -281,6 +281,10 @@ body {
 	color: #4c1d95 !important;
 }
 
+:root[data-theme="light"] .theme-availability-status {
+	color: #000 !important;
+}
+
 :root[data-theme="dark"] .text-neutral-900,
 :root[data-theme="dark"] .text-black {
 	color: var(--page-text) !important;
