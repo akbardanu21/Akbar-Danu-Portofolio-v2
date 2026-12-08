@@ -262,10 +262,11 @@ const MyPage = () => {
 
       {/* contact section */}
       <Section>
-        <div className="relative h-screen min-h-[100vh] md:h-screen w-screen gap-3 px-6 py-5 md:gap-4 md:p-10 flex justify-start md:justify-center items-center flex-col overflow-y-auto md:overflow-hidden">
-          <div className="z-0 mb-3 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+        <div className="relative h-screen min-h-[100vh] md:h-screen w-screen gap-3 px-6 pt-16 pb-8 md:gap-4 md:p-10 flex flex-col justify-start md:justify-center items-center overflow-y-auto md:overflow-hidden">
+          {/* mobile image and heading are one composition */}
+          <div className="relative z-0 mb-4 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
-              className="relative bg-slate-300 rounded-sm h-[220px] md:h-[60vh] w-[72vw] md:w-[30vw] grayscale hover:grayscale-0"
+              className="relative overflow-hidden rounded-sm bg-slate-300 h-[260px] w-[88vw] md:h-[60vh] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
               whileInView={{ x: 0, opacity: 1, z: 0 }}
               transition={{ delay: 0.5, type: "spring", stiffness: 100, damping: 20 }}
@@ -273,11 +274,23 @@ const MyPage = () => {
               <Image
                 src={Setup}
                 fill
-                sizes="(max-width: 768px) 80vw, 30vw"
+                sizes="(max-width: 768px) 88vw, 30vw"
                 className="object-cover"
                 alt="Akbar Danu"
                 placeholder="blur"
               />
+
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pt-14 pb-2 md:hidden">
+                <motion.h1
+                  className="theme-home-section-title text-white text-5xl font-bold leading-tight"
+                  initial={{ x: -100, opacity: 0 }}
+                  whileInView={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.1, type: "spring" }}
+                >
+                  {t("Get In Touch")}
+                </motion.h1>
+                <Hr />
+              </div>
             </motion.div>
           </div>
 
@@ -286,14 +299,16 @@ const MyPage = () => {
             className="z-10 relative w-full md:absolute md:w-auto md:left-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-3 md:px-10 overflow-visible md:overflow-hidden"
           >
             <motion.h1
-              className="theme-home-section-title text-white text-5xl md:text-8xl font-bold mb-3"
+              className="hidden md:block theme-home-section-title text-white text-5xl md:text-8xl font-bold mb-3"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
             >
               {t("Get In Touch")}
             </motion.h1>
-            <Hr />
+            <div className="hidden md:block">
+              <Hr />
+            </div>
 
             <motion.p
               className="title text-lg md:text-xl mt-3 md:mt-4 tracking-wider text-gray-200 leading-[1.55rem] md:leading-[1.7rem] md:mb-5 max-w-2xl"
