@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import Hr from "@/components/Hr";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function CreativeMedia() {
+	const { t } = useLanguage();
 	return (
 		<section className="mt-10 flex flex-col justify-start items-center w-full pl-10 md:pl-32 mb-20">
 			<div className="flex justify-center items-center flex-col my-5 self-start">
