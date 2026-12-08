@@ -32,11 +32,11 @@ body {
 }
 
 .ambient-wallpaper--light {
-	background-image: url("/image/1796723384729.jpg");
+	background-image: url("/image/1796723493831.jpg");
 }
 
 .ambient-wallpaper--dark {
-	background-image: url("/image/1796723493831.jpg");
+	background-image: url("/image/1796723384729.jpg");
 	opacity: 1;
 }
 
