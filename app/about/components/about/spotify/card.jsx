@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons";
 import {
@@ -11,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 const Card = () => {
+	const { t } = useLanguage();
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [isReady, setIsReady] = useState(false);
 
@@ -45,10 +47,10 @@ const Card = () => {
 					</div>
 					<div className="min-w-0">
 						<h3 className="theme-soundtrack-title text-lg font-semibold text-white md:text-xl">
-							My Soundtrack
+							{t("My Soundtrack")}
 						</h3>
 						<p className="theme-soundtrack-subtitle text-xs text-gray-400 md:text-sm">
-							A playlist of songs I enjoy
+							{t("A playlist of songs I enjoy")}
 						</p>
 					</div>
 				</div>
@@ -56,8 +58,8 @@ const Card = () => {
 				<div className="flex w-full items-center justify-center gap-3 sm:w-auto">
 					<button
 						type="button"
-						aria-label="Previous song"
-						title="Previous song"
+						aria-label=t("Previous song")
+						title=t("Previous song")
 						disabled={!isReady}
 						onClick={() => skipTrack("previous")}
 						className="theme-soundtrack-control flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
@@ -67,8 +69,8 @@ const Card = () => {
 
 					<button
 						type="button"
-						aria-label={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
-						title={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
+						aria-label={isPlaying ? t("Pause soundtrack") : t("Play soundtrack")}
+						title={isPlaying ? t("Pause soundtrack") : t("Play soundtrack")}
 						aria-pressed={isPlaying}
 						disabled={!isReady}
 						onClick={toggleSoundtrack}
@@ -79,8 +81,8 @@ const Card = () => {
 
 					<button
 						type="button"
-						aria-label="Next song"
-						title="Next song"
+						aria-label=t("Next song")
+						title=t("Next song")
 						disabled={!isReady}
 						onClick={() => skipTrack("next")}
 						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
@@ -92,10 +94,10 @@ const Card = () => {
 
 			<p className="theme-soundtrack-status mt-3 text-xs text-gray-500">
 				{!isReady
-					? "Preparing playlist..."
+					? t("Preparing playlist...")
 					: isPlaying
-						? "Now playing · music continues as you explore"
-						: "Paused · press play to continue"}
+						? t("Now playing · music continues as you explore")
+						: t("Paused · press play to continue")}
 			</p>
 		</div>
 	);
