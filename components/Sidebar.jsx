@@ -9,6 +9,7 @@ import {
 import { useFullPage } from "@alvalens/react-fullpage-snap";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const navItems = [
 	{ icon: faHome, label: "Go to Home section", anchor: "home" },
@@ -18,6 +19,7 @@ const navItems = [
 ];
 
 const Sidebar = () => {
+	const { t } = useLanguage();
 	const { moveTo, activeIndex } = useFullPage();
 	const [selectedIndex, setSelectedIndex] = useState(activeIndex);
 
@@ -33,7 +35,7 @@ const Sidebar = () => {
 				{navItems.map((item, index) => (
 					<li key={item.anchor} data-menuanchor={item.anchor}>
 						<button
-							aria-label={item.label}
+							aria-label={t(item.label)}
 							onClick={() => {
 								if (index === selectedIndex) return;
 								setSelectedIndex(index);
