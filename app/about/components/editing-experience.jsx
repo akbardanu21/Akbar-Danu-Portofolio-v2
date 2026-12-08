@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Hr from "@/components/Hr";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const experiences = [
 	{
@@ -102,7 +103,7 @@ function EditingLogo({ item }) {
 	);
 }
 
-function EditingCardContent({ item }) {
+function EditingCardContent({ item, t }) {
 	return (
 		<>
 			<div className="flex w-14 shrink-0 items-center justify-center sm:w-16 md:w-20">
@@ -113,7 +114,7 @@ function EditingCardContent({ item }) {
 					{item.software}
 				</h2>
 				<p className="mt-1 text-sm leading-snug text-gray-300 sm:mt-1.5 sm:text-sm md:text-base">
-					{item.position} — {item.company}
+					{t(item.position)} — {t(item.company)}
 				</p>
 			</div>
 		</>
@@ -121,12 +122,13 @@ function EditingCardContent({ item }) {
 }
 
 export default function EditingExperience() {
+	const { t } = useLanguage();
 	return (
 		<section className="mt-10 mb-20 flex w-full flex-col items-center justify-start pl-4 sm:pl-6 md:pl-32">
 			<div className="my-5 flex flex-col items-center justify-center self-start">
 				<Hr variant="long" />
 				<h1 className="mt-3 text-2xl font-bold text-white sm:text-[1.7rem] md:text-3xl">
-					Editing Experience
+					{t("Editing Experience")}
 				</h1>
 			</div>
 
@@ -141,7 +143,7 @@ export default function EditingExperience() {
 						whileInView={{ opacity: 1, x: 0 }}
 						transition={{ type: "spring" }}
 						className="theme-purple-card hidden w-full min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:min-h-28 sm:gap-3 sm:p-4 md:flex md:min-h-36 md:gap-4 md:p-5">
-						<EditingCardContent item={item} />
+						<EditingCardContent item={item} t={t} />
 					</motion.div>
 				))}
 
@@ -152,7 +154,7 @@ export default function EditingExperience() {
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
 						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:hidden">
-						<EditingCardContent item={item} />
+						<EditingCardContent item={item} t={t} />
 					</motion.div>
 				))}
 			</div>
