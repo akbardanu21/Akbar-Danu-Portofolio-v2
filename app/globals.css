@@ -908,25 +908,3 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-
-/* Keep the back-to-top control fixed to the viewport, outside clipped page wrappers. */
-.back-to-top-button {
-  position: fixed !important;
-  top: auto !important;
-  left: auto !important;
-  right: max(1.5rem, env(safe-area-inset-right)) !important;
-  bottom: calc(6rem + env(safe-area-inset-bottom)) !important;
-  z-index: 9999 !important;
-}
-
-
-/* On mobile detail pages, stack Back to Top directly below the page return button. */
-@media (max-width: 767px) {
-  .back-to-top-button--under-nav {
-    top: 128px !important;
-    left: 1rem !important;
-    right: auto !important;
-    bottom: auto !important;
-  }
-}
