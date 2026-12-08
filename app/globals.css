@@ -10,48 +10,72 @@ body {
 	background-color: #09070f;
 }
 
-/* fixed, static wallpaper layers that crossfade with the selected theme */
+/* fixed animated purple silk waves behind every page */
 .ambient-background {
 	position: fixed;
 	inset: 0;
 	z-index: 0;
 	overflow: hidden;
 	pointer-events: none;
-	background: #090416;
+	isolation: isolate;
+	background: #0a0414;
 }
 
-.ambient-wallpaper {
+.ambient-wave {
 	position: absolute;
-	inset: 0;
-	display: block;
-	background-repeat: no-repeat;
-	background-position: center center;
-	background-size: cover;
-	opacity: 0;
-	transition: opacity 350ms ease;
+	inset: -18% -12%;
+	width: 124%;
+	height: 136%;
+	transform-origin: center;
+	will-change: transform;
 }
 
-.ambient-wallpaper--light {
-	background-image: url("/image/1796723493831.jpg");
+.ambient-wave path {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-.ambient-wallpaper--dark {
-	background-image: url("/image/1796723384729.jpg");
-	opacity: 1;
+.ambient-wave--one {
+	opacity: 0.78;
+	animation: ambient-wave-drift-one 24s ease-in-out infinite alternate;
 }
 
-:root[data-theme="light"] .ambient-wallpaper--light {
-	opacity: 1;
+.ambient-wave--two {
+	opacity: 0.54;
+	animation: ambient-wave-drift-two 31s ease-in-out infinite alternate;
 }
 
-:root[data-theme="light"] .ambient-wallpaper--dark {
-	opacity: 0;
+.ambient-wave--three {
+	opacity: 0.36;
+	animation: ambient-wave-drift-three 38s ease-in-out infinite alternate;
 }
+
+@keyframes ambient-wave-drift-one {
+	0% { transform: translate3d(-2%, -1%, 0) rotate(-2deg) scale(1.02); }
+	100% { transform: translate3d(2%, 1.5%, 0) rotate(2deg) scale(1.08); }
+}
+
+@keyframes ambient-wave-drift-two {
+	0% { transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.06); }
+	100% { transform: translate3d(-2%, -1.5%, 0) rotate(-2deg) scale(1.01); }
+}
+
+@keyframes ambient-wave-drift-three {
+	0% { transform: translate3d(-1%, 2%, 0) rotate(1deg) scale(1.02); }
+	100% { transform: translate3d(1.5%, -2%, 0) rotate(-1deg) scale(1.07); }
+}
+
+:root[data-theme="light"] .ambient-background {
+	background: #f7f4fd;
+}
+
+:root[data-theme="light"] .ambient-wave--one { opacity: 0.30; }
+:root[data-theme="light"] .ambient-wave--two { opacity: 0.22; }
+:root[data-theme="light"] .ambient-wave--three { opacity: 0.17; }
 
 @media (prefers-reduced-motion: reduce) {
-	.ambient-wallpaper {
-		transition: none;
-	}
+	.ambient-wave { animation: none !important; }
 }
 
 /* Hide scrollbar only for fullpage scroll pages */
@@ -132,7 +156,7 @@ a[title]:hover:after {
 /* Portfolio theme system */
 :root {
 	color-scheme: dark;
-	--page-bg: #09070f;
+	--page-bg: #0a0414;
 	--page-text: #f8f5ff;
 	--muted-text: #d1c8df;
 	--soft-text: #a99bbd;
@@ -141,12 +165,12 @@ a[title]:hover:after {
 	--surface-border: rgba(167, 139, 250, 0.24);
 	--accent: #a78bfa;
 	--accent-strong: #8b5cf6;
-	--ambient-bg: #09070f;
+	--ambient-bg: #0a0414;
 }
 
 :root[data-theme="light"] {
 	color-scheme: light;
-	--page-bg: #a99fbe;
+	--page-bg: #f7f4fd;
 	--page-text: #21182f;
 	--muted-text: #514760;
 	--soft-text: #756b83;
@@ -155,11 +179,7 @@ a[title]:hover:after {
 	--surface-border: rgba(109, 40, 217, 0.18);
 	--accent: #6d28d9;
 	--accent-strong: #5b21b6;
-	--ambient-bg:
-		radial-gradient(ellipse 76% 58% at 100% 2%, rgba(47, 38, 68, 0.94) 0%, rgba(78, 65, 105, 0.76) 38%, transparent 76%),
-		radial-gradient(ellipse 78% 62% at 0% 74%, rgba(198, 184, 222, 0.78) 0%, rgba(155, 140, 187, 0.66) 46%, transparent 78%),
-		radial-gradient(ellipse 62% 48% at 76% 100%, rgba(69, 55, 99, 0.76) 0%, rgba(119, 103, 151, 0.46) 48%, transparent 78%),
-		linear-gradient(138deg, #9b90b5 0%, #b4a9ca 42%, #766a91 100%);
+	--ambient-bg: #f7f4fd;
 }
 
 html,
@@ -884,4 +904,25 @@ body {
   background: rgba(255, 255, 255, 0.14) !important;
   border-color: rgba(255, 255, 255, 0.38) !important;
   transform: translateY(-1px);
+}
+
+
+/* Full-glass controls stay legible over the animated lavender background */
+:root[data-theme="light"] .theme-glass-control,
+:root[data-theme="light"] .glass-cv-button,
+:root[data-theme="light"] .theme-glass-sidebar,
+:root[data-theme="light"] .theme-glass-sidebar-active {
+	color: #4c1d95 !important;
+	background: rgba(255, 255, 255, 0.45) !important;
+	border: 1px solid rgba(124, 58, 237, 0.25) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(150%);
+	backdrop-filter: blur(18px) saturate(150%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 24px rgba(124, 58, 237, 0.10) !important;
+}
+
+:root[data-theme="light"] .theme-glass-control:hover,
+:root[data-theme="light"] .glass-cv-button:hover {
+	background: rgba(255, 255, 255, 0.62) !important;
+	border-color: rgba(124, 58, 237, 0.38) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 10px 28px rgba(124, 58, 237, 0.16) !important;
 }
