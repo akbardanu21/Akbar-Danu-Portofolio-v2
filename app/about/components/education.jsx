@@ -1,3 +1,5 @@
+"use client";
+
 
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,6 +12,7 @@ import { motion } from "framer-motion";
 import Me4 from "@/public/image/me4.webp";
 import Me5 from "@/public/image/me5.webp";
 import Me6 from "@/public/image/me6.webp";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function Wrapper({ children }) {
 	return (
@@ -32,6 +35,7 @@ function Wrapper({ children }) {
 }
 
 export default function Education() {
+	const { t } = useLanguage();
 	const certificationsByYear = {
 		2026: [
 			{
@@ -150,7 +154,7 @@ export default function Education() {
 							</h2>
 
 							<h3 className="text-md font-normal mb-3 text-purple-200">
-								Bachelor&apos;s Degree in Retail Management | Faculty of Economics and Business
+								{t("Bachelor's Degree in Retail Management | Faculty of Economics and Business")}
 							</h3>
 
 							<div className="gap-4 mb-4 flex items-stretch md:h-[300px] xl:h-[400px]">
@@ -159,7 +163,7 @@ export default function Education() {
 										src={Me5}
 										width={400}
 										height={225}
-										alt="University"
+										alt={t("University")}
 										className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
 									/>
 								</div>
@@ -169,7 +173,7 @@ export default function Education() {
 										src={Me4}
 										width={400}
 										height={225}
-										alt="University"
+										alt={t("University")}
 										className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
 									/>
 								</div>
@@ -179,7 +183,7 @@ export default function Education() {
 										src={Me6}
 										width={400}
 										height={225}
-										alt="University"
+										alt={t("University")}
 										className="rounded-lg w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 ease-in-out"
 									/>
 								</div>
@@ -187,29 +191,21 @@ export default function Education() {
 
 							<div className="flex items-center gap-2">
 								<p className="text-gray-300 text-justify title text-lg">
-									I am currently pursuing a Bachelor&apos;s degree in{" "}
+									{t("I am currently pursuing a Bachelor's degree in")}{" "}
 									<span className="text-purple-200 font-medium">
-										Retail Management at Bojonegoro University
+										{t("Retail Management at Bojonegoro University")}
 									</span>
-									. My academic journey focuses on business operations,
-									retail management, marketing strategies, and consumer
-									behavior.
+									{t(". My academic journey focuses on business operations, retail management, marketing strategies, and consumer behavior.")}
 									<br />
 									<br />
-									Throughout my studies, I have explored fields such as{" "}
+									{t("Throughout my studies, I have explored fields such as")}{" "}
 									<span className="text-purple-200 font-medium">
-										retail operations, inventory management, supply
-										chain management, sales, and digital marketing
+										{t("retail operations, inventory management, supply chain management, sales, and digital marketing")}
 									</span>
-									. These areas have helped me understand how businesses
-									operate, adapt to market needs, and create value for
-									customers.
+									{t(". These areas have helped me understand how businesses operate, adapt to market needs, and create value for customers.")}
 									<br />
 									<br />
-									I aim to apply the knowledge and skills I have gained
-									throughout my education in real-world business
-									environments while continuing to develop my professional
-									capabilities.
+									{t("I aim to apply the knowledge and skills I have gained throughout my education in real-world business environments while continuing to develop my professional capabilities.")}
 								</p>
 							</div>
 
@@ -280,46 +276,46 @@ export default function Education() {
 
 											<div className="min-w-0">
 												<h3 className="font-medium text-white">
-													{certification.title}
+													{certification.title ? t(certification.title) : certification.title}
 												</h3>
 
 												<p className="text-sm text-gray-300">
-													{certification.subtitle}
+													{certification.subtitle ? t(certification.subtitle) : certification.subtitle}
 												</p>
 
 												<p className="text-xs text-gray-400 mt-2">
-													{certification.organizer}
+													{certification.organizer ? t(certification.organizer) : certification.organizer}
 												</p>
 
 												<p className="text-xs text-purple-200 mt-1">
-													{certification.details}
+													{certification.details ? t(certification.details) : certification.details}
 												</p>
 
 												{certification.achievement && (
 													<p className="text-xs text-purple-200 mt-1">
-														{certification.achievement}
+														{certification.achievement ? t(certification.achievement) : certification.achievement}
 													</p>
 												)}
 
 												{certification.period && (
 													<p className="text-xs text-purple-200 mt-1">
-														{certification.period}
+														{certification.period ? t(certification.period) : certification.period}
 													</p>
 												)}
 
 												{certification.assessment && (
 													<p className="text-xs text-purple-200 mt-1">
-														{certification.assessment}
+														{certification.assessment ? t(certification.assessment) : certification.assessment}
 													</p>
 												)}
 
 												<div className="text-xs text-purple-300 mt-2">
-													{certification.date}
+													{certification.date ? t(certification.date) : certification.date}
 												</div>
 
 												{certification.location && (
 													<div className="text-xs text-gray-400 mt-1">
-														{certification.location}
+														{certification.location ? t(certification.location) : certification.location}
 													</div>
 												)}
 											</div>
