@@ -1,6 +1,7 @@
 "use client";
 import Sidebar from "@/components/Sidebar";
 import { FullPageProvider } from "@alvalens/react-fullpage-snap";
+import { HomeBackToTop } from "@/components/BackToTop";
 
 export default function RootLayout({ children }) {
 	return (
@@ -10,6 +11,7 @@ export default function RootLayout({ children }) {
 			menu="#sidebar"
 			lockAnchors={false}>
 			<Sidebar />
+			<HomeBackToTop />
 			{children}
 		</FullPageProvider>
 	);
