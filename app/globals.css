@@ -10,7 +10,7 @@ body {
 	background-color: var(--page-bg, #09070f);
 }
 
-/* Retina-aware, multi-layered silk ribbon canvas background */
+/* Soft theme-aware glow that follows the page scroll */
 .ambient-background {
 	position: fixed;
 	inset: 0;
@@ -32,12 +32,6 @@ body {
 
 :root[data-theme="dark"] .ambient-background {
 	background: #090414;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.ambient-background-canvas {
-		animation: none !important;
-	}
 }
 
 /* Hide scrollbar only for fullpage scroll pages */
@@ -118,7 +112,7 @@ a[title]:hover:after {
 /* Portfolio theme system */
 :root {
 	color-scheme: dark;
-	--page-bg: #0a0414;
+	--page-bg: #090414;
 	--page-text: #f8f5ff;
 	--muted-text: #d1c8df;
 	--soft-text: #a99bbd;
@@ -127,7 +121,7 @@ a[title]:hover:after {
 	--surface-border: rgba(167, 139, 250, 0.24);
 	--accent: #a78bfa;
 	--accent-strong: #8b5cf6;
-	--ambient-bg: #0a0414;
+	--ambient-bg: #090414;
 }
 
 :root[data-theme="light"] {
