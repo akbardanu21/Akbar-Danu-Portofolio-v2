@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowAltCircleRight } from "@fortawesome/free-regular-svg-icons";
@@ -12,6 +13,7 @@ export default function Footer({
 	smallText = "Want something like this?",
 	largeText = "Get In Touch",
 }) {
+	const { t } = useLanguage();
 	return (
 		<div className="flex justify-center items-center flex-col mt-5 overflow-hidden">
 			<div className="flex justify-center items-center flex-col mt-5 self-center min-h-[50vh] border-b-2 min-w-[80vw]">
@@ -30,7 +32,7 @@ export default function Footer({
 							delay: 0.2,
 						}}
 					>
-						{smallText}
+						{t(smallText)}
 					</motion.h2>
 
 					<motion.h1
@@ -47,7 +49,7 @@ export default function Footer({
 							delay: 0.5,
 						}}
 					>
-						{largeText}{" "}
+						{t(largeText)}{" "}
 						<FontAwesomeIcon
 							icon={faArrowAltCircleRight}
 							className="text-[0.9em] md:text-5xl ml-1 md:ml-2"
