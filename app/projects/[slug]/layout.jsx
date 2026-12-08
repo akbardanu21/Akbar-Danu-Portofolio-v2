@@ -1,5 +1,11 @@
 import jsonData from "@/json/data.json";
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return jsonData.Projects.map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const project = jsonData.Projects.find((item) => item.slug === slug);
