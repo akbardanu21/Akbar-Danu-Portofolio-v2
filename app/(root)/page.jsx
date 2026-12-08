@@ -296,16 +296,31 @@ const MyPage = () => {
             <Hr />
 
             <motion.p
-              className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] md:mb-5"
+              className="title text-lg md:text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] md:mb-5 max-w-2xl"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
             >
-              {t("Feel free to contact me if you have any")}{" "}
-              <span className="text-gray-200">
-                {t("questions or just want to say hi.")}
-              </span>
+              {t("I am open to freelance opportunities and collaboration on creative and digital projects. If you have an idea or project to discuss, feel free to reach out.")}
             </motion.p>
+
+            {/* professional availability */}
+            <motion.div
+              className="flex flex-wrap items-center gap-3 mb-5"
+              initial={{ x: -100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.3, type: "spring" }}
+              aria-label={t("Professional availability")}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-emerald-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                {t("Available for Freelance")}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-xs md:text-sm font-medium tracking-wide text-sky-200">
+                <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
+                {t("Open to Collaboration")}
+              </span>
+            </motion.div>
 
             <motion.p
               className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5"
