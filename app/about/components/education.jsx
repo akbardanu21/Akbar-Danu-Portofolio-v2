@@ -37,16 +37,16 @@ export default function Education() {
 			{
 				icon: faMedal,
 				title: "ex.Mythical Immortal 101",
-				organizer: "Penyelenggara: Mobile Legends Bang Bang",
-				details: "Deskripsi: Roamer Only",
-				date: "27 Oktober 2026",
+				organizer: "Organizer: Mobile Legends: Bang Bang",
+				details: "Description: Roamer Only",
+				date: "October 27, 2026",
 				location: "Bojonegoro No.1 Minotour, Indonesia",
 				color: "from-yellow-400 to-orange-500",
 			},
 			{
 				icon: faGraduationCap,
 				title: "Capital Market School",
-				subtitle: "Sekolah Pasar Modal",
+				subtitle: "Capital Market School",
 				organizer: "Organizer: PT Bursa Efek Indonesia",
 				details: "Activity: Sekolah Pasar Modal",
 				date: "25 June 2026",
@@ -60,8 +60,8 @@ export default function Education() {
 				title: "Second Place",
 				subtitle: "Retail Department Video Competition",
 				organizer:
-					"Organizer: Himpunan Mahasiswa Manajemen Ritel, Universitas Bojonegoro",
-				details: "Event: Manajemen Ritel Connect Vol. 1",
+					"Organizer: Retail Management Student Association, Bojonegoro University",
+				details: "Event: Retail Management Connect Vol. 1",
 				achievement:
 					"Achievement: 2nd Place in Department Video Competition",
 				date: "10 July 2025",
@@ -71,7 +71,7 @@ export default function Education() {
 				icon: faAward,
 				title: "Public Speaking Training",
 				subtitle: "Student Advance Program",
-				organizer: "Organizer: Universitas Bojonegoro",
+				organizer: "Organizer: Bojonegoro University",
 				details: "Program: Student Advance Program",
 				period: "Even Semester 2024/2025",
 				assessment: "Assessment: Satisfactory",
@@ -83,7 +83,7 @@ export default function Education() {
 				title: "Active Participant",
 				subtitle: "Manajemen Ritel Connect Vol. 1",
 				organizer:
-					"Himpunan Mahasiswa Manajemen Ritel, Universitas Bojonegoro",
+					"Retail Management Student Association, Bojonegoro University",
 				details:
 					"Activity: Retail Management Study Program Orientation 2024/2025",
 				date: "4–6 January 2025",
@@ -93,9 +93,9 @@ export default function Education() {
 			{
 				icon: faGraduationCap,
 				title: "Faculty Orientation Participant",
-				subtitle: "Orientasi Studi Fakultas Ekonomi II",
+				subtitle: "Faculty of Economics Study Orientation II",
 				organizer:
-					"Badan Eksekutif Mahasiswa Fakultas Ekonomi, Universitas Bojonegoro",
+					"Student Executive Board, Faculty of Economics, Bojonegoro University",
 				details: "Activity: Faculty of Economics Orientation II",
 				period: "Event period: 5–6 October 2024",
 				date: "Certificate issued: 28 June 2025",
@@ -150,7 +150,7 @@ export default function Education() {
 							</h2>
 
 							<h3 className="text-md font-normal mb-3 text-purple-200">
-								S1 Manajemen Ritel | Fakultas Ekonomi dan Bisnis
+								Bachelor's Degree in Retail Management | Faculty of Economics and Business
 							</h3>
 
 							<div className="gap-4 mb-4 flex items-stretch md:h-[300px] xl:h-[400px]">
@@ -187,32 +187,29 @@ export default function Education() {
 
 							<div className="flex items-center gap-2">
 								<p className="text-gray-300 text-justify title text-lg">
-									Saat ini saya sedang menempuh pendidikan
-									Sarjana di bidang{" "}
+									I am currently pursuing a bachelor's degree in{" "}
 									<span className="text-purple-200 font-medium">
-										Manajemen Ritel di Universitas Bojonegoro
+										Retail Management at Bojonegoro University
 									</span>
-									. Perjalanan akademik saya berfokus pada pemahaman
-									operasional bisnis, manajemen ritel, strategi
-									pemasaran, dan perilaku konsumen.
+									. My academic journey focuses on business operations,
+									retail management, marketing strategies, and consumer
+									behavior.
 									<br />
 									<br />
-									Selama masa perkuliahan, saya telah mempelajari
-									berbagai bidang seperti{" "}
+									Throughout my studies, I have explored fields such as{" "}
 									<span className="text-purple-200 font-medium">
-										operasional ritel, manajemen persediaan,
-										rantai pasok, penjualan, dan pemasaran digital
+										retail operations, inventory management, supply
+										chain management, sales, and digital marketing
 									</span>
-									. Berbagai bidang tersebut membantu saya memahami
-									bagaimana bisnis berjalan, beradaptasi dengan
-									kebutuhan pasar, serta menciptakan nilai bagi
-									pelanggan.
+									. These areas have helped me understand how businesses
+									operate, adapt to market needs, and create value for
+									customers.
 									<br />
 									<br />
-									Saya berharap dapat menerapkan pengetahuan dan
-									keterampilan yang diperoleh selama pendidikan ke
-									dalam dunia bisnis secara langsung, sekaligus
-									terus mengembangkan kemampuan profesional saya.
+									I aim to apply the knowledge and skills I have gained
+									throughout my education in real-world business
+									environments while continuing to develop my professional
+									capabilities.
 								</p>
 							</div>
 
