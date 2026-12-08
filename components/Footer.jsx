@@ -92,7 +92,7 @@ export default function Footer({
 							behavior: prefersReducedMotion ? "auto" : "smooth",
 						});
 					}}
-					className={`theme-glass-control ml-8 mt-6 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
+					className={`theme-glass-control mt-6 mr-6 md:mr-10 self-end flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
 				>
 					<svg
 						aria-hidden="true"
