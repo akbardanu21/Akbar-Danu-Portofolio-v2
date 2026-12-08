@@ -58,8 +58,8 @@ const Card = () => {
 				<div className="flex w-full items-center justify-center gap-3 sm:w-auto">
 					<button
 						type="button"
-						aria-label=t("Previous song")
-						title=t("Previous song")
+						aria-label={t("Previous song")}
+						title={t("Previous song")}
 						disabled={!isReady}
 						onClick={() => skipTrack("previous")}
 						className="theme-soundtrack-control flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
@@ -81,8 +81,8 @@ const Card = () => {
 
 					<button
 						type="button"
-						aria-label=t("Next song")
-						title=t("Next song")
+						aria-label={t("Next song")}
+						title={t("Next song")}
 						disabled={!isReady}
 						onClick={() => skipTrack("next")}
 						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
