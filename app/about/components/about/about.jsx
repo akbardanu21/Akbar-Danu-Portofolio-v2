@@ -1,3 +1,5 @@
+"use client";
+
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -6,22 +8,24 @@ import Me2 from "@/public/image/me7.webp";
 import Me3 from "@/public/image/me3.webp";
 import Hr from "@/components/Hr";
 import Card from "./spotify/card";
+import { useLanguage } from "@/components/LanguageProvider";
 
-function Title() {
+function Title({ t }) {
 	return (
 		<div className="mt-10 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
 			<div className="flex justify-center items-center flex-col my-5 self-start">
 				<Hr variant="long"></Hr>
-				<h1 className="text-3xl font-bold mt-3 text-white">Who Am I?</h1>
+				<h1 className="text-3xl font-bold mt-3 text-white">{t("Who Am I?")}</h1>
 			</div>
 		</div>
 	);
 }
 
 export default function About() {
+	const { t } = useLanguage();
 	return (
 		<>
-			<Title />
+			<Title t={t} />
 			<div className="relative mx-auto container gap-4 px-10 grid grid-cols-1 md:grid-cols-2 mb-10">
 				<div className="flex justify-center items-start flex-col mb-5">
 					<div className="images relative w-full aspect-[4/5] sm:aspect-square lg:scale-110 xl:scale-125 lg:origin-center">
@@ -120,34 +124,34 @@ export default function About() {
 					</h2>
 
 					<p className="text-gray-200 text-justify title text-lg leading-relaxed">
-						My professional journey has given me the opportunity to explore a range of fields, from business operations and customer service to production processes and creative design. Through these experiences, I have developed an understanding of work coordination, administrative management, product distribution, customer support, and day-to-day operations.
+						{t("My professional journey has given me the opportunity to explore a range of fields, from business operations and customer service to production processes and creative design. Through these experiences, I have developed an understanding of work coordination, administrative management, product distribution, customer support, and day-to-day operations.")}
 
 						<br />
 						<br />
 
-						In previous roles, I have been involved in managing documentation and schedules, coordinating teams, supporting sales and marketing activities, serving customers, and maintaining product quality. These responsibilities have strengthened my ability to work flexibly, pay attention to detail, and adapt to different workplace needs and environments.
+						{t("In previous roles, I have been involved in managing documentation and schedules, coordinating teams, supporting sales and marketing activities, serving customers, and maintaining product quality. These responsibilities have strengthened my ability to work flexibly, pay attention to detail, and adapt to different workplace needs and environments.")}
 
 						<br />
 						<br />
 
-						I am currently pursuing a degree in{" "}
+						{t("I am currently pursuing a degree in")}{" "}
 						<span className="text-purple-300 font-medium">
-							Retail Management at Bojonegoro University
+							{t("Retail Management at Bojonegoro University")}
 						</span>
-						. I am interested in the retail business, marketing, inventory management, and business operations. I also work as a{" "}
+						{t(". I am interested in the retail business, marketing, inventory management, and business operations. I also work as a")}{" "}
 						<span className="text-purple-300 font-medium">
-							freelance graphic designer
+							{t("freelance graphic designer")}
 						</span>
-						, focusing on visual communication and developing creative ideas through digital design.
+						{t(", focusing on visual communication and developing creative ideas through digital design.")}
 
 						<br />
 						<br />
 
-						I continue to develop my skills in{" "}
+						{t("I continue to develop my skills in")}{" "}
 						<span className="text-purple-300 font-medium">
-							graphic design, digital marketing, sales operations, and business management
+							{t("graphic design, digital marketing, sales operations, and business management")}
 						</span>
-						. By combining my work experience, academic knowledge, and creative skills, I aim to broaden my professional perspective and make meaningful contributions to future projects and business opportunities.
+						{t(". By combining my work experience, academic knowledge, and creative skills, I aim to broaden my professional perspective and make meaningful contributions to future projects and business opportunities.")}
 					</p>
 
 					<div className="mt-5 w-full md:hidden">
