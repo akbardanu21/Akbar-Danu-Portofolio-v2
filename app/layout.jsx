@@ -10,7 +10,6 @@ import ClientTopProgressBar from "@/components/ClientTopProgressBar";
 import AmbientBackground from "@/components/AmbientBackground";
 import SoundtrackPlayer from "@/components/SoundtrackPlayer";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import BackToTop from "@/components/BackToTop";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -88,7 +87,6 @@ export default function RootLayout({ children }) {
 					<Navbar />
 					{children}
 					<Chat />
-					<BackToTop />
 					<Analytics />
 				</div>
 				<SoundtrackPlayer />
