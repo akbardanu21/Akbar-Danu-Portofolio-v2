@@ -9,6 +9,7 @@ import Chat from "@/components/Chat";
 import ClientTopProgressBar from "@/components/ClientTopProgressBar";
 import AmbientBackground from "@/components/AmbientBackground";
 import SoundtrackPlayer from "@/components/SoundtrackPlayer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const poppins = Poppins({
 	subsets: ["latin"],
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
 				/>
 			</head>
 			<body>
+				<LanguageProvider>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -88,6 +90,7 @@ export default function RootLayout({ children }) {
 					<Analytics />
 				</div>
 				<SoundtrackPlayer />
+				</LanguageProvider>
 			</body>
 		</html>
 	);
