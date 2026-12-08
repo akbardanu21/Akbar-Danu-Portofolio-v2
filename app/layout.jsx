@@ -27,7 +27,7 @@ const jost = Jost({
 });
 
 export const metadata = {
-	metadataBase: new URL("https://akbar-danu-portofolio-v2-5225.vercel.app"),
+	metadataBase: new URL("https://akbardanu21.github.io"),
 	title: "Akbar Danu | Portfolio",
 	description:
 		"Akbar Danu - Professional experience in production, sales, customer service, administration, and graphic design.",
@@ -43,7 +43,7 @@ export const metadata = {
 	],
 	openGraph: {
 		type: "website",
-		url: "https://akbar-danu-portofolio-v2-5225.vercel.app",
+		url: "https://akbardanu21.github.io",
 		title: "Akbar Danu | Portfolio",
 		siteName: "Akbar Danu Portfolio",
 		description: "Personal portfolio of Akbar Danu.",
@@ -62,7 +62,7 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Akbar Danu",
-	url: "https://akbar-danu-portofolio-v2-5225.vercel.app",
+	url: "https://akbardanu21.github.io",
 };
 
 export default function RootLayout({ children }) {
