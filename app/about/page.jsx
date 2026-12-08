@@ -58,7 +58,7 @@ export default function Page() {
 						</h1>
 						<Hr />
 						<p className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5">
-							{t("A brief introduction to my profesional journey.")}
+							{t("A brief introduction to my professional journey.")}
 						</p>
 						<motion.div
 							initial={{ opacity: 0 }}
