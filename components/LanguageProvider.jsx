@@ -163,6 +163,7 @@ const idMessages = {
   "Web Development": "Pengembangan Web",
   "AI & Machine Learning": "AI & Pembelajaran Mesin",
   "Other": "Lainnya",
+  "Other Noteworthy Projects": "Proyek Lainnya",
   "Scroll Down": "Gulir ke Bawah",
   "More": "Detail",
   "Preview": "Pratinjau",
