@@ -13,6 +13,7 @@ import BlurImage from "@/public/image/placeholder/blur.jpg";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function ProjectImage({ src, alt, index }) {
 	const [loaded, setLoaded] = useState(false);
@@ -79,6 +80,7 @@ function ScrollDownButton() {
 
 
 function Page(props) {
+    const { t } = useLanguage();
     const params = use(props.params);
     const router = useRouter();
     const [data, setData] = useState(null);
@@ -130,7 +132,7 @@ function Page(props) {
 			<button
 				onClick={() => router.back()}
 				className="fixed top-2 -left-2 md:left-10 flex justify-center items-center rounded-full p-4 transition duration-300 ease-in-out z-50"
-				aria-label="Go back">
+				aria-label={t("Go back")}>
 				<FontAwesomeIcon
 					icon={faChevronLeft}
 					className="text-black pr-10"
@@ -145,7 +147,7 @@ function Page(props) {
 								Project
 							</h2>
 							<h1 className="text-4xl font-medium text-neutral-900">
-								{data.title}
+								{t(data.title)}
 							</h1>
 						</div>
 						<div>
@@ -211,7 +213,7 @@ function Page(props) {
 							<p
 								key={index}
 								className="text-xl text-justify tracking-wide font-normal text-gray-500 mb-5">
-								{desc}
+								{t(desc)}
 							</p>
 						))}
 					</div>
@@ -224,7 +226,7 @@ function Page(props) {
 						<ProjectImage
 							key={index}
 							src={image}
-							alt={`Project Image ${index + 1}`}
+							alt={`${t("Project Image")} ${index + 1}`}
 							index={index}
 						/>
 					))}
