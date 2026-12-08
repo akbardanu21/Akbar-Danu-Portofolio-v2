@@ -128,10 +128,10 @@ export default function Education() {
 					transition={{ duration: 0.6 }}
 				>
 					<h1 className="text-3xl md:text-4xl font-bold tracking-tighter text-white">
-						Education
+						{t("Education")}
 					</h1>
 					<p className="text-gray-300 max-w-[800px] mx-auto">
-						Get to know more about my educational background and professional development.
+						{t("Get to know more about my educational background and professional development.")}
 					</p>
 				</motion.div>
 
@@ -145,12 +145,12 @@ export default function Education() {
 						transition={{ duration: 0.8, delay: 0.2 }}
 					>
 						<div className="font-medium text-lg mb-4 text-purple-300">
-							2024 - Present
+							{t("2024 - Present")}
 						</div>
 
 						<div>
 							<h2 className="font-semibold text-xl text-white">
-								Bojonegoro University
+								{t("Bojonegoro University")}
 							</h2>
 
 							<h3 className="text-md font-normal mb-3 text-purple-200">
