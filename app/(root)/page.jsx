@@ -173,7 +173,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -225,7 +225,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="z-10 w-full absolute md:w-auto md:left-[10%] top-[39%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[39%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -283,7 +283,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="z-10 w-full absolute md:w-auto md:left-[10%] top-[32%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible"
+            className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[32%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
