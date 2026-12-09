@@ -917,6 +917,6 @@ body {
 /* Add breathing room between hero images and copy on mobile without moving images */
 @media (max-width: 767px) {
   .mobile-hero-copy {
-    transform: translateY(36px);
+    transform: translateY(48px);
   }
 }
