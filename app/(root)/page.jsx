@@ -93,7 +93,7 @@ const MyPage = () => {
             </div>
 
             <motion.h1
-              className="text-white text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold my-2 md:my-5"
+              className="mobile-intro-copy text-white text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold my-2 md:my-5"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.3, type: "spring" }}
@@ -102,7 +102,7 @@ const MyPage = () => {
             </motion.h1>
 
             <motion.p
-              className="title text-md 2xl:text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem]"
+              className="mobile-intro-copy title text-md 2xl:text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem]"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring" }}
@@ -111,7 +111,7 @@ const MyPage = () => {
             </motion.p>
 
             <motion.div
-              className="buttons flex flex-row justify-center items-center space-x-4 mt-10"
+              className="mobile-intro-copy buttons flex flex-row justify-center items-center space-x-4 mt-10"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.5, type: "spring" }}
