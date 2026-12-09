@@ -154,7 +154,7 @@ const MyPage = () => {
 
       {/* about me section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
@@ -206,7 +206,7 @@ const MyPage = () => {
 
       {/* projects section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
@@ -262,7 +262,7 @@ const MyPage = () => {
 
       {/* contact section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
