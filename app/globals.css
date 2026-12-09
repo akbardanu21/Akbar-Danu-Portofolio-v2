@@ -912,3 +912,11 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+
+/* Add breathing room between hero images and copy on mobile without moving images */
+@media (max-width: 767px) {
+  .mobile-hero-copy {
+    transform: translateY(36px);
+  }
+}
