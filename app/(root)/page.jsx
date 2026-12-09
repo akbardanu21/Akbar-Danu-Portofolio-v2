@@ -173,7 +173,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible">
+          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -225,7 +225,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[39%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -283,7 +283,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[32%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible"
+            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
@@ -296,7 +296,7 @@ const MyPage = () => {
             <Hr />
 
             <motion.p
-              className="title text-lg md:text-xl mt-3 md:mt-4 tracking-wider text-gray-200 leading-[1.55rem] md:leading-[1.7rem] md:mb-5 max-w-2xl"
+              className="title text-xl mt-3 md:mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-3 md:mb-5 max-w-2xl"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
