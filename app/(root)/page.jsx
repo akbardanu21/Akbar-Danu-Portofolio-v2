@@ -154,7 +154,7 @@ const MyPage = () => {
 
       {/* about me section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
@@ -173,7 +173,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[8%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible">
+          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -206,7 +206,7 @@ const MyPage = () => {
 
       {/* projects section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
@@ -225,7 +225,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[8%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -262,7 +262,7 @@ const MyPage = () => {
 
       {/* contact section */}
       <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-visible md:overflow-hidden">
+        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
           <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
@@ -283,7 +283,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[5%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible"
+            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
