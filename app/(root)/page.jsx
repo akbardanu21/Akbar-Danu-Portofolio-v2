@@ -173,7 +173,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[8%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -225,7 +225,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[8%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -283,7 +283,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5"
+            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[5%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
