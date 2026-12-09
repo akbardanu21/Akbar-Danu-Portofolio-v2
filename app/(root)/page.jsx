@@ -173,9 +173,9 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible">
             <motion.h1
-              className="theme-home-section-title text-white text-4xl md:text-8xl font-bold"
+              className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.1, type: "spring" }}
@@ -184,7 +184,7 @@ const MyPage = () => {
             </motion.h1>
             <Hr />
             <motion.p
-              className="title text-base md:text-xl mt-2 md:mt-4 tracking-wider text-gray-200 leading-6 md:leading-[1.7rem] mb-3 md:mb-5"
+              className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
@@ -225,7 +225,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[40%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5 max-h-[66vh] overflow-y-auto md:max-h-none md:overflow-visible">
             <motion.h1
               className="theme-home-section-title text-white text-4xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -296,7 +296,7 @@ const MyPage = () => {
             <Hr />
 
             <motion.p
-              className="title text-sm md:text-xl mt-2 md:mt-4 tracking-wider text-gray-200 leading-5 md:leading-[1.7rem] mb-2 md:mb-5 max-w-2xl"
+              className="title text-lg md:text-xl mt-3 md:mt-4 tracking-wider text-gray-200 leading-[1.55rem] md:leading-[1.7rem] md:mb-5 max-w-2xl"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
@@ -323,7 +323,7 @@ const MyPage = () => {
             </motion.div>
 
             <motion.p
-              className="title text-sm md:text-xl mt-1 md:mt-4 tracking-wider text-gray-200 leading-5 md:leading-[1.7rem] mb-2 md:mb-5"
+              className="title text-xl mt-2 md:mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-3 md:mb-5"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.3, type: "spring" }}
@@ -340,7 +340,7 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="theme-social-link glass-cv-button flex justify-center items-center theme-glass-control w-10 h-10 md:w-14 md:h-14 rounded-full transition-all ease-in-out duration-300"
+                className="theme-social-link glass-cv-button flex justify-center items-center theme-glass-control w-12 h-12 md:w-14 md:h-14 rounded-full transition-all ease-in-out duration-300"
                 initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ y: { delay: 0.1 }, opacity: { delay: 0.2 } }}
