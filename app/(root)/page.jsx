@@ -9,6 +9,7 @@ import { FullPageWrapper, Section, useFullPage } from "@alvalens/react-fullpage-
 
 // components
 import Button from "@/components/Button";
+import ShinyButton from "@/components/ShinyButton";
 import Me from "@/public/image/Akbarfront.webp";
 import MeAbout from "@/public/image/me1.webp";
 import Setup from "@/public/image/setup.webp";
@@ -116,16 +117,16 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.5, type: "spring" }}
             >
-              <Button variation="primary">
-                <Link
-                  href={"/docs/cv.pdf"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                >
-                  {t("Download CV")}
-                </Link>
-              </Button>
+              <ShinyButton
+                href="/docs/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="title mr-3 rounded-2xl px-8 py-2"
+                aria-label={t("Download CV")}
+              >
+                {t("Download CV")}
+              </ShinyButton>
               <Button variation="secondary">
                 <a href="#contact">{t("Contact Me")}</a>
               </Button>
