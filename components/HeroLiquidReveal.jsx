@@ -381,6 +381,12 @@ export default function HeroLiquidReveal() {
           // Reveal the second photo through the liquid displacement, with silver specular lighting.
           gl.bindFramebuffer(gl.FRAMEBUFFER, null);
           gl.viewport(0, 0, canvas.width, canvas.height);
+
+          // Restore the image textures after the fluid pass has reused texture units 0 and 1.
+          // Keep the base/reveal photos bound to distinct units so they are never sampled as
+          // the greyscale displacement field.
+          setTexture(maskProgram, "u_baseTexture", baseTexture, 0);
+          setTexture(maskProgram, "u_revealTexture", revealTexture, 1);
           setTexture(maskProgram, "u_displacement", renderTargets[next].texture, 2);
           drawQuad(maskProgram);
 
