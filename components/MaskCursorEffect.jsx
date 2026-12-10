@@ -1,5 +1,8 @@
 "use client"
 
+// Open-source source: https://github.com/cortiz2894/mouse-effects
+// Original MaskCursorEffect shader and fluid simulation, adapted from TSX to JSX.
+
 import { useRef, useMemo, useEffect } from "react"
 import { useFrame, useThree } from "@react-three/fiber"
 import * as THREE from "three"
@@ -280,14 +283,14 @@ export function MaskCursorEffect({
     const loader = new THREE.TextureLoader()
 
     const baseTex = loader.load(baseImage, (tex) => {
-      const img = tex.image as HTMLImageElement
+      const img = tex.image
       if (img) baseImageAspectRef.current = img.naturalWidth / img.naturalHeight
     })
     baseTex.minFilter = THREE.LinearFilter
     baseTex.magFilter = THREE.LinearFilter
 
     const revealTex = loader.load(revealImage, (tex) => {
-      const img = tex.image as HTMLImageElement
+      const img = tex.image
       if (img) revealImageAspectRef.current = img.naturalWidth / img.naturalHeight
     })
     revealTex.minFilter = THREE.LinearFilter
