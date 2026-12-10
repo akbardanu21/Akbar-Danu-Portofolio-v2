@@ -471,6 +471,12 @@ export default function HeroLiquidReveal() {
         const renderFrame = () => {
           if (disposed || !gl) return;
 
+          // Match the reference implementation: measure cursor velocity
+          // before injecting the ripple into this frame's fluid simulation.
+          const dx = mouse.x - previousMouse.x;
+          const dy = mouse.y - previousMouse.y;
+          mouseVelocity = Math.sqrt(dx * dx + dy * dy);
+
           const current = currentIndex;
           const previous = (current + 2) % 3;
           const next = (current + 1) % 3;
@@ -504,10 +510,6 @@ export default function HeroLiquidReveal() {
           drawQuad(maskProgram);
 
           currentIndex = next;
-
-          const dx = mouse.x - previousMouse.x;
-          const dy = mouse.y - previousMouse.y;
-          mouseVelocity = Math.sqrt(dx * dx + dy * dy);
           previousMouse.x = mouse.x;
           previousMouse.y = mouse.y;
 
