@@ -10,7 +10,7 @@ import { FullPageWrapper, Section, useFullPage } from "@alvalens/react-fullpage-
 // components
 import Button from "@/components/Button";
 import ShinyButton from "@/components/ShinyButton";
-import Me from "@/public/image/Akbarfront.webp";
+import HeroLiquidReveal from "@/components/HeroLiquidReveal";
 import MeAbout from "@/public/image/me1.webp";
 import Setup from "@/public/image/setup.webp";
 import ProjectAll from "@/public/image/projects.png";
@@ -73,26 +73,17 @@ const MyPage = () => {
     <FullPageWrapper>
       {/* hero section */}
       <Section>
-        <div className="mx-auto w-[82%] max-w-screen-2xl grid grid-cols-1 md:grid-cols-3 gap-4 p-10 overflow-hidden">
-          <motion.div
-            className="col-span-2 flex flex-col justify-center items-center md:items-start text-center md:text-start"
-            initial={{ x: -100, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ type: "spring" }}
-          >
-            <div className="block md:hidden col-span-1 mx-auto my-10">
-              <div className="bg-slate-500 rounded-full w-60 h-72 overflow-hidden grayscale hover:grayscale-0 transition-all ease duration-300">
-                <Image
-                  src={Me}
-                  width={500}
-                  height={500}
-                  className="rounded-full w-full h-full object-cover"
-                  alt="Akbar Danu"
-                  placeholder="blur"
-                />
-              </div>
-            </div>
+        <div className="hero-home relative isolate flex min-h-screen w-full items-center overflow-hidden">
+          <HeroLiquidReveal />
+          <div className="hero-home-overlay pointer-events-none absolute inset-0 z-[1]" />
 
+          <div className="relative z-10 mx-auto flex min-h-screen w-[82%] max-w-screen-2xl items-center py-24 md:py-20">
+            <motion.div
+              className="flex w-full flex-col items-center justify-center text-center md:max-w-[56%] md:items-start md:text-start"
+              initial={{ x: -100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ type: "spring" }}
+            >
             <motion.h1
               className="mobile-intro-copy text-white text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold my-2 md:my-5"
               initial={{ x: -100, opacity: 0 }}
@@ -135,25 +126,8 @@ const MyPage = () => {
                 {t("Contact Me")}
               </ShinyButton>
             </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="hidden md:flex col-span-1 mx-auto justify-center items-center"
-            initial={{ x: 100, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.7, type: "spring" }}
-          >
-            <div className="rounded-full w-[300px] h-[420px] overflow-hidden grayscale hover:grayscale-0 transition-all ease duration-300">
-              <Image
-                src={Me}
-                width={400}
-                height={550}
-                placeholder="blur"
-                alt="Akbar Danu"
-                className="rounded-full w-full h-full object-cover"
-              />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </Section>
 
