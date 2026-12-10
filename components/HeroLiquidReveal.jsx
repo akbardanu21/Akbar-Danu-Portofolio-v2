@@ -340,8 +340,8 @@ export default function HeroLiquidReveal() {
     const initialize = async () => {
       try {
         const [baseImage, revealImage] = await Promise.all([
-          loadImage("/image/hero-base.webp"),
-          loadImage("/image/hero-reveal.webp"),
+          loadImage("/image/Untitled%20Design.png"),
+          loadImage("/image/Bertato%20Leher.png"),
         ]);
 
         if (disposed) return;
@@ -553,7 +553,7 @@ export default function HeroLiquidReveal() {
     <div
       className="hero-liquid-background pointer-events-none absolute inset-0 z-0"
       aria-hidden="true"
-      style={{ backgroundImage: "url('/image/hero-base.webp')" }}
+      style={{ backgroundImage: "url('/image/Untitled%20Design.png')" }}
     >
       <canvas
         ref={canvasRef}
