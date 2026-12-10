@@ -980,3 +980,30 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
+
+
+/* Full-screen liquid mask reveal background for the homepage hero */
+.hero-liquid-background {
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-liquid-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-home-overlay {
+  background:
+    linear-gradient(90deg, rgba(7, 0, 2, 0.92) 0%, rgba(12, 0, 4, 0.78) 34%, rgba(12, 0, 4, 0.22) 72%, rgba(12, 0, 4, 0.10) 100%),
+    linear-gradient(0deg, rgba(7, 0, 2, 0.28), transparent 58%);
+}
+
+@media (max-width: 767px) {
+  .hero-home-overlay {
+    background:
+      linear-gradient(180deg, rgba(7, 0, 2, 0.72) 0%, rgba(12, 0, 4, 0.66) 52%, rgba(7, 0, 2, 0.76) 100%);
+  }
+}
