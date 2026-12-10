@@ -122,14 +122,18 @@ const MyPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="title mr-3 rounded-2xl px-8 py-2"
+                className="title theme-button theme-glass-control glass-cv-button mr-3 rounded-2xl px-8 py-2 shadow-md backdrop-blur-md transition duration-300 ease-in-out theme-button-primary"
                 aria-label={t("Download CV")}
               >
                 {t("Download CV")}
               </ShinyButton>
-              <Button variation="secondary">
-                <a href="#contact">{t("Contact Me")}</a>
-              </Button>
+              <ShinyButton
+                href="#contact"
+                className="title theme-button theme-glass-control glass-cv-button mr-3 rounded-2xl px-8 py-2 shadow-md backdrop-blur-md transition duration-300 ease-in-out theme-button-secondary"
+                aria-label={t("Contact Me")}
+              >
+                {t("Contact Me")}
+              </ShinyButton>
             </motion.div>
           </motion.div>
 
