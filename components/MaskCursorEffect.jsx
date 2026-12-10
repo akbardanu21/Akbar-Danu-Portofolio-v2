@@ -323,12 +323,12 @@ export function MaskCursorEffect({
 
   // Track mouse
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handleMouseMove = (e) => {
       mouseRef.current.x = e.clientX / window.innerWidth
       mouseRef.current.y = 1.0 - e.clientY / window.innerHeight
     }
 
-    const handleTouchMove = (e: TouchEvent) => {
+    const handleTouchMove = (e) => {
       if (e.touches.length > 0) {
         const touch = e.touches[0]
         mouseRef.current.x = touch.clientX / window.innerWidth
