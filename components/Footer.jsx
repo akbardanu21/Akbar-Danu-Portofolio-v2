@@ -94,7 +94,7 @@ export default function Footer({
 								behavior: prefersReducedMotion ? "auto" : "smooth",
 							});
 						}}
-						className={`theme-glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-[0.16em] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
+						className={`theme-glass-control theme-back-to-top inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-[0.16em] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
 					>
 						<span>BACK TO TOP</span>
 						<FontAwesomeIcon icon={faArrowUp} aria-hidden="true" className="text-sm" />
