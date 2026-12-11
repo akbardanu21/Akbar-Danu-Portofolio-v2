@@ -167,7 +167,7 @@ export default function Page() {
 
 						<div className="mt-3">
 							<Button variation="primary">
-								<Link href="projects/intervyou">{t("More")}</Link>
+								<Link href="/projects/intervyou">{t("More")}</Link>
 							</Button>
 							<Button variation="secondary">
 								<a
