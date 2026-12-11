@@ -136,9 +136,8 @@ const MyPage = () => {
             >
               <motion.div
                 className="relative h-[min(62vw,340px)] w-[min(76vw,420px)] sm:h-[min(66vw,420px)] sm:w-[min(66vw,420px)] md:h-[min(42vw,560px)] md:w-[min(42vw,560px)]"
-                animate={{ rotateY: 360 }}
-                transition={{ rotateY: { duration: 14, ease: "linear", repeat: Infinity } }}
-                style={{ perspective: 1100, transformStyle: "preserve-3d" }}
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}
               >
                 <Image
                   src="/Savage.png"
