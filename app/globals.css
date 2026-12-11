@@ -1941,3 +1941,17 @@ a[title]:hover:after {
     0 0 16px 4px rgba(216, 161, 176, 0.48),
     0 0 28px 6px rgba(140, 59, 81, 0.28);
 }
+
+
+/* Final override for the four Skills & Expertise category descriptions */
+:root[data-theme="light"] .theme-skill-card .theme-skill-card-description {
+  color: #713044 !important;
+  -webkit-text-fill-color: #713044 !important;
+  opacity: 1 !important;
+}
+
+:root[data-theme="dark"] .theme-skill-card .theme-skill-card-description {
+  color: #e0aab8 !important;
+  -webkit-text-fill-color: #e0aab8 !important;
+  opacity: 1 !important;
+}
