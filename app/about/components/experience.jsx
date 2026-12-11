@@ -7,6 +7,7 @@ import {
 	motion,
 	useInView,
 	useScroll,
+	useSpring,
 	useTransform,
 } from "framer-motion";
 
@@ -314,8 +315,13 @@ export default function Experience() {
 		target: sectionRef,
 		offset: ["start start", "end end"],
 	});
-	const clockRotation = useTransform(scrollYProgress, [0, 1], [0, 720]);
-	const linePosition = scrollYProgress;
+	const smoothProgress = useSpring(scrollYProgress, {
+		stiffness: 110,
+		damping: 30,
+		mass: 0.2,
+	});
+	const clockRotation = useTransform(smoothProgress, [0, 1], [0, 720]);
+	const linePosition = smoothProgress;
 
 	return (
 		<section ref={sectionRef} className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-10 lg:py-24">
@@ -336,7 +342,7 @@ export default function Experience() {
 					/>
 					<motion.div
 						className="experience-timeline-progress absolute bottom-8 left-[14px] top-2 w-px origin-top rounded-full md:left-[20px]"
-						style={{ scaleY: scrollYProgress }}
+						style={{ scaleY: linePosition }}
 						aria-hidden="true"
 					/>
 
