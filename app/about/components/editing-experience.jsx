@@ -125,7 +125,7 @@ export default function EditingExperience() {
 	const { t } = useLanguage();
 	return (
 		<section className="mt-10 mb-20 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
-			<div className="my-5 flex flex-col items-center justify-center self-start">
+			<div className="flex justify-center items-center flex-col my-5 self-start">
 				<Hr variant="long" />
 				<h1 className="mt-3 text-2xl font-bold text-white sm:text-[1.7rem] md:text-3xl">
 					{t("Editing Experience")}
