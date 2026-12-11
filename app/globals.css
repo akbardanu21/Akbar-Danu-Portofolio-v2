@@ -1877,3 +1877,13 @@ a[title]:hover:after {
 :root[data-theme="dark"] .theme-section-description {
   color: #d2bdc5 !important;
 }
+
+
+/* Skill category descriptions: rose-burgundy in light mode, soft rose in dark mode */
+:root[data-theme="light"] .theme-skill-card-description {
+  color: #7a3045 !important;
+}
+
+:root[data-theme="dark"] .theme-skill-card-description {
+  color: #e0aab8 !important;
+}
