@@ -84,14 +84,34 @@ const MyPage = () => {
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ type: "spring" }}
             >
-            <motion.h1
-              className="mobile-intro-copy text-white text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold my-2 md:my-5"
-              initial={{ x: -100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.3, type: "spring" }}
-            >
-              M.Akbar Danu
-            </motion.h1>
+            <div className="mobile-intro-copy my-2 flex w-full flex-wrap items-center justify-center gap-3 md:my-5 md:justify-start md:gap-6">
+              <motion.h1
+                className="text-white text-3xl sm:text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold whitespace-nowrap"
+                initial={{ x: -100, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.3, type: "spring" }}
+              >
+                M.Akbar Danu
+              </motion.h1>
+
+              <motion.div
+                className="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-40 lg:w-40"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.45, duration: 0.7 }}
+                animate={{ rotateY: 360 }}
+                style={{ perspective: 900, transformStyle: "preserve-3d" }}
+              >
+                <Image
+                  src="/Savage.png"
+                  alt="Savage 3D rotating logo"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 96px, 160px"
+                  className="object-contain"
+                />
+              </motion.div>
+            </div>
 
             <motion.p
               className="mobile-intro-copy title text-md 2xl:text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem]"
