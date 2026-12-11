@@ -1887,3 +1887,57 @@ a[title]:hover:after {
 :root[data-theme="dark"] .theme-skill-card-description {
   color: #e0aab8 !important;
 }
+
+
+/* Brighter burgundy glow for the date progress bar and card timeline */
+.experience-date-track {
+  background: rgba(181, 125, 137, 0.28) !important;
+  border: 1px solid rgba(181, 125, 137, 0.26);
+  box-shadow: inset 0 1px 2px rgba(77, 24, 33, 0.12),
+    0 0 10px rgba(140, 59, 81, 0.10);
+}
+
+.experience-date-progress {
+  background: linear-gradient(90deg, #4d1821 0%, #8c3b51 56%, #d8a1b0 100%) !important;
+  box-shadow: 0 0 5px 1px rgba(140, 59, 81, 0.62),
+    0 0 13px 3px rgba(181, 125, 137, 0.44),
+    0 0 25px 5px rgba(140, 59, 81, 0.22),
+    inset 0 0 3px rgba(255, 255, 255, 0.38);
+}
+
+.experience-timeline-track {
+  width: 2px !important;
+  background: rgba(181, 125, 137, 0.42) !important;
+  box-shadow: 0 0 8px rgba(181, 125, 137, 0.20),
+    0 0 16px rgba(140, 59, 81, 0.12);
+}
+
+.experience-timeline-progress {
+  width: 2px !important;
+  background: linear-gradient(180deg, #4d1821 0%, #8c3b51 52%, #d8a1b0 100%) !important;
+  box-shadow: 0 0 5px 1px rgba(140, 59, 81, 0.62),
+    0 0 13px 3px rgba(181, 125, 137, 0.42),
+    0 0 24px 5px rgba(140, 59, 81, 0.22);
+}
+
+:root[data-theme="dark"] .experience-date-track,
+:root[data-theme="dark"] .experience-timeline-track {
+  background: rgba(216, 161, 176, 0.30) !important;
+  box-shadow: 0 0 10px rgba(216, 161, 176, 0.18),
+    0 0 20px rgba(140, 59, 81, 0.16);
+}
+
+:root[data-theme="dark"] .experience-date-progress {
+  background: linear-gradient(90deg, #8c3b51 0%, #c0788f 58%, #f0c0cc 100%) !important;
+  box-shadow: 0 0 6px 1px rgba(192, 120, 143, 0.72),
+    0 0 16px 4px rgba(216, 161, 176, 0.48),
+    0 0 28px 6px rgba(140, 59, 81, 0.28),
+    inset 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+:root[data-theme="dark"] .experience-timeline-progress {
+  background: linear-gradient(180deg, #c0788f 0%, #e0aab8 54%, #f0c0cc 100%) !important;
+  box-shadow: 0 0 6px 1px rgba(192, 120, 143, 0.72),
+    0 0 16px 4px rgba(216, 161, 176, 0.48),
+    0 0 28px 6px rgba(140, 59, 81, 0.28);
+}
