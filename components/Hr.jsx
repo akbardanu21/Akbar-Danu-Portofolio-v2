@@ -8,7 +8,7 @@ export default function Hr({ variant }) {
 			{variant === "long" ? (
 				<>
 					<motion.div
-						className="bg-gradient-to-r from-purple-400 to-purple-700 w-28 h-1 rounded-full mb-3 self-start shadow-sm shadow-purple-500/40"
+						className="theme-heading-divider bg-gradient-to-r from-purple-400 to-purple-700 w-28 h-1 rounded-full mb-3 self-start shadow-sm shadow-purple-500/40"
 						initial={{
 							opacity: 0,
 							x: -100,
@@ -23,7 +23,7 @@ export default function Hr({ variant }) {
 						}}></motion.div>
 
 					<motion.div
-						className="bg-gradient-to-r from-purple-400 to-purple-700 w-28 h-1 rounded-full shadow-sm shadow-purple-500/40"
+						className="theme-heading-divider bg-gradient-to-r from-purple-400 to-purple-700 w-28 h-1 rounded-full shadow-sm shadow-purple-500/40"
 						initial={{
 							opacity: 0,
 							x: 200,
@@ -40,7 +40,7 @@ export default function Hr({ variant }) {
 			) : (
 				<div className="flex justify-center items-center flex-col my-5">
 					<motion.div
-						className="bg-gradient-to-r from-purple-400 to-purple-700 w-20 h-1 rounded-full mb-2 shadow-sm shadow-purple-500/40"
+						className="theme-heading-divider bg-gradient-to-r from-purple-400 to-purple-700 w-20 h-1 rounded-full mb-2 shadow-sm shadow-purple-500/40"
 						initial={{
 							opacity: 0,
 							x: -45,
@@ -55,7 +55,7 @@ export default function Hr({ variant }) {
 						}}></motion.div>
 
 					<motion.div
-						className="bg-gradient-to-r from-purple-400 to-purple-700 w-20 h-1 rounded-full shadow-sm shadow-purple-500/40"
+						className="theme-heading-divider bg-gradient-to-r from-purple-400 to-purple-700 w-20 h-1 rounded-full shadow-sm shadow-purple-500/40"
 						initial={{
 							opacity: 0,
 							x: 150,
