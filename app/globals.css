@@ -2611,3 +2611,43 @@ a[title]:hover:after {
     display: none !important;
   }
 }
+
+
+/* Force homepage image frames visible on mobile */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .section.home-content-section .mobile-home-image-wrapper {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    min-height: clamp(118px, 22svh, 170px) !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .section.home-content-section .mobile-home-image {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: min(58vw, 250px) !important;
+    min-width: min(58vw, 250px) !important;
+    height: clamp(118px, 22svh, 170px) !important;
+    min-height: clamp(118px, 22svh, 170px) !important;
+    max-height: 22svh !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    z-index: 1 !important;
+    overflow: hidden !important;
+    background: #4d1821 !important;
+  }
+
+  .section.home-content-section .mobile-home-image img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    object-fit: cover !important;
+  }
+}
