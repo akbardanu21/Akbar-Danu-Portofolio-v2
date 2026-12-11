@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { FullPageWrapper, Section, useFullPage } from "@alvalens/react-fullpage-snap";
@@ -25,6 +26,11 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "@/components/LanguageProvider";
+
+const Savage3DCanvas = dynamic(() => import("@/components/Savage3D"), {
+  ssr: false,
+  loading: () => <div className="h-full w-full" aria-hidden="true" />,
+});
 
 function ScrollIndicator() {
   const { t } = useLanguage();
@@ -135,18 +141,11 @@ const MyPage = () => {
               transition={{ delay: 0.45, duration: 0.9, type: "spring" }}
             >
               <motion.div
-                className="relative h-[min(62vw,340px)] w-[min(76vw,420px)] sm:h-[min(66vw,420px)] sm:w-[min(66vw,420px)] md:h-[min(42vw,560px)] md:w-[min(42vw,560px)]"
-                animate={{ y: [0, -12, 0] }}
-                transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}
+                className="relative h-[min(68vw,390px)] w-[min(82vw,480px)] sm:h-[min(72vw,460px)] sm:w-[min(72vw,460px)] md:h-[min(48vw,620px)] md:w-[min(48vw,620px)]"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 5.5, ease: "easeInOut", repeat: Infinity }}
               >
-                <Image
-                  src="/Savage.png"
-                  alt="Savage 3D rotating logo"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 76vw, 44vw"
-                  className="object-contain"
-                />
+                <Savage3DCanvas />
               </motion.div>
             </motion.div>
           </div>
