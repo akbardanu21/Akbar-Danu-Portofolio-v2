@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowAltCircleRight } from "@fortawesome/free-regular-svg-icons";
+import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer({
 	href = "/#contact",
@@ -79,35 +80,26 @@ export default function Footer({
 					</motion.h1>
 				</Link>
 
-				<button
-					type="button"
-					aria-label={t("Back to top")}
-					title={t("Back to top")}
-					aria-hidden={hideBackToTop}
-					tabIndex={hideBackToTop ? -1 : 0}
-					onClick={() => {
-						const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-						window.scrollTo({
-							top: 0,
-							behavior: prefersReducedMotion ? "auto" : "smooth",
-						});
-					}}
-					className={`theme-glass-control mt-6 mr-6 md:mr-10 self-end flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
-				>
-					<svg
-						aria-hidden="true"
-						viewBox="0 0 24 24"
-						fill="none"
-						className="h-5 w-5"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
+				<div className="mt-6 mb-5 mr-6 md:mr-10 self-end flex w-full justify-end">
+					<button
+						type="button"
+						aria-label={t("Back to top")}
+						title={t("Back to top")}
+						aria-hidden={hideBackToTop}
+						tabIndex={hideBackToTop ? -1 : 0}
+						onClick={() => {
+							const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+							window.scrollTo({
+								top: 0,
+								behavior: prefersReducedMotion ? "auto" : "smooth",
+							});
+						}}
+						className={`theme-glass-control inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-[0.16em] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${hideBackToTop ? "pointer-events-none invisible translate-y-2 opacity-0" : "visible translate-y-0 opacity-100"}`}
 					>
-						<path d="M12 19V5" />
-						<path d="m5 12 7-7 7 7" />
-					</svg>
-				</button>
+						<span>BACK TO TOP</span>
+						<FontAwesomeIcon icon={faArrowUp} aria-hidden="true" className="text-sm" />
+					</button>
+				</div>
 			</div>
 
 			<footer className="flex justify-center items-center flex-col my-5 self-start]">
