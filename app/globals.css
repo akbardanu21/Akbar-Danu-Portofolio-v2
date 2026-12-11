@@ -1295,3 +1295,121 @@ a[title]:hover:after {
   color: #21182f !important;
 }
 
+/* Exact burgundy reference tone supplied by user: #4D1821 */
+/* Keep this as the primary burgundy anchor across both themes */
+:root {
+  --accent-strong: #4D1821;
+  --accent: #B57D89;
+  --surface-border: rgba(77, 24, 33, 0.30);
+}
+
+:root[data-theme="light"] {
+  --accent-strong: #4D1821;
+  --accent: #8C4656;
+  --surface-border: rgba(77, 24, 33, 0.20);
+}
+
+/* Burgundy accents outside action buttons */
+:root [class*="text-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-glass-control):not(.glass-cv-button):not(.theme-soundtrack-control):not(.theme-toggle):not(.language-toggle):not(.language-toggle *) {
+  color: #4D1821 !important;
+}
+
+:root [class*="border-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-glass-control):not(.glass-cv-button):not(.theme-soundtrack-control):not(.theme-toggle):not(.language-toggle):not(.language-toggle *) {
+  border-color: rgba(77, 24, 33, 0.30) !important;
+}
+
+/* Navigation surfaces */
+.navbar {
+  background: linear-gradient(105deg, rgba(77, 24, 33, 0.94) 0%, rgba(57, 17, 25, 0.94) 55%, rgba(25, 9, 13, 0.96) 100%) !important;
+  border-bottom-color: rgba(214, 164, 176, 0.24) !important;
+}
+
+:root[data-theme="light"] .navbar {
+  background: linear-gradient(105deg, rgba(77, 24, 33, 0.94) 0%, rgba(91, 30, 43, 0.93) 55%, rgba(45, 14, 21, 0.96) 100%) !important;
+}
+
+.theme-glass-menu {
+  background: linear-gradient(145deg, rgba(77, 24, 33, 0.98), rgba(30, 10, 15, 0.99)) !important;
+  border-color: rgba(205, 150, 164, 0.28) !important;
+}
+
+.theme-glass-menu-item {
+  background: linear-gradient(135deg, rgba(77, 24, 33, 0.72), rgba(48, 15, 23, 0.82), rgba(131, 65, 82, 0.30)) !important;
+  border-color: rgba(205, 150, 164, 0.34) !important;
+}
+
+.theme-glass-menu-item:hover {
+  background: linear-gradient(135deg, rgba(111, 39, 55, 0.82), rgba(77, 24, 33, 0.90), rgba(172, 103, 122, 0.36)) !important;
+}
+
+/* Sidebar and active location */
+:root[data-theme="light"] .theme-glass-sidebar {
+  background: rgba(77, 24, 33, 0.10) !important;
+  border-color: rgba(77, 24, 33, 0.24) !important;
+}
+
+.theme-glass-sidebar-active,
+:root[data-theme="light"] .theme-glass-sidebar-active {
+  background: linear-gradient(160deg, #854858, #4D1821) !important;
+  border-color: rgba(226, 184, 194, 0.60) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 5px 18px rgba(77, 24, 33, 0.28) !important;
+}
+
+/* Burgundy cards and panels */
+.theme-skill-card,
+.theme-purple-card,
+.theme-skill-panel {
+  background: linear-gradient(145deg, #3D1821, #1D0B10) !important;
+  border-color: rgba(190, 127, 144, 0.30) !important;
+  box-shadow: 0 16px 42px rgba(40, 9, 17, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.theme-skill-card[data-selected="true"] {
+  background: linear-gradient(145deg, #6A2939, #4D1821) !important;
+  border-color: rgba(229, 180, 193, 0.72) !important;
+  box-shadow: 0 18px 44px rgba(77, 24, 33, 0.30) !important;
+}
+
+.theme-skill-icon {
+  background: rgba(181, 125, 137, 0.24) !important;
+}
+
+.theme-skill-tag {
+  background: rgba(77, 24, 33, 0.48) !important;
+  border-color: rgba(205, 150, 164, 0.42) !important;
+}
+
+.theme-skill-competency {
+  background: rgba(77, 24, 33, 0.38) !important;
+  border-color: rgba(190, 127, 144, 0.32) !important;
+}
+
+:root[data-theme="light"] .theme-experience-mobile-panel {
+  background: linear-gradient(135deg, #fffafb 0%, #f0e2e6 100%) !important;
+  border-bottom-color: rgba(77, 24, 33, 0.22) !important;
+}
+
+:root[data-theme="dark"] .theme-experience-mobile-panel {
+  background: linear-gradient(135deg, #32151d 0%, #16090e 100%) !important;
+  border-bottom-color: rgba(190, 127, 144, 0.24) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-card {
+  border-color: rgba(77, 24, 33, 0.24) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-icon {
+  border-color: rgba(77, 24, 33, 0.24) !important;
+  color: #4D1821 !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-youtube {
+  color: #4D1821 !important;
+}
+
+:root[data-theme="dark"] .theme-soundtrack-card {
+  border-color: rgba(190, 127, 144, 0.26) !important;
+}
+
+/* Keep all action buttons, theme controls and language controls untouched */
+
