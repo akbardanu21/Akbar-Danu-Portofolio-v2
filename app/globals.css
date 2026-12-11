@@ -2144,3 +2144,50 @@ a[title]:hover:after {
   color: #fff7f9 !important;
   -webkit-text-fill-color: #fff7f9 !important;
 }
+
+
+/* Final portfolio polish: scroll label, every heading divider, and hamburger glass */
+/* Scroll Down stays black only in the light theme */
+:root[data-theme="light"] .projects-scroll-button,
+:root[data-theme="light"] .projects-scroll-button *,
+:root[data-theme="light"] .theme-button.about-scroll-button,
+:root[data-theme="light"] .theme-button.about-scroll-button * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Apply the burgundy-to-white divider gradient below every heading/text using Hr */
+.theme-heading-divider {
+  background: linear-gradient(90deg, #4d1821 0%, #8c3b51 48%, #ffffff 100%) !important;
+  box-shadow:
+    0 1px 4px rgba(77, 24, 33, 0.24),
+    0 3px 10px rgba(77, 24, 33, 0.14) !important;
+}
+
+/* Replace the solid purple/burgundy hamburger overlay with translucent glass in both themes */
+:root[data-theme="light"] .theme-glass-menu {
+  background: linear-gradient(145deg, rgba(255, 250, 251, 0.58), rgba(238, 222, 228, 0.46)) !important;
+  background-color: rgba(255, 250, 251, 0.48) !important;
+  border-color: rgba(255, 255, 255, 0.54) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(155%);
+  backdrop-filter: blur(34px) saturate(155%);
+}
+
+:root[data-theme="dark"] .theme-glass-menu {
+  background: linear-gradient(145deg, rgba(38, 17, 25, 0.72), rgba(17, 8, 12, 0.78)) !important;
+  background-color: rgba(25, 9, 13, 0.72) !important;
+  border-color: rgba(205, 150, 164, 0.24) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(155%);
+  backdrop-filter: blur(34px) saturate(155%);
+}
+
+:root[data-theme="light"] .theme-glass-menu::before,
+:root[data-theme="dark"] .theme-glass-menu::before {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 36%,
+    rgba(216, 161, 176, 0.10) 72%,
+    rgba(255, 255, 255, 0.10)
+  ) !important;
+}
