@@ -2775,3 +2775,13 @@ a[title]:hover:after {
     font-size: 1.35rem !important;
   }
 }
+
+
+/* Ensure mobile homepage section headings follow the light theme on touch devices */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  :root[data-theme="light"] .section.home-content-section .mobile-hero-copy .theme-home-section-title {
+    color: #4d1821 !important;
+    -webkit-text-fill-color: #4d1821 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+  }
+}
