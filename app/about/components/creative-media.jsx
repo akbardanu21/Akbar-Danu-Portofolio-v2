@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 export default function CreativeMedia() {
 	const { t } = useLanguage();
 	return (
-		<section className="mt-10 flex flex-col justify-start items-center w-full pl-10 md:pl-32 mb-20">
+		<section className="mt-10 mb-20 flex flex-col justify-start items-center w-full pl-10 md:pl-32">
 			<div className="flex justify-center items-center flex-col my-5 self-start">
 				<Hr variant="long" />
 				<h1 className="text-3xl font-bold mt-3 text-white">
