@@ -1650,3 +1650,230 @@ a[title]:hover:after {
 
 /* Keep all existing real buttons, black/white surfaces and transparent glass untouched */
 
+
+
+/* Refined rose-burgundy palette and accessible light-theme contrast */
+:root {
+  --page-bg: #10080c;
+  --page-text: #f7f0f2;
+  --muted-text: #d2bdc5;
+  --soft-text: #b99ca6;
+  --surface: rgba(43, 20, 29, 0.82);
+  --surface-strong: rgba(57, 24, 37, 0.96);
+  --surface-border: rgba(195, 131, 150, 0.25);
+  --accent: #b57d89;
+  --accent-strong: #4d1821;
+  --ambient-bg: #10080c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f7f1f3;
+  --page-text: #35202a;
+  --muted-text: #66505a;
+  --soft-text: #725b64;
+  --surface: rgba(255, 250, 251, 0.94);
+  --surface-strong: #fffafb;
+  --surface-border: #dcc4cb;
+  --accent: #7a3045;
+  --accent-strong: #4d1821;
+  --ambient-bg: #f7f1f3;
+}
+
+/* Keep section titles, descriptions and secondary copy readable */
+:root[data-theme="light"] .theme-section-heading {
+  color: #4d1821 !important;
+  background: linear-gradient(100deg, #4d1821 0%, #7a3045 55%, #9a5267 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 5px 18px rgba(77, 24, 33, 0.08);
+}
+
+:root[data-theme="dark"] .theme-section-heading {
+  color: #f8eff2 !important;
+}
+
+:root[data-theme="light"] .theme-section-description {
+  color: #57434b !important;
+}
+
+:root[data-theme="light"] .text-gray-400,
+:root[data-theme="light"] .text-gray-500,
+:root[data-theme="light"] .text-neutral-400,
+:root[data-theme="light"] .text-neutral-500,
+:root[data-theme="light"] .text-neutral-600 {
+  color: #66505a !important;
+}
+
+:root[data-theme="dark"] .text-gray-400,
+:root[data-theme="dark"] .text-gray-500,
+:root[data-theme="dark"] .text-neutral-400,
+:root[data-theme="dark"] .text-neutral-500 {
+  color: #c7adb7 !important;
+}
+
+/* Lavender and violet utility text becomes deep burgundy on light surfaces */
+:root[data-theme="light"] [class*="text-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *) {
+  color: #4d1821 !important;
+}
+
+:root[data-theme="light"] [class*="text-violet-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *) {
+  color: #4d1821 !important;
+}
+
+:root[data-theme="dark"] [class*="text-violet-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *) {
+  color: #d8a1b0 !important;
+}
+
+/* Pale rose replaces lavender fills on light-theme information surfaces */
+:root[data-theme="light"] [class*="bg-purple-950/"],
+:root[data-theme="light"] [class*="bg-purple-900/"],
+:root[data-theme="light"] [class*="bg-violet-950/"],
+:root[data-theme="light"] [class*="bg-violet-900/"] {
+  background-color: #fffafb !important;
+}
+
+:root[data-theme="light"] [class*="bg-purple-800/"],
+:root[data-theme="light"] [class*="bg-purple-700/"],
+:root[data-theme="light"] [class*="bg-purple-600/"],
+:root[data-theme="light"] [class*="bg-purple-500/"],
+:root[data-theme="light"] [class*="bg-violet-800/"],
+:root[data-theme="light"] [class*="bg-violet-700/"],
+:root[data-theme="light"] [class*="bg-violet-600/"],
+:root[data-theme="light"] [class*="bg-violet-500/"] {
+  background-color: #f0e1e6 !important;
+}
+
+:root[data-theme="light"] [class*="border-purple-"],
+:root[data-theme="light"] [class*="border-violet-"] {
+  border-color: rgba(77, 24, 33, 0.24) !important;
+}
+
+:root[data-theme="light"] [class*="shadow-purple-"],
+:root[data-theme="light"] [class*="shadow-violet-"] {
+  --tw-shadow-color: rgba(77, 24, 33, 0.12) !important;
+}
+
+/* Light-theme skill and experience cards use ivory-rose, with dark readable copy */
+:root[data-theme="light"] .theme-skill-card,
+:root[data-theme="light"] .theme-purple-card,
+:root[data-theme="light"] .theme-skill-panel {
+  background: linear-gradient(145deg, #fffafb 0%, #f7edf0 100%) !important;
+  border-color: #dcc4cb !important;
+  box-shadow: 0 12px 32px rgba(77, 24, 33, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  color: #35202a !important;
+}
+
+:root[data-theme="light"] .theme-skill-card[data-selected="true"] {
+  background: linear-gradient(145deg, #f4e5e9 0%, #ead4dc 100%) !important;
+  border-color: rgba(77, 24, 33, 0.48) !important;
+  box-shadow: 0 14px 34px rgba(77, 24, 33, 0.12) !important;
+}
+
+:root[data-theme="light"] .theme-skill-card-title,
+:root[data-theme="light"] .theme-skill-panel-title {
+  color: #4d1821 !important;
+  background: transparent !important;
+}
+
+:root[data-theme="light"] .theme-skill-card-description,
+:root[data-theme="light"] .theme-skill-panel .text-gray-200,
+:root[data-theme="light"] .theme-skill-panel .text-gray-300,
+:root[data-theme="light"] .theme-purple-card .text-gray-200,
+:root[data-theme="light"] .theme-purple-card .text-gray-300 {
+  color: #57434b !important;
+}
+
+:root[data-theme="light"] .theme-skill-panel-subtitle {
+  color: #7a3045 !important;
+}
+
+:root[data-theme="light"] .theme-skill-icon {
+  background: #f0e1e6 !important;
+  color: #4d1821 !important;
+  border-color: #dcc4cb !important;
+}
+
+:root[data-theme="light"] .theme-skill-tag {
+  background: #f0e1e6 !important;
+  border-color: #dcc4cb !important;
+  color: #4d1821 !important;
+  box-shadow: 0 3px 10px rgba(77, 24, 33, 0.05) !important;
+}
+
+:root[data-theme="light"] .theme-skill-competency {
+  background: #f7f1f3 !important;
+  border-color: #e2cfd5 !important;
+  color: #57434b !important;
+}
+
+:root[data-theme="light"] .theme-skill-card [class*="text-purple-"],
+:root[data-theme="light"] .theme-purple-card [class*="text-purple-"],
+:root[data-theme="light"] .theme-skill-panel [class*="text-purple-"],
+:root[data-theme="light"] .theme-skill-card [class*="text-violet-"],
+:root[data-theme="light"] .theme-purple-card [class*="text-violet-"],
+:root[data-theme="light"] .theme-skill-panel [class*="text-violet-"] {
+  color: #4d1821 !important;
+}
+
+:root[data-theme="light"] .theme-skill-card .text-white,
+:root[data-theme="light"] .theme-purple-card .text-white,
+:root[data-theme="light"] .theme-skill-panel .text-white {
+  color: #35202a !important;
+}
+
+:root[data-theme="light"] .theme-skill-card .text-gray-400,
+:root[data-theme="light"] .theme-purple-card .text-gray-400,
+:root[data-theme="light"] .theme-skill-panel .text-gray-400 {
+  color: #66505a !important;
+}
+
+/* Education certificate panels and chips follow the same rose surface system */
+:root[data-theme="light"] [class*="bg-purple-950/"],
+:root[data-theme="light"] [class*="bg-violet-950/"] {
+  background-color: #fffafb !important;
+}
+
+:root[data-theme="light"] [class*="bg-purple-700/"],
+:root[data-theme="light"] [class*="bg-purple-800/"],
+:root[data-theme="light"] [class*="bg-violet-700/"],
+:root[data-theme="light"] [class*="bg-violet-800/"] {
+  background-color: #f0e1e6 !important;
+}
+
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip,
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip:hover {
+  background: #f0e1e6 !important;
+  border-color: #dcc4cb !important;
+  color: #4d1821 !important;
+}
+
+/* Replace remaining violet gradient utilities with matching burgundy tones */
+:root [class*="from-violet-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-from: #4d1821 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(77, 24, 33, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+:root [class*="via-violet-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-via: #8c3b51 var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+:root [class*="to-violet-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-to: #b57d89 var(--tw-gradient-to-position) !important;
+}
+
+/* Keep the neutral experience panel transparent and preserve all real controls */
+:root[data-theme="light"] .bg-neutral-900:not(button):not(button *) {
+  background-color: #4d1821 !important;
+}
+
+:root[data-theme="light"] .bg-neutral-900:not(button):not(button *) .text-white {
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .theme-section-description {
+  color: #d2bdc5 !important;
+}
