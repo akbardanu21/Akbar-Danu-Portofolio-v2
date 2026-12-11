@@ -55,7 +55,7 @@ const Sidebar = () => {
     <div
       ref={sidebarRef}
       onMouseLeave={resetHoverPill}
-      className="theme-glass-sidebar fixed left-0 top-1/4 z-40 flex h-[50vh] w-14 flex-col items-center justify-between overflow-hidden rounded-full p-4"
+      className="theme-glass-sidebar fixed left-0 top-1/4 z-40 flex h-[52vh] w-12 flex-col items-center justify-between overflow-hidden rounded-full p-1"
     >
       <motion.div
         aria-hidden="true"
@@ -93,7 +93,7 @@ const Sidebar = () => {
               {selectedIndex === index && (
                 <motion.div
                   layoutId="sidebar-active"
-                  className="theme-glass-sidebar-active absolute left-1/2 top-1/2 z-0 h-14 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  className="theme-glass-sidebar-active absolute left-1/2 top-1/2 z-0 h-16 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full"
                   transition={spring}
                 />
               )}
