@@ -765,10 +765,12 @@ body {
   --tw-shadow-colored: 0 0 #0000 !important;
 }
 
-/* Keep homepage section titles white on mobile in light theme */
+/* Homepage section titles use the brand burgundy on mobile in light theme */
 @media (max-width: 767px) {
   :root[data-theme="light"] .theme-home-section-title {
-    color: #ffffff !important;
+    color: #4d1821 !important;
+    -webkit-text-fill-color: #4d1821 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
   }
 }
 
