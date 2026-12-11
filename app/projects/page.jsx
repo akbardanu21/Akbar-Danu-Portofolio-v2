@@ -220,10 +220,8 @@ export default function Page() {
 					{Object.keys(category).map((key, index) => (
 						<button
 							key={index}
-							className={`px-3 md:px-5 py-2 rounded-xl cursor-pointer border backdrop-blur-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 ${
-								activeCategory === key
-									? "bg-purple-600/40 text-white border-purple-300 shadow-lg shadow-purple-900/30"
-									: "bg-purple-950/40 text-purple-100 border-purple-500/30 hover:bg-purple-600/30 hover:text-white hover:border-purple-300/70"
+							className={`project-category-button px-3 md:px-5 py-2 rounded-xl cursor-pointer border backdrop-blur-md transition-all duration-300 focus:outline-none focus:ring-2 ${
+								String(activeCategory) === key ? "is-active" : ""
 							}`}
 							onClick={() => setActiveCategory(key)}>
 							{t(category[key])}
