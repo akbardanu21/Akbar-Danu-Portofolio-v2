@@ -2608,7 +2608,7 @@ a[title]:hover:after {
   }
 
   .fixed.bottom-8.left-1\/2 {
-    display: none !important;
+    display: flex !important;
   }
 }
 
