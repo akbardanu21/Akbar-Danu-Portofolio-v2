@@ -17,7 +17,7 @@ body {
 	z-index: 0;
 	overflow: hidden;
 	pointer-events: none;
-	background: #090414;
+	background: #10080c;
 }
 
 .ambient-background-canvas {
@@ -27,11 +27,11 @@ body {
 }
 
 :root[data-theme="light"] .ambient-background {
-	background: #F7F4FD;
+	background: #f7f1f3;
 }
 
 :root[data-theme="dark"] .ambient-background {
-	background: #090414;
+	background: #10080c;
 }
 
 /* Hide scrollbar only for fullpage scroll pages */
