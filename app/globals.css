@@ -2691,7 +2691,7 @@ a[title]:hover:after {
     overflow: visible !important;
   }
 
-  .section.home-content-section .mobile-home-image {
+  .section.home-content-section .mobile-home-layout .mobile-home-image-wrapper .mobile-home-image {
     display: block !important;
     position: relative !important;
     flex: 0 0 auto !important;
