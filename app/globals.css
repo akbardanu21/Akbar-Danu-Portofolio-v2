@@ -2285,3 +2285,147 @@ a[title]:hover:after {
 .language-toggle-option:focus-visible {
   outline-color: #b57d89 !important;
 }
+
+
+/* Final palette pass: Back to Top and soundtrack controls */
+/* Back to Top: burgundy glass in dark mode, black lettering on the light canvas */
+.theme-back-to-top {
+  color: #f7e8ec !important;
+  background: linear-gradient(135deg, rgba(140, 59, 81, 0.66), rgba(77, 24, 33, 0.82)) !important;
+  border: 1px solid rgba(216, 161, 176, 0.46) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 5px 16px rgba(77, 24, 33, 0.22) !important;
+}
+
+.theme-back-to-top:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(169, 67, 97, 0.86), rgba(77, 24, 33, 0.94)) !important;
+  border-color: rgba(240, 192, 204, 0.72) !important;
+}
+
+:root[data-theme="light"] .theme-back-to-top {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: linear-gradient(135deg, rgba(255, 250, 251, 0.94), rgba(240, 225, 230, 0.90)) !important;
+  border: 1px solid rgba(77, 24, 33, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 5px 16px rgba(77, 24, 33, 0.12) !important;
+}
+
+:root[data-theme="light"] .theme-back-to-top:hover {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: linear-gradient(135deg, #ffffff, #f0e1e6) !important;
+  border-color: rgba(77, 24, 33, 0.48) !important;
+}
+
+/* Soundtrack card and YouTube mark */
+.theme-soundtrack-card {
+  background: linear-gradient(135deg, rgba(48, 20, 30, 0.96), rgba(16, 8, 12, 0.98)) !important;
+  border-color: rgba(205, 150, 164, 0.32) !important;
+  box-shadow: 0 12px 36px rgba(77, 24, 33, 0.18) !important;
+}
+
+.theme-soundtrack-title {
+  color: #fff7f9 !important;
+}
+
+.theme-soundtrack-subtitle,
+.theme-soundtrack-status {
+  color: #d4bbc4 !important;
+}
+
+.theme-soundtrack-icon {
+  color: #f0c0cc !important;
+  background: rgba(140, 59, 81, 0.22) !important;
+  border-color: rgba(216, 161, 176, 0.34) !important;
+}
+
+.theme-soundtrack-youtube {
+  color: #f0c0cc !important;
+}
+
+/* Previous and next controls */
+.theme-soundtrack-control {
+  color: #f2dfe4 !important;
+  background: rgba(77, 24, 33, 0.42) !important;
+  border-color: rgba(216, 161, 176, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+.theme-soundtrack-control:hover:not(:disabled) {
+  color: #ffffff !important;
+  background: rgba(140, 59, 81, 0.72) !important;
+  border-color: rgba(240, 192, 204, 0.62) !important;
+}
+
+.theme-soundtrack-control-primary {
+  color: #fff7f9 !important;
+  background: linear-gradient(135deg, #8c3b51, #4d1821) !important;
+  border-color: rgba(240, 192, 204, 0.54) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px rgba(77, 24, 33, 0.20) !important;
+}
+
+.theme-soundtrack-control-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a94361, #65172f) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-card {
+  background: linear-gradient(135deg, #fffafb 0%, #f5e9ed 58%, #fffafb 100%) !important;
+  border-color: rgba(77, 24, 33, 0.22) !important;
+  box-shadow:
+    0 12px 32px rgba(77, 24, 33, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-title {
+  color: #000000 !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-subtitle,
+:root[data-theme="light"] .theme-soundtrack-status {
+  color: #514047 !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-icon {
+  color: #4d1821 !important;
+  background: rgba(232, 193, 203, 0.48) !important;
+  border-color: rgba(77, 24, 33, 0.24) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-youtube {
+  color: #4d1821 !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-control {
+  color: #000000 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(77, 24, 33, 0.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 3px 10px rgba(77, 24, 33, 0.08) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-control:hover:not(:disabled) {
+  color: #000000 !important;
+  background: #f0e1e6 !important;
+  border-color: rgba(77, 24, 33, 0.48) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-control-primary {
+  color: #fff7f9 !important;
+  background: linear-gradient(135deg, #8c3b51, #4d1821) !important;
+  border-color: rgba(77, 24, 33, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 4px 12px rgba(77, 24, 33, 0.16) !important;
+}
+
+:root[data-theme="light"] .theme-soundtrack-control-primary:hover:not(:disabled) {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #a94361, #65172f) !important;
+}
