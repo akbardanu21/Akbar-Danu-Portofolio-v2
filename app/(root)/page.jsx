@@ -96,10 +96,8 @@ const MyPage = () => {
 
               <motion.div
                 className="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-40 lg:w-40"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.45, duration: 0.7 }}
                 animate={{ rotateY: 360 }}
+                transition={{ rotateY: { duration: 12, ease: "linear", repeat: Infinity } }}
                 style={{ perspective: 900, transformStyle: "preserve-3d" }}
               >
                 <Image
