@@ -77,39 +77,21 @@ const MyPage = () => {
           <HeroLiquidReveal />
           <div className="hero-home-overlay pointer-events-none absolute inset-0 z-[1]" />
 
-          <div className="relative z-10 mx-auto flex min-h-screen w-[82%] max-w-screen-2xl items-center py-24 md:py-20">
+          <div className="relative z-10 mx-auto flex min-h-screen w-[88%] max-w-screen-2xl flex-col items-center justify-center gap-5 py-24 md:flex-row md:justify-between md:gap-8 md:py-20">
             <motion.div
-              className="flex w-full flex-col items-center justify-center text-center md:max-w-[56%] md:items-start md:text-start"
+              className="flex w-full flex-col items-center justify-center text-center md:w-[52%] md:max-w-[52%] md:items-start md:text-start"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ type: "spring" }}
             >
-            <div className="mobile-intro-copy my-2 flex w-full flex-wrap items-center justify-center gap-3 md:my-5 md:justify-start md:gap-6">
-              <motion.h1
-                className="text-white text-3xl sm:text-4xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold whitespace-nowrap"
-                initial={{ x: -100, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.3, type: "spring" }}
-              >
-                M.Akbar Danu
-              </motion.h1>
-
-              <motion.div
-                className="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-40 lg:w-40"
-                animate={{ rotateY: 360 }}
-                transition={{ rotateY: { duration: 12, ease: "linear", repeat: Infinity } }}
-                style={{ perspective: 900, transformStyle: "preserve-3d" }}
-              >
-                <Image
-                  src="/Savage.png"
-                  alt="Savage 3D rotating logo"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 96px, 160px"
-                  className="object-contain"
-                />
-              </motion.div>
-            </div>
+            <motion.h1
+              className="mobile-intro-copy my-2 text-white text-4xl sm:text-5xl md:text-6xl lg:text-6xl 2xl:text-8xl font-bold whitespace-nowrap md:my-5"
+              initial={{ x: -100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.3, type: "spring" }}
+            >
+              M.Akbar Danu
+            </motion.h1>
 
             <motion.p
               className="mobile-intro-copy title text-md 2xl:text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem]"
@@ -144,6 +126,29 @@ const MyPage = () => {
                 {t("Contact Me")}
               </ShinyButton>
             </motion.div>
+            </motion.div>
+
+            <motion.div
+              className="relative flex w-full items-center justify-center md:w-[44%] md:max-w-[560px]"
+              initial={{ opacity: 0, x: 90, scale: 0.88 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.45, duration: 0.9, type: "spring" }}
+            >
+              <motion.div
+                className="relative h-[min(62vw,340px)] w-[min(76vw,420px)] sm:h-[min(66vw,420px)] sm:w-[min(66vw,420px)] md:h-[min(42vw,560px)] md:w-[min(42vw,560px)]"
+                animate={{ rotateY: 360 }}
+                transition={{ rotateY: { duration: 14, ease: "linear", repeat: Infinity } }}
+                style={{ perspective: 1100, transformStyle: "preserve-3d" }}
+              >
+                <Image
+                  src="/Savage.png"
+                  alt="Savage 3D rotating logo"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 76vw, 44vw"
+                  className="object-contain"
+                />
+              </motion.div>
             </motion.div>
           </div>
         </div>
