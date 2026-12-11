@@ -6,7 +6,6 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "@/components/LanguageProvider";
-import LokiTextEffect from "@/components/LokiTextEffect";
 
 const navVariant = {
   open: {
@@ -102,9 +101,7 @@ const Navbar = () => {
         className={`navbar px-3 md:px-24 w-screen fixed transition-colors ease duration-500 ${isNavOpen ? "backdrop-filter backdrop-blur-md bg-purple-950 bg-opacity-70" : "backdrop-filter backdrop-blur-md"} inset-0 bg-opacity-50 flex flex-row justify-between items-center h-16 z-50`}
       >
         <div>
-          <h1 className="text-2xl ml-2 md:ml-0 text-white transition-colors ease duration-500 leading-none">
-            <LokiTextEffect text="M.Akbar Danu" velocityFont={850} velocityMove={1800} />
-          </h1>
+          <h1 className="text-2xl ml-2 md:ml-0 text-white transition-colors ease duration-500">Akbar Danu</h1>
         </div>
 
         <div className="flex items-center gap-3 md:gap-4">
