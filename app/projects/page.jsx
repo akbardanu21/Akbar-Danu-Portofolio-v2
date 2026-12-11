@@ -81,7 +81,7 @@ export default function Page() {
 								});
 							}}
 							className="mb-3">
-							<Button variation="primary">{t("Scroll Down")}</Button>
+							<Button variation="primary" className="projects-scroll-button">{t("Scroll Down")}</Button>
 						</motion.div>
 					</div>
 				</div>
