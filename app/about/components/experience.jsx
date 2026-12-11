@@ -211,9 +211,9 @@ function StickyStoryPanel({ experience, clockRotation, linePosition, t }) {
 					<ClockIcon rotation={clockRotation} />
 				</div>
 
-				<div className="relative mt-5 h-[3px] w-full overflow-hidden rounded-full bg-purple-400/20">
+				<div className="experience-date-track relative mt-5 h-[4px] w-full overflow-hidden rounded-full">
 					<motion.div
-						className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-purple-500 via-purple-300 to-purple-200 shadow-[0_0_12px_rgba(216,180,254,0.8)]"
+						className="experience-date-progress absolute inset-0 origin-left rounded-full"
 						style={{ scaleX: linePosition }}
 						aria-hidden="true"
 					/>
