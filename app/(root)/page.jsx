@@ -39,7 +39,7 @@ function ScrollIndicator() {
     <AnimatePresence>
       {activeIndex === 0 && !dismissed && (
         <motion.div
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3"
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 hidden flex-col items-center gap-3 md:flex"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.6, delay: 1.2 } }}
           exit={{ opacity: 0, transition: { duration: 0.4 } }}
@@ -132,11 +132,11 @@ const MyPage = () => {
       </Section>
 
       {/* about me section */}
-      <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
-          <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+      <Section className="home-content-section">
+        <div className="mobile-home-layout relative flex min-h-[100svh] w-full flex-col items-center justify-start gap-6 px-5 py-8 md:min-h-0 md:h-screen md:w-screen md:gap-4 md:p-10 md:justify-center md:overflow-hidden">
+          <div className="z-0 order-1 mb-0 flex w-full justify-center md:order-none md:w-auto md:justify-start md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
-              className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
+              className="relative bg-slate-300 rounded-sm h-[clamp(190px,32svh,270px)] md:h-[60vh] w-[min(76vw,420px)] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
               whileInView={{ x: 0, opacity: 1, z: 0 }}
               transition={{ delay: 0.5, type: "spring", stiffness: 100, damping: 20 }}
@@ -152,7 +152,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy mobile-project-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy mobile-project-copy z-10 relative order-2 w-full max-w-[560px] md:max-w-none md:order-none md:absolute md:w-auto md:left-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-0 md:py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -184,11 +184,11 @@ const MyPage = () => {
       </Section>
 
       {/* projects section */}
-      <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
-          <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+      <Section className="home-content-section">
+        <div className="mobile-home-layout relative flex min-h-[100svh] w-full flex-col items-center justify-start gap-6 px-5 py-8 md:min-h-0 md:h-screen md:w-screen md:gap-4 md:p-10 md:justify-center md:overflow-hidden">
+          <div className="z-0 order-1 mb-0 flex w-full justify-center md:order-none md:w-auto md:justify-start md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
-              className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
+              className="relative bg-slate-300 rounded-sm h-[clamp(190px,32svh,270px)] md:h-[60vh] w-[min(76vw,420px)] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
               whileInView={{ x: 0, opacity: 1, z: 0 }}
               transition={{ delay: 0.5, type: "spring", stiffness: 100, damping: 20 }}
@@ -204,7 +204,7 @@ const MyPage = () => {
             </motion.div>
           </div>
 
-          <div className="mobile-hero-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[22%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5">
+          <div className="mobile-hero-copy z-10 relative order-2 w-full max-w-[560px] md:max-w-none md:order-none md:absolute md:w-auto md:left-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-0 md:py-5">
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
               initial={{ x: -100, opacity: 0 }}
@@ -240,11 +240,11 @@ const MyPage = () => {
       </Section>
 
       {/* contact section */}
-      <Section>
-        <div className="relative md:h-screen w-screen gap-4 p-6 md:p-10 flex justify-center items-center flex-col overflow-hidden">
-          <div className="z-0 mb-32 md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+      <Section className="home-content-section">
+        <div className="mobile-home-layout relative flex min-h-[100svh] w-full flex-col items-center justify-start gap-6 px-5 py-8 md:min-h-0 md:h-screen md:w-screen md:gap-4 md:p-10 md:justify-center md:overflow-hidden">
+          <div className="z-0 order-1 mb-0 flex w-full justify-center md:order-none md:w-auto md:justify-start md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
-              className="relative bg-slate-300 rounded-sm h-[320px] md:h-[60vh] w-[76vw] md:w-[30vw] grayscale hover:grayscale-0"
+              className="relative bg-slate-300 rounded-sm h-[clamp(190px,32svh,270px)] md:h-[60vh] w-[min(76vw,420px)] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
               whileInView={{ x: 0, opacity: 1, z: 0 }}
               transition={{ delay: 0.5, type: "spring", stiffness: 100, damping: 20 }}
@@ -262,7 +262,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="mobile-hero-copy mobile-contact-copy z-10 w-full absolute md:w-auto md:left-[10%] top-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-5"
+            className="mobile-hero-copy mobile-contact-copy z-10 relative order-2 w-full max-w-[560px] md:max-w-none md:order-none md:absolute md:w-auto md:left-[10%] md:top-[10%] col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-0 md:py-5"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
