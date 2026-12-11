@@ -331,7 +331,12 @@ export default function Experience() {
 				{/* RIGHT: scrolling timeline; all experience cards stay visible */}
 				<div className="relative order-2 w-full pb-10 lg:col-start-2 lg:row-start-1 lg:row-span-1 lg:order-2">
 					<div
-						className="absolute bottom-8 left-[14px] top-2 w-px bg-gradient-to-b from-purple-300/80 via-purple-500/45 to-purple-500/5 md:left-[20px]"
+						className="experience-timeline-track absolute bottom-8 left-[14px] top-2 w-px rounded-full md:left-[20px]"
+						aria-hidden="true"
+					/>
+					<motion.div
+						className="experience-timeline-progress absolute bottom-8 left-[14px] top-2 w-px origin-top rounded-full md:left-[20px]"
+						style={{ scaleY: scrollYProgress }}
 						aria-hidden="true"
 					/>
 

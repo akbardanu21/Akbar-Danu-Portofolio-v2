@@ -1547,4 +1547,31 @@ a[title]:hover:after {
   isolation: isolate;
 }
 
+/* Professional Experience story panel is intentionally transparent */
+.theme-experience-mobile-panel,
+:root[data-theme="light"] .theme-experience-mobile-panel,
+:root[data-theme="dark"] .theme-experience-mobile-panel {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Straight timeline track and scroll-linked burgundy progress line */
+.experience-timeline-track {
+  background: rgba(128, 27, 58, 0.22);
+}
+
+:root[data-theme="dark"] .experience-timeline-track {
+  background: rgba(245, 224, 231, 0.20);
+}
+
+.experience-timeline-progress {
+  transform-origin: top center;
+  background: linear-gradient(180deg, #4D1821 0%, #8c3b51 100%);
+  box-shadow: 0 0 10px rgba(77, 24, 33, 0.28);
+}
 
