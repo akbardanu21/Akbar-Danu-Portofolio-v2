@@ -80,7 +80,7 @@ export default function Footer({
 					</motion.h1>
 				</Link>
 
-				<div className="mt-6 mb-5 mr-6 md:mr-10 self-end flex w-full justify-end">
+				<div className="mt-auto mb-4 w-full self-end flex justify-end pr-6 md:pr-10">
 					<button
 						type="button"
 						aria-label={t("Back to top")}
