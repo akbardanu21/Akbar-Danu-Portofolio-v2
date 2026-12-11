@@ -421,14 +421,6 @@ body {
 :root[data-theme="light"] .theme-skill-card-description,
 :root[data-theme="light"] .theme-skill-panel-title,
 :root[data-theme="light"] .theme-skill-panel-subtitle,
-:root[data-theme="light"] .theme-purple-card p,
-:root[data-theme="light"] .theme-purple-card h1,
-:root[data-theme="light"] .theme-purple-card h2,
-:root[data-theme="light"] .theme-purple-card h3,
-:root[data-theme="light"] .theme-purple-card span {
-	color: #f5f3ff !important;
-}
-
 :root[data-theme="light"] .theme-skill-panel {
 	background: linear-gradient(145deg, rgba(38, 22, 61, 0.97), rgba(25, 14, 42, 0.98)) !important;
 	border-color: rgba(196, 181, 253, 0.28) !important;
@@ -1155,35 +1147,16 @@ a[title]:hover:after {
 
 .theme-skill-icon {
   background: rgba(169, 67, 97, 0.24) !important;
-  color: #f8e9ee !important;
-}
-
-.theme-skill-card-title,
-.theme-skill-card-description,
-.theme-skill-panel-title,
-.theme-skill-panel-subtitle,
-.theme-purple-card p,
-.theme-purple-card h1,
-.theme-purple-card h2,
-.theme-purple-card h3,
-.theme-purple-card span {
-  color: #f5e9ed !important;
-}
-
-.theme-skill-panel-subtitle {
-  color: #e0a4b7 !important;
 }
 
 .theme-skill-tag {
   background: rgba(128, 27, 58, 0.46) !important;
   border-color: rgba(211, 145, 164, 0.40) !important;
-  color: #f8e9ee !important;
 }
 
 .theme-skill-competency {
   background: rgba(105, 29, 54, 0.40) !important;
   border-color: rgba(202, 132, 153, 0.30) !important;
-  color: #f8e9ee !important;
 }
 
 .theme-purple-card span.theme-experience-chip,
@@ -1412,4 +1385,166 @@ a[title]:hover:after {
 }
 
 /* Keep all action buttons, theme controls and language controls untouched */
+
+/* Final purple-to-burgundy conversion for non-button UI */
+:root[data-theme="dark"] [class*="text-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  color: #d8a1b0 !important;
+}
+
+:root[data-theme="light"] [class*="text-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  color: #4D1821 !important;
+}
+
+/* Dark burgundy cards retain legible original white and gray text */
+.theme-skill-card .text-white,
+.theme-skill-panel .text-white,
+.theme-purple-card .text-white {
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .theme-skill-card .text-gray-200,
+:root[data-theme="light"] .theme-skill-panel .text-gray-200,
+:root[data-theme="light"] .theme-purple-card .text-gray-200 {
+  color: #e5e7eb !important;
+}
+
+:root[data-theme="light"] .theme-skill-card .text-gray-300,
+:root[data-theme="light"] .theme-skill-panel .text-gray-300,
+:root[data-theme="light"] .theme-purple-card .text-gray-300 {
+  color: #d1d5db !important;
+}
+
+:root[data-theme="light"] .theme-skill-card .text-gray-400,
+:root[data-theme="light"] .theme-skill-panel .text-gray-400,
+:root[data-theme="light"] .theme-purple-card .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+/* Purple text inside burgundy-filled cards becomes a readable rose-burgundy */
+.theme-skill-card [class*="text-purple-"],
+.theme-skill-panel [class*="text-purple-"],
+.theme-purple-card [class*="text-purple-"] {
+  color: #d8a1b0 !important;
+}
+
+/* Replace purple utility fills while preserving each utility's opacity */
+:root [class*="bg-purple-700/80"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.80) !important;
+}
+
+:root [class*="bg-purple-950/70"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-800/70"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.70) !important;
+}
+
+:root [class*="bg-purple-950/60"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-900/60"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.60) !important;
+}
+
+:root [class*="bg-purple-950/50"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-600/50"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.50) !important;
+}
+
+:root [class*="bg-purple-950/40"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-800/40"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-700/40"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-600/40"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-500/40"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.40) !important;
+}
+
+:root [class*="bg-purple-800/35"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.35) !important;
+}
+
+:root [class*="bg-purple-600/30"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-500/30"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.30) !important;
+}
+
+:root [class*="bg-purple-600/25"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.25) !important;
+}
+
+:root [class*="bg-purple-500/20"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *),
+:root [class*="bg-purple-400/20"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.20) !important;
+}
+
+:root [class*="bg-purple-500/15"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  background-color: rgba(77, 24, 33, 0.15) !important;
+}
+
+/* Themed hover fills, only on non-button decorative/card elements */
+:root [class*="hover:bg-purple-900/70"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *):hover,
+:root [class*="hover:bg-purple-700/60"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *):hover,
+:root [class*="hover:bg-purple-600/30"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *):hover {
+  background-color: rgba(169, 67, 97, 0.46) !important;
+}
+
+/* Purple borders and shadows become burgundy; white/black borders stay untouched */
+:root[data-theme="dark"] [class*="border-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  border-color: rgba(205, 150, 164, 0.38) !important;
+}
+
+:root[data-theme="light"] [class*="border-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  border-color: rgba(77, 24, 33, 0.30) !important;
+}
+
+:root [class*="shadow-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *):not(.theme-glass-control):not(.theme-glass-control *):not(.glass-cv-button):not(.glass-cv-button *):not(.theme-soundtrack-control):not(.theme-soundtrack-control *):not(.theme-toggle):not(.theme-toggle *):not(.language-toggle):not(.language-toggle *):not(.theme-glass-menu-item):not(.theme-glass-menu-item *):not(.theme-social-link):not(.theme-social-link *) {
+  --tw-shadow-color: rgba(77, 24, 33, 0.22) !important;
+}
+
+:root [class*="ring-purple-"]:not(button):not(button *) {
+  --tw-ring-color: rgba(169, 67, 97, 0.48) !important;
+}
+
+/* Replace purple gradient stops; blue, white, black and transparent stops remain */
+:root [class*="from-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-from: #4D1821 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(77, 24, 33, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+:root [class*="via-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-via: #8c3b51 var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+:root [class*="to-purple-"]:not(button):not(button *):not(.theme-button):not(.theme-button *) {
+  --tw-gradient-to: #b57d89 var(--tw-gradient-to-position) !important;
+}
+
+:root [class*="from-purple-300/80"]:not(button):not(button *) {
+  --tw-gradient-from: rgba(77, 24, 33, 0.80) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(77, 24, 33, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+:root [class*="via-purple-500/45"]:not(button):not(button *) {
+  --tw-gradient-via: rgba(140, 59, 81, 0.45) var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+:root [class*="to-purple-500/5"]:not(button):not(button *) {
+  --tw-gradient-to: rgba(77, 24, 33, 0.05) var(--tw-gradient-to-position) !important;
+}
+
+:root [class*="from-purple-500/20"]:not(button):not(button *) {
+  --tw-gradient-from: rgba(77, 24, 33, 0.20) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(77, 24, 33, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+:root [class*="to-purple-800/20"]:not(button):not(button *) {
+  --tw-gradient-to: rgba(140, 59, 81, 0.20) var(--tw-gradient-to-position) !important;
+}
+
+/* Keep neutral white and dark surfaces in the experience section intact */
+.theme-experience-mobile-panel {
+  isolation: isolate;
+}
+
 

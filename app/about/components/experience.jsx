@@ -251,7 +251,7 @@ function TimelineCard({ experience, index, setActiveIndex, t }) {
 			<span
 				className={`absolute left-[7px] top-8 z-10 h-4 w-4 rounded-full border-2 transition-all duration-500 md:left-[11px] md:top-9 md:h-5 md:w-5 ${
 					isInCenter
-						? "scale-110 border-purple-200 bg-purple-400 shadow-[0_0_22px_rgba(192,132,252,0.8)]"
+						? "scale-110 border-purple-200 bg-purple-400 shadow-[0_0_22px_rgba(77,24,33,0.65)]"
 						: "border-purple-400/70 bg-[#100b19]"
 				}`}
 				aria-hidden="true"
@@ -260,7 +260,7 @@ function TimelineCard({ experience, index, setActiveIndex, t }) {
 			<div
 				className={`theme-purple-card rounded-2xl border p-5 backdrop-blur-md transition-all duration-500 md:p-7 ${
 					isInCenter
-						? "border-purple-400/45 bg-purple-950/70 shadow-[0_12px_50px_rgba(88,28,135,0.18)]"
+						? "border-purple-400/45 bg-purple-950/70 shadow-[0_12px_50px_rgba(77,24,33,0.18)]"
 						: "border-purple-400/20 bg-purple-950/40"
 				}`}
 			>

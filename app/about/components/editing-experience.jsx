@@ -142,7 +142,7 @@ export default function EditingExperience() {
 						}}
 						whileInView={{ opacity: 1, x: 0 }}
 						transition={{ type: "spring" }}
-						className="theme-purple-card hidden w-full min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:min-h-28 sm:gap-3 sm:p-4 md:flex md:min-h-36 md:gap-4 md:p-5">
+						className="hidden w-full min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:min-h-28 sm:gap-3 sm:p-4 md:flex md:min-h-36 md:gap-4 md:p-5">
 						<EditingCardContent item={item} t={t} />
 					</motion.div>
 				))}
@@ -153,7 +153,7 @@ export default function EditingExperience() {
 						initial={{ opacity: 0, y: 50 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						transition={{ delay: index * 0.15, type: "spring" }}
-						className="theme-purple-card flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:hidden">
+						className="flex w-[90%] min-h-[5.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm sm:w-full sm:min-h-28 sm:gap-3 sm:p-4 md:hidden">
 						<EditingCardContent item={item} t={t} />
 					</motion.div>
 				))}
