@@ -2093,7 +2093,7 @@ a[title]:hover:after {
 }
 
 /* Two-line section divider: burgundy fading into white */
-.theme-heading-divider {
+.about-hero-divider .theme-heading-divider {
   background: linear-gradient(90deg, #4d1821 0%, #8c3b51 48%, #ffffff 100%) !important;
   box-shadow:
     0 1px 4px rgba(77, 24, 33, 0.24),
