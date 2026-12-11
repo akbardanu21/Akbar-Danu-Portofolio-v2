@@ -1013,3 +1013,14 @@ body {
       linear-gradient(180deg, rgba(7, 0, 2, 0.72) 0%, rgba(12, 0, 4, 0.66) 52%, rgba(7, 0, 2, 0.76) 100%);
   }
 }
+
+/* Keep homepage hero intro copy and its glass buttons white in light theme */
+:root[data-theme="light"] .hero-home .mobile-intro-copy.text-white,
+:root[data-theme="light"] .hero-home .mobile-intro-copy.text-gray-200 {
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .hero-home .mobile-intro-copy.buttons .theme-button,
+:root[data-theme="light"] .hero-home .mobile-intro-copy.buttons .theme-button .atlas-shiny-mask {
+  color: #ffffff !important;
+}
