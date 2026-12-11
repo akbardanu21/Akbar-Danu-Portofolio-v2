@@ -7,7 +7,7 @@ export default function RootLayout({ children }) {
 	const [isMobile, setIsMobile] = useState(false);
 
 	useEffect(() => {
-		const mediaQuery = window.matchMedia("(max-width: 767px)");
+		const mediaQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
 		const updateViewport = () => setIsMobile(mediaQuery.matches);
 		updateViewport();
 		mediaQuery.addEventListener("change", updateViewport);
