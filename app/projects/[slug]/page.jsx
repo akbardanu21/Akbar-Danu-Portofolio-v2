@@ -131,11 +131,11 @@ function Page(props) {
 		<div className="relative min-h-screen w-full gap-4 p-10 flex justify-center items-center flex-col mb-10 ">
 			<button
 				onClick={() => router.back()}
-				className="fixed top-2 -left-2 md:left-10 flex justify-center items-center rounded-full p-4 transition duration-300 ease-in-out z-50"
+				className="project-detail-back-button fixed top-2 -left-2 md:left-10 flex justify-center items-center rounded-full p-4 transition duration-300 ease-in-out z-50"
 				aria-label={t("Go back")}>
 				<FontAwesomeIcon
 					icon={faChevronLeft}
-					className="text-black pr-10"
+					className="pr-10"
 				/>
 			</button>
 			<ScrollDownButton />
