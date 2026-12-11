@@ -55,7 +55,7 @@ const Sidebar = () => {
     <div
       ref={sidebarRef}
       onMouseLeave={resetHoverPill}
-      className="theme-glass-sidebar hidden md:flex fixed left-0 top-1/4 z-40 flex h-[52vh] w-12 flex-col items-center justify-between overflow-hidden rounded-full p-1"
+      className="theme-glass-sidebar hidden md:flex fixed left-0 top-1/4 z-40 h-[52vh] w-12 flex-col items-center justify-between overflow-hidden rounded-full p-1"
     >
       <motion.div
         aria-hidden="true"
