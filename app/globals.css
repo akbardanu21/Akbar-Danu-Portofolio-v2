@@ -2083,3 +2083,64 @@ a[title]:hover:after {
   color: #111111 !important;
   -webkit-text-fill-color: #111111 !important;
 }
+
+
+/* About page Scroll Down label: clear black text in light mode */
+:root[data-theme="light"] .theme-button.about-scroll-button,
+:root[data-theme="light"] .theme-button.about-scroll-button * {
+  color: #171114 !important;
+  -webkit-text-fill-color: #171114 !important;
+}
+
+/* Two-line section divider: burgundy fading into white */
+.theme-heading-divider {
+  background: linear-gradient(90deg, #4d1821 0%, #8c3b51 48%, #ffffff 100%) !important;
+  box-shadow:
+    0 1px 4px rgba(77, 24, 33, 0.24),
+    0 3px 10px rgba(77, 24, 33, 0.14) !important;
+}
+
+/* Hamburger menu overlay: enforce burgundy glass in both themes */
+:root[data-theme="light"] .theme-glass-menu,
+:root[data-theme="dark"] .theme-glass-menu {
+  background: linear-gradient(
+    145deg,
+    rgba(77, 24, 33, 0.97) 0%,
+    rgba(48, 15, 23, 0.98) 58%,
+    rgba(25, 9, 13, 0.99) 100%
+  ) !important;
+  background-color: #301017 !important;
+  border-color: rgba(205, 150, 164, 0.34) !important;
+}
+
+:root[data-theme="light"] .theme-glass-menu::before,
+:root[data-theme="dark"] .theme-glass-menu::before {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 36%,
+    rgba(216, 161, 176, 0.08) 72%,
+    rgba(255, 255, 255, 0.06)
+  ) !important;
+}
+
+:root[data-theme="light"] .theme-glass-menu .theme-glass-menu-item,
+:root[data-theme="dark"] .theme-glass-menu .theme-glass-menu-item {
+  color: #fff7f9 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(128, 39, 60, 0.88),
+    rgba(65, 18, 31, 0.94),
+    rgba(169, 82, 106, 0.52)
+  ) !important;
+  border-color: rgba(220, 170, 185, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 22px rgba(25, 8, 14, 0.22) !important;
+}
+
+:root[data-theme="light"] .theme-glass-menu .theme-glass-menu-item .text-white,
+:root[data-theme="dark"] .theme-glass-menu .theme-glass-menu-item .text-white {
+  color: #fff7f9 !important;
+  -webkit-text-fill-color: #fff7f9 !important;
+}
