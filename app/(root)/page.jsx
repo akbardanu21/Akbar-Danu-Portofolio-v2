@@ -141,7 +141,7 @@ const MyPage = () => {
               transition={{ delay: 0.45, duration: 0.9, type: "spring" }}
             >
               <motion.div
-                className="relative h-[min(68vw,390px)] w-[min(82vw,480px)] sm:h-[min(72vw,460px)] sm:w-[min(72vw,460px)] md:h-[min(48vw,620px)] md:w-[min(48vw,620px)]"
+                className="relative h-[min(60vw,340px)] w-[min(72vw,420px)] sm:h-[min(64vw,400px)] sm:w-[min(64vw,400px)] md:h-[min(42vw,520px)] md:w-[min(42vw,520px)]"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 5.5, ease: "easeInOut", repeat: Infinity }}
               >
