@@ -265,7 +265,7 @@ const MyPage = () => {
 
           <div
             id="contact"
-            className="mobile-hero-copy mobile-contact-copy z-10 relative order-2 w-full max-w-[560px] md:max-w-none md:order-none md:absolute md:w-auto md:left-[10%] md:top-[10%] col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-0 md:py-5"
+            className="mobile-hero-copy mobile-contact-copy z-10 relative order-2 w-full max-w-[560px] md:max-w-none md:order-none md:absolute md:w-auto md:left-[10%] md:top-1/3 col-span-2 flex flex-col justify-center items-start md:items-start text-start px-4 md:px-10 py-0 md:py-5"
           >
             <motion.h1
               className="theme-home-section-title text-white text-5xl md:text-8xl font-bold"
