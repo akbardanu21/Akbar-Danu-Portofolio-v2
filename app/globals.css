@@ -417,16 +417,6 @@ body {
 	color: #f5f3ff !important;
 }
 
-:root[data-theme="light"] .theme-skill-card-title,
-:root[data-theme="light"] .theme-skill-card-description,
-:root[data-theme="light"] .theme-skill-panel-title,
-:root[data-theme="light"] .theme-skill-panel-subtitle,
-:root[data-theme="light"] .theme-skill-panel {
-	background: linear-gradient(145deg, rgba(38, 22, 61, 0.97), rgba(25, 14, 42, 0.98)) !important;
-	border-color: rgba(196, 181, 253, 0.28) !important;
-	box-shadow: 0 16px 42px rgba(76, 29, 149, 0.16);
-}
-
 :root[data-theme="light"] .theme-skill-tag {
 	background: rgba(124, 58, 237, 0.42) !important;
 	border-color: rgba(196, 181, 253, 0.42) !important;
@@ -1574,4 +1564,89 @@ a[title]:hover:after {
   background: linear-gradient(180deg, #4D1821 0%, #8c3b51 100%);
   box-shadow: 0 0 10px rgba(77, 24, 33, 0.28);
 }
+
+/* Final light-theme corrections: old high-specificity lavender rules are neutralized */
+:root[data-theme="light"] .theme-skill-card,
+:root[data-theme="light"] .theme-purple-card,
+:root[data-theme="light"] .theme-skill-panel {
+  background: linear-gradient(145deg, #3D1821, #1D0B10) !important;
+  border-color: rgba(190, 127, 144, 0.30) !important;
+  box-shadow: 0 16px 42px rgba(40, 9, 17, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #f8eff2 !important;
+}
+
+:root[data-theme="light"] .theme-skill-card[data-selected="true"] {
+  background: linear-gradient(145deg, #6A2939, #4D1821) !important;
+  border-color: rgba(229, 180, 193, 0.72) !important;
+  box-shadow: 0 18px 44px rgba(77, 24, 33, 0.30) !important;
+}
+
+:root[data-theme="light"] .theme-skill-icon {
+  background: rgba(181, 125, 137, 0.24) !important;
+  color: #f5e9ed !important;
+}
+
+:root[data-theme="light"] .theme-skill-tag {
+  background: rgba(77, 24, 33, 0.48) !important;
+  border-color: rgba(205, 150, 164, 0.42) !important;
+  color: #f8e9ee !important;
+}
+
+:root[data-theme="light"] .theme-skill-competency {
+  background: rgba(77, 24, 33, 0.38) !important;
+  border-color: rgba(190, 127, 144, 0.32) !important;
+  color: #e5e7eb !important;
+}
+
+/* Keep text-only skill headings free of the accidental panel background */
+:root[data-theme="light"] .theme-skill-card-title,
+:root[data-theme="light"] .theme-skill-panel-title {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .theme-skill-card-description {
+  color: #d4c0c7 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .theme-skill-panel-subtitle {
+  color: #d8a1b0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Keep experience chips pale neutral rose, not lavender */
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip,
+:root[data-theme="light"] .theme-purple-card span.theme-experience-chip:hover {
+  background: rgba(245, 224, 231, 0.96) !important;
+  border-color: rgba(128, 27, 58, 0.34) !important;
+  color: #4a1b2d !important;
+}
+
+/* A solid purple utility used by the homepage accent becomes burgundy */
+:root [class~="bg-purple-400"]:not(button):not(button *):not(.theme-button):not(.theme-glass-control):not(.glass-cv-button):not(.theme-soundtrack-control):not(.theme-toggle):not(.language-toggle) {
+  background-color: #4D1821 !important;
+}
+
+/* Non-button hover fills that were not covered by the initial accent pass */
+:root [class*="hover:bg-purple-900/60"]:not(button):not(button *):not(.theme-button):not(.theme-glass-control):not(.glass-cv-button):hover {
+  background-color: rgba(140, 59, 81, 0.46) !important;
+}
+
+/* Interactive menu rows are not CTA buttons: keep their hover text in the burgundy palette */
+.theme-glass-menu-item [class*="hover:text-"] {
+  transition: color 250ms ease;
+}
+
+.theme-glass-menu-item:hover [class*="hover:text-"] {
+  color: #d8a1b0 !important;
+}
+
+/* Keep all existing real buttons, black/white surfaces and transparent glass untouched */
 

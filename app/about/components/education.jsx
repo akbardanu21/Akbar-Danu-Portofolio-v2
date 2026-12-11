@@ -55,7 +55,7 @@ export default function Education() {
 				details: "Activity: Capital Market School Program",
 				date: "June 25, 2026",
 				location: "Surabaya, Indonesia",
-				color: "from-blue-500 to-purple-600",
+				color: "from-blue-500 to-[#4D1821]",
 			},
 		],
 		2025: [
@@ -80,7 +80,7 @@ export default function Education() {
 				period: "Even Semester 2024/2025",
 				assessment: "Assessment: Satisfactory",
 				date: "Certificate issued: August 29, 2025",
-				color: "from-blue-500 to-purple-600",
+				color: "from-blue-500 to-[#4D1821]",
 			},
 			{
 				icon: faAward,
@@ -103,7 +103,7 @@ export default function Education() {
 				details: "Activity: Faculty of Economics Orientation II",
 				period: "Event period: October 5–6, 2024",
 				date: "Certificate issued: June 28, 2025",
-				color: "from-purple-500 to-indigo-600",
+				color: "from-[#4D1821] to-[#8C3B51]",
 			},
 		],
 	};

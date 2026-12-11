@@ -60,7 +60,7 @@ const NavItems = ({ isNavOpen, setIsNavOpen }) => {
             <Link href={item.href} key={item.label}>
               <div className="theme-glass-menu-item text-2xl font-bold text-white" onClick={() => setIsNavOpen(false)}>
                 <motion.h2
-                  className="text-white hover:text-purple-300 transition-colors duration-300"
+                  className="text-white hover:text-[#D8A1B0] transition-colors duration-300"
                   variants={itemVariants}
                   animate={isNavOpen ? "open" : "closed"}
                   custom={item.delay}

@@ -48,7 +48,7 @@ function ScrollIndicator() {
             {t("Scroll")}
           </span>
           <motion.div
-            className="w-[1.5px] h-14 bg-purple-400 origin-top"
+            className="w-[1.5px] h-14 bg-[#4D1821] origin-top"
             animate={{
               scaleY: [0, 1, 1],
               opacity: [0, 1, 0],
