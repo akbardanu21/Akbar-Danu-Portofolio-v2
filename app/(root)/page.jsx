@@ -39,7 +39,7 @@ function ScrollIndicator() {
     <AnimatePresence>
       {activeIndex === 0 && !dismissed && (
         <motion.div
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 hidden flex-col items-center gap-3 md:flex"
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.6, delay: 1.2 } }}
           exit={{ opacity: 0, transition: { duration: 0.4 } }}
