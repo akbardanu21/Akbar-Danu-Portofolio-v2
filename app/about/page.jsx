@@ -56,7 +56,9 @@ export default function Page() {
 						<h1 className="text-white text-5xl md:text-8xl font-bold">
 							{t("About Me")}
 						</h1>
-						<Hr />
+						<div className="about-hero-divider">
+							<Hr />
+						</div>
 						<p className="title text-xl mt-4 tracking-wider text-gray-200 leading-[1.7rem] mb-5">
 							{t("A brief introduction to my professional journey.")}
 						</p>
