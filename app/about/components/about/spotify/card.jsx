@@ -85,7 +85,7 @@ const Card = () => {
 						title={t("Next song")}
 						disabled={!isReady}
 						onClick={() => skipTrack("next")}
-						className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
+						className="theme-soundtrack-control flex h-10 w-10 items-center justify-center rounded-full border border-purple-300/25 text-purple-100 transition-colors hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						<FontAwesomeIcon icon={faForwardStep} />
 					</button>
