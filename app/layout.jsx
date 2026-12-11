@@ -26,6 +26,13 @@ const jost = Jost({
 	variable: "--font-jost",
 });
 
+export const viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 1,
+	userScalable: false,
+};
+
 export const metadata = {
 	metadataBase: new URL("https://akbardanu21.github.io"),
 	title: "Akbar Danu | Portfolio",
