@@ -2804,3 +2804,11 @@ a[title]:hover:after {
     max-height: 34svh !important;
   }
 }
+
+
+/* Keep the original My Projects image desktop-only; mobile uses the Savage 3D logo. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .section.home-content-section .projects-desktop-image-wrapper {
+    display: none !important;
+  }
+}
