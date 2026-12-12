@@ -105,23 +105,47 @@ function SavageModel({ onLoaded }) {
 export default function Savage3D() {
   const containerRef = useRef(null);
   const isInViewportRef = useRef(false);
-  const [isActive, setIsActive] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isActive, setIsActive] = useState(true);
   const [modelLoaded, setModelLoaded] = useState(false);
   const markLoaded = useCallback(() => setModelLoaded(true), []);
 
   useEffect(() => {
-    if (!isActive) setModelLoaded(false);
-  }, [isActive]);
+    // Match the site's mobile layout, including touch-first devices.
+    const mobileQuery = window.matchMedia(
+      "(max-width: 767px), (hover: none) and (pointer: coarse)"
+    );
+
+    const updateDeviceMode = () => {
+      setIsMobile(mobileQuery.matches);
+      if (!mobileQuery.matches) {
+        // Desktop keeps the original always-running rotation behavior.
+        setIsActive(true);
+      }
+    };
+
+    updateDeviceMode();
+    mobileQuery.addEventListener?.("change", updateDeviceMode);
+
+    return () => {
+      mobileQuery.removeEventListener?.("change", updateDeviceMode);
+    };
+  }, []);
 
   useEffect(() => {
+    if (!isMobile) {
+      setIsActive(true);
+      return;
+    }
+
+    const element = containerRef.current;
+    if (!element) return;
+
     const updateActiveState = () => {
       setIsActive(
         isInViewportRef.current && document.visibilityState === "visible"
       );
     };
-
-    const element = containerRef.current;
-    if (!element) return;
 
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
@@ -144,7 +168,7 @@ export default function Savage3D() {
       };
     }
 
-    // Fallback for browsers without IntersectionObserver support.
+    // Fallback for mobile browsers without IntersectionObserver support.
     isInViewportRef.current = true;
     updateActiveState();
 
@@ -154,7 +178,11 @@ export default function Savage3D() {
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, []);
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!isActive) setModelLoaded(false);
+  }, [isActive]);
 
   return (
     <div
