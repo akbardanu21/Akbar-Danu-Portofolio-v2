@@ -135,7 +135,7 @@ const MyPage = () => {
             </motion.div>
 
             <motion.div
-              className="relative mt-3 flex w-full items-center justify-center md:mt-6 md:w-[44%] md:max-w-[560px]"
+              className="relative mt-3 hidden w-full items-center justify-center md:mt-6 md:flex md:w-[44%] md:max-w-[560px]"
               initial={{ opacity: 0, x: 90, scale: 0.88 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ delay: 0.45, duration: 0.9, type: "spring" }}
@@ -208,7 +208,18 @@ const MyPage = () => {
       {/* projects section */}
       <Section className="home-content-section">
         <div className="mobile-home-layout relative flex min-h-[100svh] w-full flex-col items-center justify-start gap-6 px-5 py-8 md:min-h-0 md:h-screen md:w-screen md:gap-4 md:p-10 md:justify-center md:overflow-hidden">
-          <div className="mobile-home-image-wrapper z-0 order-1 mb-0 flex w-full justify-center md:order-none md:w-auto md:mb-0 md:block md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+          <div className="mobile-home-image-wrapper z-0 order-1 mb-0 flex w-full justify-center md:hidden">
+            <motion.div
+              className="relative h-[clamp(220px,38svh,320px)] w-[min(82vw,420px)]"
+              initial={{ y: 35, opacity: 0, scale: 0.92 }}
+              whileInView={{ y: 0, opacity: 1, scale: 1 }}
+              transition={{ delay: 0.35, type: "spring", stiffness: 100, damping: 20 }}
+            >
+              <Savage3DCanvas />
+            </motion.div>
+          </div>
+
+          <div className="mobile-home-image-wrapper z-0 order-1 mb-0 hidden w-full justify-center md:order-none md:block md:w-auto md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="mobile-home-image relative bg-slate-300 rounded-sm h-[clamp(190px,32svh,270px)] md:h-[60vh] w-[min(76vw,420px)] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
