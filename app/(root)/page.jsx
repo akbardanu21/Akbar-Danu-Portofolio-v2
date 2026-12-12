@@ -135,7 +135,7 @@ const MyPage = () => {
             </motion.div>
 
             <motion.div
-              className="relative flex w-full items-center justify-center md:w-[44%] md:max-w-[560px]"
+              className="relative mt-3 flex w-full items-center justify-center md:mt-6 md:w-[44%] md:max-w-[560px]"
               initial={{ opacity: 0, x: 90, scale: 0.88 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ delay: 0.45, duration: 0.9, type: "spring" }}
