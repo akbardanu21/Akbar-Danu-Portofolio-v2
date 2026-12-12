@@ -54,7 +54,7 @@ function StudioEnvironment() {
 
     return () => {
       scene.environment = null;
-      environment?.texture?.dispose();
+      environment?.dispose();
       generator?.dispose();
     };
   }, [gl, scene]);
@@ -103,16 +103,63 @@ function SavageModel({ onLoaded }) {
 }
 
 export default function Savage3D() {
+  const containerRef = useRef(null);
+  const isInViewportRef = useRef(false);
+  const [isActive, setIsActive] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const markLoaded = useCallback(() => setModelLoaded(true), []);
 
+  useEffect(() => {
+    const updateActiveState = () => {
+      setIsActive(
+        isInViewportRef.current && document.visibilityState === "visible"
+      );
+    };
+
+    const element = containerRef.current;
+    if (!element) return;
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          isInViewportRef.current =
+            entry.isIntersecting && entry.intersectionRatio >= 0.15;
+          updateActiveState();
+        },
+        { threshold: [0, 0.15] }
+      );
+
+      observer.observe(element);
+
+      const handleVisibilityChange = () => updateActiveState();
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+
+      return () => {
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+      };
+    }
+
+    // Fallback for browsers without IntersectionObserver support.
+    isInViewportRef.current = true;
+    updateActiveState();
+
+    const handleVisibilityChange = () => updateActiveState();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   return (
     <div
+      ref={containerRef}
       className="relative h-full w-full"
       aria-label="rotating three-dimensional savage logo"
       role="img"
     >
-      {!modelLoaded && (
+      {(!isActive || !modelLoaded) && (
         <img
           src="/Savage.png"
           alt=""
@@ -121,40 +168,42 @@ export default function Savage3D() {
         />
       )}
 
-      <SavageRenderBoundary>
-        <Canvas
-          dpr={[1, 1.25]}
-          camera={{ position: [0, 0, 7], fov: 34, near: 0.1, far: 100 }}
-          gl={{
-            alpha: true,
-            antialias: false,
-            powerPreference: "low-power",
-            failIfMajorPerformanceCaveat: false,
-          }}
-          fallback={
-            <img
-              src="/Savage.png"
-              alt="Savage logo"
-              className="h-full w-full object-contain"
-            />
-          }
-          onCreated={({ gl }) => {
-            gl.setClearColor(0x000000, 0);
-            gl.outputColorSpace = THREE.SRGBColorSpace;
-            gl.toneMapping = THREE.ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.15;
-          }}
-        >
-          <Suspense fallback={null}>
-            <StudioEnvironment />
-            <ambientLight intensity={0.85} />
-            <directionalLight position={[4, 5, 6]} intensity={2.4} color="#ffffff" />
-            <directionalLight position={[-4, 1, -3]} intensity={1.8} color="#ff7048" />
-            <pointLight position={[-3, -1, 2]} intensity={24} distance={12} color="#ff5a36" />
-            <SavageModel onLoaded={markLoaded} />
-          </Suspense>
-        </Canvas>
-      </SavageRenderBoundary>
+      {isActive && (
+        <SavageRenderBoundary>
+          <Canvas
+            dpr={[1, 1.25]}
+            camera={{ position: [0, 0, 7], fov: 34, near: 0.1, far: 100 }}
+            gl={{
+              alpha: true,
+              antialias: false,
+              powerPreference: "low-power",
+              failIfMajorPerformanceCaveat: false,
+            }}
+            fallback={
+              <img
+                src="/Savage.png"
+                alt="Savage logo"
+                className="h-full w-full object-contain"
+              />
+            }
+            onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
+              gl.outputColorSpace = THREE.SRGBColorSpace;
+              gl.toneMapping = THREE.ACESFilmicToneMapping;
+              gl.toneMappingExposure = 1.15;
+            }}
+          >
+            <Suspense fallback={null}>
+              <StudioEnvironment />
+              <ambientLight intensity={0.85} />
+              <directionalLight position={[4, 5, 6]} intensity={2.4} color="#ffffff" />
+              <directionalLight position={[-4, 1, -3]} intensity={1.8} color="#ff7048" />
+              <pointLight position={[-3, -1, 2]} intensity={24} distance={12} color="#ff5a36" />
+              <SavageModel onLoaded={markLoaded} />
+            </Suspense>
+          </Canvas>
+        </SavageRenderBoundary>
+      )}
     </div>
   );
 }
