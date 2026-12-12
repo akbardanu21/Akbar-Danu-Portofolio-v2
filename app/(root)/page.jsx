@@ -82,7 +82,7 @@ const MyPage = () => {
           <HeroLiquidReveal />
           <div className="hero-home-overlay pointer-events-none absolute inset-0 z-[1]" />
 
-          <div className="relative z-10 mx-auto flex min-h-screen w-[88%] max-w-screen-2xl flex-col items-center justify-center gap-5 py-24 md:flex-row md:justify-between md:gap-8 md:py-20">
+          <div className="relative z-10 mx-auto flex min-h-screen w-[88%] max-w-screen-2xl flex-col items-center justify-center gap-5 py-24 md:translate-x-[2vw] md:flex-row md:justify-between md:gap-8 md:py-20">
             <motion.div
               className="flex w-full flex-col items-center justify-center text-center md:w-[52%] md:max-w-[52%] md:items-start md:text-start"
               initial={{ x: -100, opacity: 0 }}
