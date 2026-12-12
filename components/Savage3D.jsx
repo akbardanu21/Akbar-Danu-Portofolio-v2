@@ -110,6 +110,10 @@ export default function Savage3D() {
   const markLoaded = useCallback(() => setModelLoaded(true), []);
 
   useEffect(() => {
+    if (!isActive) setModelLoaded(false);
+  }, [isActive]);
+
+  useEffect(() => {
     const updateActiveState = () => {
       setIsActive(
         isInViewportRef.current && document.visibilityState === "visible"
