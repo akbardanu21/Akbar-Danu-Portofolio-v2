@@ -14,7 +14,6 @@ import ShinyButton from "@/components/ShinyButton";
 import HeroLiquidReveal from "@/components/HeroLiquidReveal";
 import MeAbout from "@/public/image/me1.webp";
 import Setup from "@/public/image/setup.webp";
-import ProjectAll from "@/public/image/projects.png";
 import Hr from "@/components/Hr";
 
 // icons
