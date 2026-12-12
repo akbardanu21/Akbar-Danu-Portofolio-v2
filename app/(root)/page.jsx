@@ -238,7 +238,7 @@ const MyPage = () => {
           </div>
 
           {/* desktop: restore original projects image */}
-          <div className="mobile-home-image-wrapper z-0 order-1 mb-0 hidden w-full justify-center md:order-none md:block md:w-auto md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
+          <div className="mobile-home-image-wrapper projects-desktop-image-wrapper z-0 order-1 mb-0 hidden w-full justify-center md:order-none md:block md:w-auto md:mb-0 md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
               className="mobile-home-image relative bg-slate-300 rounded-sm h-[clamp(190px,32svh,270px)] md:h-[60vh] w-[min(76vw,420px)] md:w-[30vw] grayscale hover:grayscale-0"
               initial={{ x: 300, opacity: 0, z: -100 }}
