@@ -209,7 +209,7 @@ const MyPage = () => {
         <div className="mobile-home-layout relative flex min-h-[100svh] w-full flex-col items-center justify-start gap-6 px-5 py-8 md:min-h-0 md:h-screen md:w-screen md:gap-4 md:p-10 md:justify-center md:overflow-hidden">
           <div className="mobile-home-image-wrapper z-0 order-1 mb-0 flex w-full justify-center md:order-none md:w-auto md:mb-0 md:block md:absolute md:top-1/2 md:right-[10%] md:-translate-y-1/2">
             <motion.div
-              className="relative h-[clamp(220px,38svh,320px)] w-[min(82vw,420px)] md:h-[60vh] md:w-[30vw] md:max-w-[460px]"
+              className="savage-projects-logo-frame relative h-[clamp(220px,38svh,320px)] w-[min(82vw,420px)] md:h-[60vh] md:w-[30vw] md:max-w-[460px]"
               initial={{ y: 35, opacity: 0, scale: 0.92 }}
               whileInView={{ y: 0, opacity: 1, scale: 1 }}
               transition={{ delay: 0.35, type: "spring", stiffness: 100, damping: 20 }}
