@@ -2785,3 +2785,15 @@ a[title]:hover:after {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42) !important;
   }
 }
+
+
+/* Slightly enlarge the Savage 3D logo only on mobile in My Projects */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .section.home-content-section .mobile-home-layout .savage-projects-logo-frame {
+    width: min(66.7vw, 288px) !important;
+    min-width: min(66.7vw, 288px) !important;
+    height: clamp(136px, 25.3svh, 196px) !important;
+    min-height: clamp(136px, 25.3svh, 196px) !important;
+    max-height: 25.3svh !important;
+  }
+}
